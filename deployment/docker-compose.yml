@@ -3,23 +3,24 @@ services:
   postgres:
     image: docker-mirror.liara.ir/library/postgres:15-alpine
     container_name: sahabino_postgres
-    restart: always
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "${DB_BIND_IP:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+      - "${DB_BIND_IP:-127.0.0.1}:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 5
 
   postgres_test:
+    profiles: [test]
     image: docker-mirror.liara.ir/library/postgres:15-alpine
     container_name: sahabino_postgres_test
     restart: "no"
@@ -31,7 +32,7 @@ services:
       - pgdata_test:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}_test"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -41,11 +42,11 @@ services:
       context: ..
       dockerfile: services/crawler/Dockerfile
     container_name: sahabino_crawler
-    restart: always
+    restart: unless-stopped
     command: python main.py
     environment:
       - POSTGRES_HOST=postgres
-      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_PORT=5432
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -55,6 +56,7 @@ services:
         condition: service_healthy
 
   pcap_analyzer:
+    profiles: [analysis]
     build:
       context: ..
       dockerfile: services/pcap_analyzer/Dockerfile
@@ -62,7 +64,7 @@ services:
     restart: "no"
     environment:
       - POSTGRES_HOST=postgres
-      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_PORT=5432
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -71,9 +73,9 @@ services:
         condition: service_healthy
 
   metabase:
-    image: docker-mirror.liara.ir/metabase/metabase:latest
+    image: metabase/metabase:v0.66.2
     container_name: sahabino_metabase
-    restart: always
+    restart: unless-stopped
     ports:
       - "${METABASE_PORT:-3000}:3000"
     environment:
