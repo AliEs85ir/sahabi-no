@@ -1,0 +1,23 @@
+# Settings of the pcap_analyzer service.
+#
+# This document carries the defaults for every run. Point CONFIG_FILE at another document to override it as a whole,
+# and use the environment variables listed per section to override single leaves — that is how the docker-compose
+# service injects the PostgreSQL credentials without shipping a second file.
+
+capture:
+  # Root of the capture tree: <root>/<application title>/<scenario>/<capture file>
+  root: data/pcap
+  # File suffixes treated as captures, compared case-insensitively.
+  extensions:
+    - .pcap
+  # Rename a capture to <name>.processed.<suffix> once its metrics are stored, so a later run skips the file. Keep this
+  # off when the capture tree is mounted read-only. Override with CAPTURE_MARK_PROCESSED.
+  mark-processed: false
+
+database:
+  # Overridden by POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD.
+  host: localhost
+  port: 5432
+  database: sahabino_db
+  user: sahabino_user
+  password: sahabino_secret_2026
