@@ -79,9 +79,12 @@ def test_metrics_storage_record_uses_database_column_names():
     assert metrics.to_record()["ad_supported"] is False
 
 
-def test_rejects_naive_review_timestamp():
-    with pytest.raises(ValueError, match="timezone"):
-        Review.from_scraped_payload({"reviewId": "r3", "at": datetime(2026, 11, 14)}, SCRAPED_AT)
+def test_converts_local_naive_review_timestamp_to_utc():
+    local_timestamp = datetime.fromtimestamp(1731574800)
+
+    review = Review.from_scraped_payload({"reviewId": "r3", "at": local_timestamp}, SCRAPED_AT)
+
+    assert review.review_at == datetime.fromtimestamp(1731574800, tz=UTC).isoformat()
 
 
 def test_rejects_out_of_range_score():

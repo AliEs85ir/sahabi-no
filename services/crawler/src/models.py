@@ -31,8 +31,8 @@ class Review:
         if reviewed_at is not None:
             if not isinstance(reviewed_at, datetime):
                 raise TypeError("review timestamp must be a datetime")
-            if reviewed_at.tzinfo is None or reviewed_at.utcoffset() is None:
-                raise ValueError("review timestamp must include a timezone")
+            # google-play-scraper uses datetime.fromtimestamp(), which returns local naive time.
+            reviewed_at = reviewed_at.astimezone(UTC)
         return cls(
             review_id=review_id,
             user_name=payload.get("userName"),
