@@ -1,6 +1,6 @@
 from utils.db.models import Application
 from utils.db.store import (
-    fetch_active_apps,
+    fetch_crawl_enabled_apps,
     find_network_metrics_by_hash,
     insert_app_metrics,
     insert_network_metrics,
@@ -9,7 +9,7 @@ from utils.db.store import (
 
 __all__ = [
     "Application",
-    "fetch_active_apps",
+    "fetch_crawl_enabled_apps",
     "find_network_metrics_by_hash",
     "insert_app_metrics",
     "insert_network_metrics",

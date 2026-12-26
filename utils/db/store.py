@@ -7,7 +7,7 @@ from utils.db.models import Application
 from utils.db.queries import (
     INSERT_APP_METRICS,
     INSERT_NETWORK_METRICS,
-    SELECT_ACTIVE_APPLICATIONS,
+    SELECT_CRAWL_ENABLED_APPLICATIONS,
     SELECT_NETWORK_METRICS_BY_PCAP_HASH,
     UPSERT_REVIEWS,
 )
@@ -16,10 +16,10 @@ from utils.logging_setup import get_logger
 logger = get_logger(__name__)
 
 
-def fetch_active_apps() -> list[Application]:
-    """Every active application in id order — the app list both services crawl and analyze from."""
+def fetch_crawl_enabled_apps() -> list[Application]:
+    """Applications enabled for crawling, in id order."""
     with get_db_cursor() as cursor:
-        cursor.execute(SELECT_ACTIVE_APPLICATIONS)
+        cursor.execute(SELECT_CRAWL_ENABLED_APPLICATIONS)
         return [Application(id=row[0], title=row[1], package_name=row[2]) for row in cursor.fetchall()]
 
 

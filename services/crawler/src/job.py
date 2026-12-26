@@ -6,24 +6,24 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from configs import CRAWL_INTERVAL_HOURS, DELAY_RANGE, SCHEDULER_JOB_ID, TARGET_REVIEWS_COUNT
 from scraper import PlayStoreScraper
 
-from utils.db import Application, fetch_active_apps, insert_app_metrics, upsert_reviews
+from utils.db import Application, fetch_crawl_enabled_apps, insert_app_metrics, upsert_reviews
 from utils.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
 
 class Crawler:
-    """Runs one crawl cycle: scrapes and persists metrics and reviews for every active application."""
+    """Runs one crawl cycle for applications enabled for crawling."""
 
     def __init__(self, scraper: PlayStoreScraper | None = None) -> None:
         """Take the scraper as an injectable dependency; the default scrapes the real store."""
         self.scraper = scraper if scraper is not None else PlayStoreScraper()
 
     def run(self) -> None:
-        """Run one crawl cycle over every active application, pausing between applications."""
-        apps = fetch_active_apps()
+        """Run one crawl cycle over enabled applications, pausing between applications."""
+        apps = fetch_crawl_enabled_apps()
         if not apps:
-            logger.warning("No active applications found; skipping cycle.")
+            logger.warning("No crawl-enabled applications found; skipping cycle.")
             return
 
         for app in apps:

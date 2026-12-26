@@ -19,21 +19,21 @@ public final class PostgresInputs {
         this.database = database;
     }
 
-    public List<Application> activeApplications() {
+    public List<Application> networkAnalysisEnabledApplications() {
         try {
             return database.fromSession(session -> {
                 var builder = session.getCriteriaBuilder();
                 var query = builder.createQuery(ApplicationEntity.class);
                 var application = query.from(ApplicationEntity.class);
                 query.select(application)
-                        .where(builder.isTrue(application.get("active")))
+                        .where(builder.isTrue(application.get("networkAnalysisEnabled")))
                         .orderBy(builder.asc(application.get("id")));
                 return session.createQuery(query).getResultList().stream()
                         .map(entity -> new Application(entity.id(), entity.title(), entity.packageName()))
                         .toList();
             });
         } catch (PersistenceException exception) {
-            throw new StorageException("cannot load the active applications", exception);
+            throw new StorageException("cannot load applications enabled for network analysis", exception);
         }
     }
 

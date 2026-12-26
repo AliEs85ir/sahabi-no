@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS applications (
     title VARCHAR(255) NOT NULL,
     package_name VARCHAR(255) UNIQUE NOT NULL,
     category VARCHAR(100) NOT NULL,
-    is_active BOOLEAN DEFAULT TRUE,
+    crawl_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    network_analysis_enabled BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -58,7 +59,7 @@ CREATE INDEX IF NOT EXISTS idx_reviews_app_review_at ON reviews (app_id, review_
 CREATE INDEX IF NOT EXISTS idx_reviews_app_score ON reviews (app_id, score);
 CREATE INDEX IF NOT EXISTS idx_network_app_scenario ON network_metrics(app_id, scenario);
 
-INSERT INTO applications (title, package_name, category, is_active)
+INSERT INTO applications (title, package_name, category, crawl_enabled)
 VALUES
   ('Telegram', 'org.telegram.messenger', 'Messaging', TRUE),
   ('WhatsApp', 'com.whatsapp', 'Messaging', TRUE),
@@ -75,4 +76,10 @@ VALUES
   ('Instagram', 'com.instagram.android', 'Social Media', TRUE),
   ('Facebook', 'com.facebook.katana', 'Social Media', TRUE),
   ('TikTok', 'com.zhiliaoapp.musically', 'Social Media', TRUE)
+ON CONFLICT (package_name) DO NOTHING;
+
+INSERT INTO applications (title, package_name, category, network_analysis_enabled)
+VALUES
+  ('Eitaa', 'ir.eitaa.messenger', 'Messaging', TRUE),
+  ('Bale', 'ir.nasim', 'Messaging', TRUE)
 ON CONFLICT (package_name) DO NOTHING;

@@ -96,14 +96,14 @@ public final class PostgresContainerExtension implements BeforeAllCallback {
     /**
      * Inserts one application row and returns its generated id.
      */
-    public static int seedApplication(String title, String packageName, boolean active) throws SQLException {
-        String sql = "INSERT INTO applications (title, package_name, category, is_active) "
+    public static int seedApplication(String title, String packageName, boolean networkAnalysisEnabled) throws SQLException {
+        String sql = "INSERT INTO applications (title, package_name, category, network_analysis_enabled) "
                 + "VALUES (?, ?, 'Games', ?) RETURNING id";
         try (Connection connection = openConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, title);
             statement.setString(2, packageName);
-            statement.setBoolean(3, active);
+            statement.setBoolean(3, networkAnalysisEnabled);
             try (ResultSet resultSet = statement.executeQuery()) {
                 resultSet.next();
                 return resultSet.getInt(1);

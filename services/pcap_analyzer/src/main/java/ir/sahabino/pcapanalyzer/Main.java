@@ -36,7 +36,7 @@ public final class Main {
             try (SessionFactory database = HibernateDatabase.open(config.database().dataSource())) {
                 PostgresInputs inputs = new PostgresInputs(database);
                 CaptureExtractor extractor =
-                        new CaptureExtractor(config.capture(), inputs.activeApplications(), inputs::alreadyAnalyzed);
+                        new CaptureExtractor(config.capture(), inputs.networkAnalysisEnabledApplications(), inputs::alreadyAnalyzed);
                 AnalysisJob job = new AnalysisJob(extractor, new CaptureAnalyzer(), new PostgresMetricsLoader(database));
                 return job.run().hasFailures() ? 1 : 0;
             }

@@ -3,7 +3,7 @@ package ir.sahabino.pcapanalyzer.extract;
 import java.util.Objects;
 
 /**
- * One active row of the {@code applications} table, loaded before the run starts.
+ * One row enabled for network analysis, loaded before the run starts.
  */
 public record Application(int id, String title, String packageName) {
 

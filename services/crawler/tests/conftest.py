@@ -10,10 +10,10 @@ def truncate_all_tables() -> None:
         cursor.execute(TRUNCATE_ALL_TABLES)
 
 
-def seed_one_application(title: str, package_name: str, is_active: bool = True) -> int:
+def seed_one_application(title: str, package_name: str, crawl_enabled: bool = True) -> int:
     """Insert one application row and return its id."""
     with get_db_cursor() as cursor:
-        cursor.execute(INSERT_APPLICATION_RETURNING_ID, (title, package_name, is_active))
+        cursor.execute(INSERT_APPLICATION_RETURNING_ID, (title, package_name, crawl_enabled))
         return cursor.fetchone()[0]
 
 

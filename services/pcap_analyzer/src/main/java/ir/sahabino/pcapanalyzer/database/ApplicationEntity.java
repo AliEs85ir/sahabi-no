@@ -20,8 +20,8 @@ public class ApplicationEntity {
     @Column(name = "package_name")
     private String packageName;
 
-    @Column(name = "is_active")
-    private Boolean active;
+    @Column(name = "network_analysis_enabled")
+    private Boolean networkAnalysisEnabled;
 
     protected ApplicationEntity() {
     }

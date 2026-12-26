@@ -8,7 +8,7 @@ from tests.queries import (
     SELECT_APP_METRICS_ROW,
     SELECT_REVIEW_CONTENTS,
 )
-from utils.db import Application, fetch_active_apps, insert_app_metrics, upsert_reviews
+from utils.db import Application, fetch_crawl_enabled_apps, insert_app_metrics, upsert_reviews
 from utils.db.connection import get_db_cursor
 
 
@@ -40,11 +40,11 @@ def review_model(review_id: str, content: str) -> Review:
     )
 
 
-def test_returns_only_active_applications(clean_database):
+def test_returns_only_crawl_enabled_applications(clean_database):
     with get_db_cursor() as cursor:
         cursor.execute(INSERT_ACTIVE_AND_INACTIVE_APPLICATIONS)
 
-    applications = fetch_active_apps()
+    applications = fetch_crawl_enabled_apps()
 
     assert len(applications) == 1
     assert applications[0] == Application(

@@ -1,9 +1,9 @@
 SELECT_HEALTH_CHECK = "SELECT 1;"
 
-SELECT_ACTIVE_APPLICATIONS = """
+SELECT_CRAWL_ENABLED_APPLICATIONS = """
     SELECT id, title, package_name
     FROM applications
-    WHERE is_active = TRUE
+    WHERE crawl_enabled = TRUE
     ORDER BY id;
 """
 

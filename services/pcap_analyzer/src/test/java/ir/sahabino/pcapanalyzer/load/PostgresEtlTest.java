@@ -48,13 +48,17 @@ class PostgresEtlTest {
     }
 
     @Test
-    void testOnlyActiveApplicationsAreLoaded() throws SQLException {
+    void testOnlyNetworkAnalysisEnabledApplicationsAreLoaded() throws SQLException {
         // Given
         int activeId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         int inactiveId = PostgresContainerExtension.seedApplication("Pinno", "app.pinno", false);
+        try (Connection connection = PostgresContainerExtension.openConnection();
+                Statement statement = connection.createStatement()) {
+            statement.executeUpdate("UPDATE applications SET crawl_enabled = TRUE WHERE id = " + inactiveId);
+        }
 
         // When
-        List<Application> applications = inputs.activeApplications();
+        List<Application> applications = inputs.networkAnalysisEnabledApplications();
 
         // Then
         assertEquals(1, applications.size());

@@ -1,13 +1,13 @@
 TRUNCATE_ALL_TABLES = "TRUNCATE app_metrics, reviews, network_metrics, applications RESTART IDENTITY CASCADE;"
 
 INSERT_APPLICATION_RETURNING_ID = (
-    "INSERT INTO applications (title, package_name, category, is_active) VALUES (%s, %s, 'Games', %s) RETURNING id;"
+    "INSERT INTO applications (title, package_name, category, crawl_enabled) VALUES (%s, %s, 'Games', %s) RETURNING id;"
 )
 
 INSERT_ACTIVE_AND_INACTIVE_APPLICATIONS = (
-    "INSERT INTO applications (title, package_name, category, is_active) VALUES"
-    " ('Telegram', 'org.telegram.messenger', 'Messaging', TRUE),"
-    " ('Inactive', 'com.inactive.app', 'Games', FALSE);"
+    "INSERT INTO applications (title, package_name, category, crawl_enabled, network_analysis_enabled) VALUES"
+    " ('Telegram', 'org.telegram.messenger', 'Messaging', TRUE, FALSE),"
+    " ('NetworkOnly', 'com.network.only', 'Messaging', FALSE, TRUE);"
 )
 
 COUNT_APP_METRICS = "SELECT count(*) FROM app_metrics;"

@@ -20,7 +20,7 @@ def _count(query: str, parameters: tuple = ()) -> int:
         return cursor.fetchone()[0]
 
 
-def test_crawls_every_active_application_into_the_database(monkeypatch, clean_database, seed_application):
+def test_crawls_every_enabled_application_into_the_database(monkeypatch, clean_database, seed_application):
     monkeypatch.setattr("job.DELAY_RANGE", (0, 0))
     first_app_id = seed_application("Telegram", "org.telegram.messenger")
     second_app_id = seed_application("WhatsApp", "com.whatsapp")
@@ -42,7 +42,7 @@ def test_crawls_every_active_application_into_the_database(monkeypatch, clean_da
     ]
 
 
-def test_skips_the_cycle_when_no_application_is_active(clean_database):
+def test_skips_the_cycle_when_no_application_is_enabled_for_crawling(clean_database):
     Crawler(scraper=stub_scraper(StubPlayStore())).run()
 
     assert _count(COUNT_APP_METRICS) == 0

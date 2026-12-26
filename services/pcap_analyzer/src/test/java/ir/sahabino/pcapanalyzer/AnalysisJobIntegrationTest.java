@@ -98,7 +98,7 @@ class AnalysisJobIntegrationTest {
 
     private AnalysisJob job() {
         return new AnalysisJob(
-                new CaptureExtractor(settings, inputs.activeApplications(), inputs::alreadyAnalyzed),
+                new CaptureExtractor(settings, inputs.networkAnalysisEnabledApplications(), inputs::alreadyAnalyzed),
                 new CaptureAnalyzer(),
                 loader);
     }
