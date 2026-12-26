@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
-from configs import FALLBACK_VERSION_LABEL
+import pytest
+
 from models import AppMetrics, Review
 
 from tests.builders import REVIEWED_AT, STORE_UPDATED_EPOCH_SECONDS, raw_review
@@ -33,14 +34,15 @@ def test_translates_a_full_app_payload_into_the_metrics_model():
     assert metrics.scraped_at == SCRAPED_AT
 
 
-def test_minimal_app_payload_falls_back_to_the_default_version_and_score():
+def test_minimal_app_payload_preserves_missing_nullable_values():
     metrics = AppMetrics.from_scraped_payload({}, SCRAPED_AT)
 
     assert metrics.min_installs is None
-    assert metrics.score == 0.0
-    assert metrics.version == FALLBACK_VERSION_LABEL
-    assert metrics.ad_supported is False
+    assert metrics.score is None
+    assert metrics.version is None
+    assert metrics.ad_supported is None
     assert metrics.store_updated_at is None
+    assert metrics.to_record()["score"] is None
 
 
 def test_translates_a_full_review_payload_into_the_review_model():
@@ -57,3 +59,31 @@ def test_translates_a_full_review_payload_into_the_review_model():
 
 def test_review_without_an_id_is_dropped():
     assert Review.from_scraped_payload({"userName": "Reviewer"}, SCRAPED_AT) is None
+
+
+def test_missing_review_fields_remain_null_in_storage_record():
+    review = Review.from_scraped_payload({"reviewId": "r2"}, SCRAPED_AT)
+
+    assert review is not None
+    assert review.to_record() == {
+        "review_id": "r2", "user_name": None, "score": None,
+        "thumbs_up_count": None, "content": None, "review_at": None,
+        "scraped_at": SCRAPED_AT,
+    }
+
+
+def test_metrics_storage_record_uses_database_column_names():
+    metrics = AppMetrics.from_scraped_payload({"reviews": 3, "adSupported": False}, SCRAPED_AT)
+
+    assert metrics.to_record()["reviews_count"] == 3
+    assert metrics.to_record()["ad_supported"] is False
+
+
+def test_rejects_naive_review_timestamp():
+    with pytest.raises(ValueError, match="timezone"):
+        Review.from_scraped_payload({"reviewId": "r3", "at": datetime(2026, 11, 14)}, SCRAPED_AT)
+
+
+def test_rejects_out_of_range_score():
+    with pytest.raises(ValueError, match="score"):
+        AppMetrics.from_scraped_payload({"score": 6}, SCRAPED_AT)
