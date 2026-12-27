@@ -34,8 +34,10 @@ public final class ConfigLoader {
 
     private static final String CAPTURE = "capture";
     private static final String DATABASE = "database";
+    private static final String ANALYSIS = "analysis";
     private static final Set<String> CAPTURE_KEYS = Set.of("root", "extensions", "mark-processed");
     private static final Set<String> DATABASE_KEYS = Set.of("host", "port", "database", "user", "password");
+    private static final Set<String> ANALYSIS_KEYS = Set.of("handshake-rtt-policy", "invalid-packet-policy");
 
     private ConfigLoader() {
     }
@@ -51,8 +53,10 @@ public final class ConfigLoader {
         Map<String, Object> document = readDocument(environment.get(CONFIG_FILE_VARIABLE));
         Section capture = section(document, CAPTURE);
         Section database = section(document, DATABASE);
+        Section analysis = section(document, ANALYSIS);
         capture.rejectUnknownKeys(CAPTURE_KEYS);
         database.rejectUnknownKeys(DATABASE_KEYS);
+        analysis.rejectUnknownKeys(ANALYSIS_KEYS);
 
         CaptureSettings captureSettings = new CaptureSettings(
                 Path.of(value(environment, "PCAP_ROOT", capture, "root", CaptureSettings.DEFAULT_ROOT)),
@@ -64,7 +68,20 @@ public final class ConfigLoader {
                 value(environment, "POSTGRES_DB", database, "database", DatabaseConfig.DEFAULT_DATABASE),
                 value(environment, "POSTGRES_USER", database, "user", DatabaseConfig.DEFAULT_USER),
                 value(environment, "POSTGRES_PASSWORD", database, "password", DatabaseConfig.DEFAULT_PASSWORD));
-        return new AnalyzerConfig(captureSettings, databaseConfig);
+        AnalysisSettings analysisSettings = new AnalysisSettings(
+                policy(value(environment, "HANDSHAKE_RTT_POLICY", analysis, "handshake-rtt-policy", "FIRST_SYN"),
+                        AnalysisSettings.HandshakeRttPolicy.class, "analysis.handshake-rtt-policy"),
+                policy(value(environment, "INVALID_PACKET_POLICY", analysis, "invalid-packet-policy", "FAIL_CAPTURE"),
+                        AnalysisSettings.InvalidPacketPolicy.class, "analysis.invalid-packet-policy"));
+        return new AnalyzerConfig(captureSettings, databaseConfig, analysisSettings);
+    }
+
+    private static <T extends Enum<T>> T policy(String value, Class<T> type, String path) {
+        try {
+            return Enum.valueOf(type, value);
+        } catch (IllegalArgumentException exception) {
+            throw new ConfigurationException("invalid " + path + ": " + value, exception);
+        }
     }
 
     private static Map<String, Object> readDocument(String externalPath) {

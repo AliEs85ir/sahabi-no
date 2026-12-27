@@ -21,3 +21,8 @@ database:
   database: sahabino_db
   user: sahabino_user
   password: sahabino_secret_2026
+
+analysis:
+  # Override with HANDSHAKE_RTT_POLICY or INVALID_PACKET_POLICY.
+  handshake-rtt-policy: FIRST_SYN
+  invalid-packet-policy: FAIL_CAPTURE

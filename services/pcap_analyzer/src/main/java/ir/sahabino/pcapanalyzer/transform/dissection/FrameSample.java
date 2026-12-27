@@ -11,7 +11,7 @@ import java.util.Objects;
  * <ul>
  *   <li>{@link Transport} — TCP or UDP traffic, with the segment it carried;</li>
  *   <li>{@link Unrelated} — valid traffic that is not TCP/UDP (ICMP, ARP, ...), counted by wire bytes only;</li>
- *   <li>{@link Malformed} — a frame that could not be dissected, counted but not measured.</li>
+ *   <li>{@link Malformed} — a frame that could not be dissected; the analysis policy handles it.</li>
  * </ul>
  */
 public sealed interface FrameSample permits FrameSample.Transport, FrameSample.Unrelated, FrameSample.Malformed {

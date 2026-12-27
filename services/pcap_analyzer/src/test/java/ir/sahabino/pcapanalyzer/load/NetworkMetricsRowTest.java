@@ -16,7 +16,7 @@ class NetworkMetricsRowTest {
 
     private static final String HASH = "a".repeat(64);
     private static final CaptureMetrics METRICS = new CaptureMetrics(
-            OptionalDouble.of(0.05), 1, 2, 3, 262, 100, OptionalInt.of(443), 0);
+            OptionalDouble.of(0.05), 1, 2, 3, 262, 100, OptionalDouble.of(162.0 / 262), OptionalInt.of(443));
 
     @Test
     void testARowCarriesTheCaptureIdentityAndItsMetrics() {

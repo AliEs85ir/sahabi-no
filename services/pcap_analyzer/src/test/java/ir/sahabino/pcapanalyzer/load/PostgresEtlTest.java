@@ -82,7 +82,8 @@ class PostgresEtlTest {
                 "upload",
                 "capture-1.pcap",
                 "b".repeat(64),
-                new CaptureMetrics(OptionalDouble.of(0.05), 1, 2, 3, 262, 100, OptionalInt.of(443), 0));
+                new CaptureMetrics(OptionalDouble.of(0.05), 1, 2, 3, 262, 100,
+                        OptionalDouble.of(162.0 / 262), OptionalInt.of(443)));
 
         // When
         assertTrue(loader.store(row));
@@ -121,7 +122,8 @@ class PostgresEtlTest {
                 "upload",
                 "capture-1.pcap",
                 "c".repeat(64),
-                new CaptureMetrics(OptionalDouble.empty(), 0, 0, 0, 0, 0, OptionalInt.empty(), 0));
+                new CaptureMetrics(OptionalDouble.empty(), 0, 0, 0, 0, 0,
+                        OptionalDouble.empty(), OptionalInt.empty()));
 
         // When
         assertTrue(loader.store(row));
@@ -149,7 +151,8 @@ class PostgresEtlTest {
                 "upload",
                 "capture-1.pcap",
                 "d".repeat(64),
-                new CaptureMetrics(OptionalDouble.empty(), 0, 0, 0, 10, 0, OptionalInt.empty(), 0));
+                new CaptureMetrics(OptionalDouble.empty(), 0, 0, 0, 10, 0,
+                        OptionalDouble.of(1.0), OptionalInt.empty()));
         assertTrue(loader.store(row));
 
         // The loader also handles a duplicate discovered after the initial lookup.

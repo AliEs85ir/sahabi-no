@@ -31,6 +31,7 @@ class ConfigLoaderTest {
         assertEquals("localhost", config.database().host());
         assertEquals(5432, config.database().port());
         assertEquals("sahabino_db", config.database().database());
+        assertEquals(AnalysisSettings.defaults(), config.analysis());
     }
 
     @Test
@@ -187,5 +188,23 @@ class ConfigLoaderTest {
 
     private Path writeDocument(String content) throws IOException {
         return Files.writeString(tempDirectory.resolve("analyzer-" + System.nanoTime() + ".yaml"), content);
+    }
+
+    @Test
+    void testAnalysisPoliciesCanBeOverriddenAndInvalidValuesAreRejected() throws IOException {
+        Path document = writeDocument("""
+                analysis:
+                  handshake-rtt-policy: EXCLUDE_RETRANSMITTED
+                  invalid-packet-policy: SKIP_PACKET
+                """);
+        AnalyzerConfig config = ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString()));
+        assertEquals(AnalysisSettings.HandshakeRttPolicy.EXCLUDE_RETRANSMITTED,
+                config.analysis().handshakeRttPolicy());
+        assertEquals(AnalysisSettings.InvalidPacketPolicy.FAIL_CAPTURE, ConfigLoader.load(Map.of(
+                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "INVALID_PACKET_POLICY", "FAIL_CAPTURE"))
+                .analysis().invalidPacketPolicy());
+        ConfigurationException invalid = assertThrows(ConfigurationException.class, () -> ConfigLoader.load(Map.of(
+                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "HANDSHAKE_RTT_POLICY", "UNKNOWN")));
+        assertTrue(invalid.getMessage().contains("analysis.handshake-rtt-policy"));
     }
 }

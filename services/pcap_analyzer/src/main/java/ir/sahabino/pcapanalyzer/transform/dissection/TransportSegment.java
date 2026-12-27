@@ -24,7 +24,7 @@ public sealed interface TransportSegment permits TransportSegment.Tcp, Transport
     /**
      * One TCP segment.
      *
-     * @param sequenceNumber sequence number of the first payload byte, as an unsigned 32-bit value
+     * @param sequenceNumber sequence number of the segment (including SYN when present), as an unsigned 32-bit value
      * @param windowIsZero whether the receiver advertised a zero window with this segment
      */
     record Tcp(
@@ -35,7 +35,9 @@ public sealed interface TransportSegment permits TransportSegment.Tcp, Transport
             boolean syn,
             boolean ack,
             boolean rst,
-            boolean windowIsZero) implements TransportSegment {
+            boolean windowIsZero,
+            boolean fin,
+            long acknowledgmentNumber) implements TransportSegment {
 
         public Tcp {
             Objects.requireNonNull(source, "source");

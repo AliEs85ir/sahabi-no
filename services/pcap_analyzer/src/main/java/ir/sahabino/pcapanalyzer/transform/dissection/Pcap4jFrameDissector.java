@@ -13,18 +13,16 @@ import org.pcap4j.packet.TcpPacket;
 import org.pcap4j.packet.UdpPacket;
 import org.pcap4j.packet.factory.PacketFactories;
 import org.pcap4j.packet.namednumber.DataLinkType;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import ir.sahabino.pcapanalyzer.transform.CaptureFormatException;
 
 /** Uses Pcap4J to decode frames and selects the fields needed by the metrics. */
 public final class Pcap4jFrameDissector {
 
-    private static final Logger logger = LoggerFactory.getLogger(Pcap4jFrameDissector.class);
     private static final int UDP_HEADER_BYTES = 8;
     private static final int DLT_IPV4 = 228;
     private static final int DLT_IPV6 = 229;
+    private static final int LINKTYPE_RAW = 101;
 
     public void checkLinkType(DataLinkType type) {
         if (!DataLinkType.EN10MB.equals(type) && !DataLinkType.LINUX_SLL.equals(type)
@@ -34,6 +32,10 @@ public final class Pcap4jFrameDissector {
     }
 
     public FrameSample dissect(byte[] frame, DataLinkType linkType, double timestampSeconds) {
+        return dissect(frame, linkType, timestampSeconds, -1);
+    }
+
+    public FrameSample dissect(byte[] frame, DataLinkType linkType, double timestampSeconds, int validatedPayloadLength) {
         try {
             Packet packet = isDirectIp(linkType)
                     ? IpSelector.newPacket(frame, 0, frame.length)
@@ -49,18 +51,19 @@ public final class Pcap4jFrameDissector {
             }
             return ip == null
                     ? new FrameSample.Unrelated(frame.length)
-                    : sampleOf(packet, ip, frame.length, timestampSeconds);
+                    : sampleOf(packet, ip, frame.length, timestampSeconds, validatedPayloadLength);
         } catch (IllegalRawDataException | IndexOutOfBoundsException | IllegalArgumentException exception) {
-            logger.debug("skipping an undissectable frame: {}", exception.toString());
             return FrameSample.Malformed.INSTANCE;
         }
     }
 
     private static boolean isDirectIp(DataLinkType type) {
-        return type.value() == DLT_IPV4 || type.value() == DLT_IPV6;
+        return type.value() == DLT_IPV4 || type.value() == DLT_IPV6 || type.value() == LINKTYPE_RAW
+                || DataLinkType.RAW.equals(type);
     }
 
-    private FrameSample sampleOf(Packet packet, IpPacket ipPacket, int frameBytes, double timestampSeconds) {
+    private FrameSample sampleOf(Packet packet, IpPacket ipPacket, int frameBytes, double timestampSeconds,
+            int validatedPayloadLength) {
         int internetPayloadBytes = internetPayloadBytes(ipPacket);
         int capturedTransportBytes = frameBytes;
         for (Packet layer : packet) {
@@ -72,7 +75,8 @@ public final class Pcap4jFrameDissector {
 
         TcpPacket tcpPacket = ipPacket.get(TcpPacket.class);
         if (tcpPacket != null) {
-            int payloadBytes = payloadBytes(internetPayloadBytes - tcpPacket.getHeader().length(), capturedTransportBytes - tcpPacket.getHeader().length());
+            int payloadBytes = validatedPayloadLength >= 0 ? validatedPayloadLength
+                    : payloadBytes(internetPayloadBytes - tcpPacket.getHeader().length(), capturedTransportBytes - tcpPacket.getHeader().length());
             return new FrameSample.Transport(
                     frameBytes, timestampSeconds, tcpSegment(ipPacket, tcpPacket, payloadBytes));
         }
@@ -83,7 +87,8 @@ public final class Pcap4jFrameDissector {
             int datagramBytes = declaredDatagramBytes >= UDP_HEADER_BYTES && declaredDatagramBytes <= internetPayloadBytes
                     ? declaredDatagramBytes
                     : internetPayloadBytes;
-            int payloadBytes = payloadBytes(datagramBytes - UDP_HEADER_BYTES, capturedTransportBytes - UDP_HEADER_BYTES);
+            int payloadBytes = validatedPayloadLength >= 0 ? validatedPayloadLength
+                    : payloadBytes(datagramBytes - UDP_HEADER_BYTES, capturedTransportBytes - UDP_HEADER_BYTES);
             return new FrameSample.Transport(
                     frameBytes, timestampSeconds, udpSegment(ipPacket, udpPacket, payloadBytes));
         }
@@ -101,7 +106,9 @@ public final class Pcap4jFrameDissector {
                 header.getSyn(),
                 header.getAck(),
                 header.getRst(),
-                header.getWindowAsInt() == 0);
+                header.getWindowAsInt() == 0,
+                header.getFin(),
+                Integer.toUnsignedLong(header.getAcknowledgmentNumber()));
     }
 
     private TransportSegment udpSegment(IpPacket ipPacket, UdpPacket udpPacket, int payloadBytes) {
