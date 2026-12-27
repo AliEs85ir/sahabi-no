@@ -38,9 +38,9 @@ public final class TcpConnectionTracker {
         if (!current.hasInitialSyn() || current.closed()) {
             return true;
         }
-        // A reverse SYN during an open handshake is ambiguous, not a new generation.
+        // A reverse SYN is ambiguous until the earlier handshake has a matching SYN-ACK.
         if (current.initiatingDirection() != direction) {
-            return false;
+            return current.matchingSynAckTime() != null;
         }
         return current.initialSynSequence() != packet.sequenceNumber();
     }

@@ -79,7 +79,9 @@ public final class TcpConnectionState {
                 initialSynSequence = packet.sequenceNumber();
                 initialSynTime = timestamp;
             } else if (initiatingDirection == direction && initialSynSequence == packet.sequenceNumber()) {
-                retransmittedSyn = true;
+                if (matchingSynAckTime == null) {
+                    retransmittedSyn = true;
+                }
             } else {
                 ambiguousHandshake = true;
                 roleConflicted = true;

@@ -58,6 +58,31 @@ class CaptureAnalyzerTest {
                 frame(2, reverse(300, 102, SYN | ACK, 0)))).handshakeRttAverage().isEmpty());
     }
 
+    @Test void lateDuplicateSynDoesNotInvalidateAnAlreadyMatchedHandshake() throws IOException {
+        List<TimedFrame> frames = List.of(
+                frame(1, tcp(100, 0, SYN, 0)),
+                frame(1.05, reverse(300, 101, SYN | ACK, 0)),
+                frame(1.1, tcp(100, 0, SYN, 0)));
+        CaptureMetrics metrics = analyze(frames, new AnalysisSettings(
+                HandshakeRttPolicy.EXCLUDE_RETRANSMITTED, InvalidPacketPolicy.FAIL_CAPTURE));
+        assertEquals(0.05, metrics.handshakeRttAverage().orElseThrow(), 1e-9);
+        assertEquals(1, metrics.retransmissions());
+    }
+
+    @Test void reverseSynAfterMatchedHandshakeStartsAnIndependentConnection() throws IOException {
+        List<TimedFrame> frames = List.of(
+                frame(1, tcp(100, 0, SYN, 0)),
+                frame(1.1, reverse(300, 101, SYN | ACK, 0)),
+                frame(1.2, tcp(101, 301, ACK, 5)),
+                frame(2, reverse(300, 0, SYN, 0)),
+                frame(2.2, tcp(1000, 301, SYN | ACK, 0)),
+                frame(2.3, reverse(301, 1001, ACK, 10)));
+        CaptureMetrics metrics = analyze(frames);
+        assertEquals(0, metrics.retransmissions());
+        assertEquals(0.15, metrics.handshakeRttAverage().orElseThrow(), 1e-9);
+        assertEquals(CLIENT_PORT, metrics.dominantServerPort().orElseThrow());
+    }
+
     @Test void handshakeRejectsWrongAckAndNegativeTimeButRoleRemainsKnown() throws IOException {
         List<TimedFrame> frames = List.of(frame(2, tcp(100, 0, SYN, 0)),
                 frame(2.1, reverse(300, 102, SYN | ACK, 0)),
