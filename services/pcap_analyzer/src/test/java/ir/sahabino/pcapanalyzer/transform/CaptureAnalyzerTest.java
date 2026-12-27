@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -18,6 +21,9 @@ import ir.sahabino.pcapanalyzer.config.AnalysisSettings.InvalidPacketPolicy;
 import ir.sahabino.pcapanalyzer.support.SyntheticTraffic;
 import ir.sahabino.pcapanalyzer.support.TestPcapFiles;
 import ir.sahabino.pcapanalyzer.support.TimedFrame;
+import ir.sahabino.pcapanalyzer.transform.reader.CaptureReader;
+import ir.sahabino.pcapanalyzer.transform.reader.RawPacket;
+import ir.sahabino.pcapanalyzer.transform.parser.PacketParser;
 
 class CaptureAnalyzerTest {
     @TempDir Path directory;
@@ -154,6 +160,71 @@ class CaptureAnalyzerTest {
         TestPcapFiles.writePcap(second, List.of(frame(2, tcp(100, 0, SYN, 0))));
         assertEquals(0, analyzer.analyze(first).retransmissions());
         assertEquals(0, analyzer.analyze(second).retransmissions());
+    }
+
+    @Test void resetEndsGenerationAndReverseSynDoesNotInventAnotherConnection() throws IOException {
+        List<TimedFrame> resetReuse = List.of(frame(1, tcp(100, 0, SYN, 0)),
+                frame(2, reverse(300, 101, SYN | ACK, 0)), frame(3, tcp(101, 0, RST, 0)),
+                frame(4, tcp(100, 0, SYN, 0)), frame(5, reverse(400, 101, SYN | ACK, 0)));
+        assertEquals(0, analyze(resetReuse).retransmissions());
+        assertEquals(1, analyze(resetReuse).handshakeRttAverage().orElseThrow(), 1e-9);
+
+        List<TimedFrame> reverseSyn = List.of(frame(1, tcp(100, 0, SYN, 0)),
+                frame(1.1, reverse(300, 0, SYN, 0)), frame(1.2, reverse(300, 101, SYN | ACK, 0)),
+                frame(1.3, tcp(101, 0, ACK, 10)));
+        CaptureMetrics ambiguous = analyze(reverseSyn);
+        assertTrue(ambiguous.handshakeRttAverage().isEmpty());
+        assertTrue(ambiguous.dominantServerPort().isEmpty());
+    }
+
+    @Test void nanosecondRttNearCurrentUnixTimeRetainsPrecision() throws IOException {
+        byte[] syn = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
+                100, SYN, new byte[0]);
+        byte[] synAck = SyntheticTraffic.tcpFrame(SERVER, CLIENT, SERVER_PORT, CLIENT_PORT,
+                300, 101, SYN | ACK, 100, new byte[0]);
+        Path file = directory.resolve("nanosecond.pcap");
+        ByteBuffer bytes = ByteBuffer.allocate(24 + 16 + syn.length + 16 + synAck.length - 14)
+                .order(ByteOrder.LITTLE_ENDIAN);
+        bytes.putInt(0xa1b23c4d).putShort((short) 2).putShort((short) 4);
+        bytes.putInt(0).putInt(0).putInt(65535).putInt(101);
+        bytes.putInt(1_700_000_000).putInt(1).putInt(syn.length).putInt(syn.length).put(syn);
+        byte[] rawSynAck = Arrays.copyOfRange(synAck, 14, synAck.length);
+        bytes.putInt(1_700_000_000).putInt(2).putInt(rawSynAck.length).putInt(rawSynAck.length).put(rawSynAck);
+        Files.write(file, bytes.array());
+        assertEquals(1e-9, new CaptureAnalyzer().analyze(file).handshakeRttAverage().orElseThrow(), 1e-15);
+    }
+
+    @Test void injectedReaderIsClosedAndUsed() {
+        boolean[] closed = {false};
+        CaptureAnalyzer analyzer = new CaptureAnalyzer(AnalysisSettings.defaults(), new PacketParser(), path ->
+                new CaptureReader() {
+                    private boolean read;
+                    @Override public int linkType() { return 101; }
+                    @Override public RawPacket next() {
+                        if (read) return null;
+                        read = true;
+                        byte[] packet = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT,
+                                SERVER_PORT, 1, ACK, new byte[5]);
+                        return new RawPacket(packet, packet.length, Instant.EPOCH);
+                    }
+                    @Override public void close() { closed[0] = true; }
+                });
+        assertEquals(5, analyzer.analyze(directory.resolve("unused.pcap")).payloadBytes());
+        assertTrue(closed[0]);
+    }
+
+    @Test void ipTunnelDoesNotUseInnerTcpEndpoints() throws IOException {
+        byte[] inner = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
+                1, ACK, new byte[5]);
+        byte[] outer = Arrays.copyOf(inner, 20 + inner.length);
+        outer[2] = (byte) ((outer.length >>> 8) & 255);
+        outer[3] = (byte) (outer.length & 255);
+        outer[9] = 4; // IP-in-IP, which is not an analyzed transport protocol.
+        System.arraycopy(inner, 0, outer, 20, inner.length);
+        CaptureMetrics metrics = analyze(List.of(frame(1, outer)), 101);
+        assertEquals(outer.length, metrics.transferredBytes());
+        assertEquals(0, metrics.payloadBytes());
+        assertTrue(metrics.dominantServerPort().isEmpty());
     }
 
     @Test void tupleReuseStartsANewConnectionWithoutMixingSequenceRanges() throws IOException {

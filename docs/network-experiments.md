@@ -30,4 +30,6 @@ Handshake RTT uses the first SYN to the first matching SYN-ACK, in capture times
 
 The captures can include app background traffic, capture start or stop gaps, encrypted application data and retransmitted bytes. PCAPdroid payload totals cannot establish unique file bytes, application throughput or service failure. Fragment reassembly, TCP Fast Open RTT and PCAPNG are outside this analyzer's scope.
 
+PCAPdroid captures traffic from a VPN/proxy viewpoint. Its TCP handshakes, resets, sequence overlaps and receive-window announcements describe the observed legs at that viewpoint; a proxy or VPN may terminate or transform a connection. These indicators therefore cannot, by themselves, establish the behavior of the remote server or end-to-end packet loss.
+
 For relevant tests with Java 17, run `mvn test` in `services/pcap_analyzer`. The PostgreSQL integration tests use an isolated Testcontainers database and require a running Docker daemon. `mvn -DskipTests package` builds the service jar without running tests.

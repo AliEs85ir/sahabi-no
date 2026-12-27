@@ -1,6 +1,7 @@
 package ir.sahabino.pcapanalyzer.transform.dissection;
 
 import java.net.InetAddress;
+import java.time.Instant;
 
 import org.pcap4j.packet.IllegalRawDataException;
 import org.pcap4j.packet.IllegalPacket;
@@ -32,10 +33,12 @@ public final class Pcap4jFrameDissector {
     }
 
     public FrameSample dissect(byte[] frame, DataLinkType linkType, double timestampSeconds) {
-        return dissect(frame, linkType, timestampSeconds, -1);
+        long seconds = (long) timestampSeconds;
+        return dissect(frame, linkType, Instant.ofEpochSecond(seconds,
+                Math.round((timestampSeconds - seconds) * 1_000_000_000L)), -1);
     }
 
-    public FrameSample dissect(byte[] frame, DataLinkType linkType, double timestampSeconds, int validatedPayloadLength) {
+    public FrameSample dissect(byte[] frame, DataLinkType linkType, Instant timestamp, int validatedPayloadLength) {
         try {
             Packet packet = isDirectIp(linkType)
                     ? IpSelector.newPacket(frame, 0, frame.length)
@@ -51,7 +54,7 @@ public final class Pcap4jFrameDissector {
             }
             return ip == null
                     ? new FrameSample.Unrelated(frame.length)
-                    : sampleOf(packet, ip, frame.length, timestampSeconds, validatedPayloadLength);
+                    : sampleOf(packet, ip, frame.length, timestamp, validatedPayloadLength);
         } catch (IllegalRawDataException | IndexOutOfBoundsException | IllegalArgumentException exception) {
             return FrameSample.Malformed.INSTANCE;
         }
@@ -62,7 +65,7 @@ public final class Pcap4jFrameDissector {
                 || DataLinkType.RAW.equals(type);
     }
 
-    private FrameSample sampleOf(Packet packet, IpPacket ipPacket, int frameBytes, double timestampSeconds,
+    private FrameSample sampleOf(Packet packet, IpPacket ipPacket, int frameBytes, Instant timestamp,
             int validatedPayloadLength) {
         int internetPayloadBytes = internetPayloadBytes(ipPacket);
         int capturedTransportBytes = frameBytes;
@@ -78,7 +81,7 @@ public final class Pcap4jFrameDissector {
             int payloadBytes = validatedPayloadLength >= 0 ? validatedPayloadLength
                     : payloadBytes(internetPayloadBytes - tcpPacket.getHeader().length(), capturedTransportBytes - tcpPacket.getHeader().length());
             return new FrameSample.Transport(
-                    frameBytes, timestampSeconds, tcpSegment(ipPacket, tcpPacket, payloadBytes));
+                    frameBytes, timestamp, tcpSegment(ipPacket, tcpPacket, payloadBytes));
         }
 
         UdpPacket udpPacket = ipPacket.get(UdpPacket.class);
@@ -90,7 +93,7 @@ public final class Pcap4jFrameDissector {
             int payloadBytes = validatedPayloadLength >= 0 ? validatedPayloadLength
                     : payloadBytes(datagramBytes - UDP_HEADER_BYTES, capturedTransportBytes - UDP_HEADER_BYTES);
             return new FrameSample.Transport(
-                    frameBytes, timestampSeconds, udpSegment(ipPacket, udpPacket, payloadBytes));
+                    frameBytes, timestamp, udpSegment(ipPacket, udpPacket, payloadBytes));
         }
 
         return new FrameSample.Unrelated(frameBytes);

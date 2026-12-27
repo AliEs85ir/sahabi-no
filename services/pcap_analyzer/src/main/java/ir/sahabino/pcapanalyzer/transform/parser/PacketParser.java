@@ -55,17 +55,19 @@ public final class PacketParser {
         }
         if (etherType != 0x0800 && etherType != 0x86dd) return new FrameSample.Unrelated(frame.length);
         int validatedPayloadLength = validateIp(frame, offset, etherType == 0x0800);
+        // Outer IP protocols other than TCP/UDP are unrelated traffic, even if a tunnel contains TCP.
+        if (validatedPayloadLength < 0) return new FrameSample.Unrelated(frame.length);
         // SLL2 is not decoded by the pinned Pcap4J version. Its fixed header is checked above.
         byte[] decoded = linkType == SLL2 ? Arrays.copyOfRange(frame, offset, frame.length) : frame;
         int decoderType = linkType == SLL2 ? (etherType == 0x0800 ? IPV4 : IPV6) : linkType;
         FrameSample sample = dissector.dissect(decoded, DataLinkType.getInstance(decoderType),
-                raw.timestampSeconds(), validatedPayloadLength);
+                raw.timestamp(), validatedPayloadLength);
         if (sample == FrameSample.Malformed.INSTANCE) throw new IllegalArgumentException("undissectable packet");
         if (validatedPayloadLength >= 0 && !(sample instanceof FrameSample.Transport)) {
             throw new IllegalArgumentException("undecodable transport segment");
         }
         if (sample instanceof FrameSample.Transport transport) {
-            return new FrameSample.Transport(frame.length, transport.timestampSeconds(), transport.segment());
+            return new FrameSample.Transport(frame.length, transport.timestamp(), transport.segment());
         }
         return new FrameSample.Unrelated(frame.length);
     }

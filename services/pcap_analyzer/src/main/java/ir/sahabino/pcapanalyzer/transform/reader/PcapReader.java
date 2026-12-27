@@ -6,6 +6,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 
 import ir.sahabino.pcapanalyzer.transform.CaptureFormatException;
 
@@ -68,7 +69,8 @@ public final class PcapReader implements CaptureReader {
         byte[] bytes = input.readNBytes((int) captured);
         if (bytes.length != captured) throw new CaptureFormatException("incomplete PCAP record body");
         remainingBytes -= captured;
-        return new RawPacket(bytes, (int) original, seconds + (double) fraction / fractionUnits);
+        long nanoseconds = fractionUnits == 1_000_000L ? fraction * 1_000L : fraction;
+        return new RawPacket(bytes, (int) original, Instant.ofEpochSecond(seconds, nanoseconds));
     }
 
     @Override public void close() throws IOException { input.close(); }

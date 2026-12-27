@@ -19,10 +19,14 @@ final class CaptureAnalysisSession {
     private final ZeroWindowAccumulator zeroWindows = new ZeroWindowAccumulator();
     private final TcpResetAccumulator resets = new TcpResetAccumulator();
     private final DominantServerPortAccumulator ports = new DominantServerPortAccumulator();
-    private final TcpConnectionTracker connections = new TcpConnectionTracker(ports::complete);
+    private final TcpConnectionTracker connections;
 
     CaptureAnalysisSession(AnalysisSettings settings) {
         handshake = new HandshakeRttAccumulator(settings.handshakeRttPolicy());
+        connections = new TcpConnectionTracker(connection -> {
+            handshake.complete(connection);
+            ports.complete(connection);
+        });
     }
 
     void observe(FrameSample sample) {
@@ -32,11 +36,10 @@ final class CaptureAnalysisSession {
             TransportSegment segment = transport.segment();
             volume.add(sample.frameBytes(), segment.payloadLength());
             if (segment instanceof TransportSegment.Tcp tcp) {
-                var observation = connections.observe(tcp);
+                var observation = connections.observe(tcp, transport.timestamp());
                 var connection = observation.connection();
                 var direction = observation.direction();
                 connection.addPayload(tcp.payloadLength());
-                handshake.observe(tcp, connection, direction, transport.timestampSeconds());
                 retransmissions.observe(tcp, connection, direction);
                 zeroWindows.observe(tcp);
                 resets.observe(tcp);

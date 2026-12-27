@@ -1,6 +1,7 @@
 package ir.sahabino.pcapanalyzer.transform.dissection;
 
 import java.util.Objects;
+import java.time.Instant;
 
 /**
  * What one captured frame contributes to the metrics.
@@ -24,10 +25,11 @@ public sealed interface FrameSample permits FrameSample.Transport, FrameSample.U
     /**
      * A frame that carried a TCP segment or a UDP datagram.
      */
-    record Transport(int frameBytes, double timestampSeconds, TransportSegment segment) implements FrameSample {
+    record Transport(int frameBytes, Instant timestamp, TransportSegment segment) implements FrameSample {
 
         public Transport {
             Objects.requireNonNull(segment, "segment");
+            Objects.requireNonNull(timestamp, "timestamp");
             if (frameBytes < 0) {
                 throw new IllegalArgumentException("frameBytes must not be negative");
             }
