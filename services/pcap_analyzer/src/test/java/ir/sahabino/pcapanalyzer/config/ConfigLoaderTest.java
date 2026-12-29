@@ -22,7 +22,7 @@ class ConfigLoaderTest {
     @Test
     void testBundledDocumentProvidesTheDefaults() {
         // When
-        AnalyzerConfig config = ConfigLoader.load(Map.of());
+        AnalyzerConfig config = ConfigLoader.load(Map.of("POSTGRES_PASSWORD", "test-password"));
 
         // Then
         assertEquals(Path.of("data/pcap"), config.capture().root());
@@ -32,6 +32,13 @@ class ConfigLoaderTest {
         assertEquals(5432, config.database().port());
         assertEquals("sahabino_db", config.database().database());
         assertEquals(AnalysisSettings.defaults(), config.analysis());
+    }
+
+    @Test
+    void testMissingDatabasePasswordIsRejected() {
+        ConfigurationException exception = assertThrows(ConfigurationException.class,
+                () -> ConfigLoader.load(Map.of()));
+        assertTrue(exception.getMessage().contains("database.password"));
     }
 
     @Test
@@ -96,7 +103,8 @@ class ConfigLoaderTest {
 
         // When
         AnalyzerConfig config = ConfigLoader.load(
-                Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "PCAP_ROOT", "/override"));
+                Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "PCAP_ROOT", "/override",
+                        "POSTGRES_PASSWORD", "test-password"));
 
         // Then
         assertEquals(Path.of("/override"), config.capture().root());
@@ -149,7 +157,8 @@ class ConfigLoaderTest {
         // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
-                () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString())));
+                () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(),
+                        "POSTGRES_PASSWORD", "test-password")));
 
         // Then
         assertTrue(exception.getMessage().contains("between 1 and 65535"), exception.getMessage());
@@ -197,14 +206,17 @@ class ConfigLoaderTest {
                   handshake-rtt-policy: EXCLUDE_RETRANSMITTED
                   invalid-packet-policy: SKIP_PACKET
                 """);
-        AnalyzerConfig config = ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString()));
+        AnalyzerConfig config = ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(),
+                "POSTGRES_PASSWORD", "test-password"));
         assertEquals(AnalysisSettings.HandshakeRttPolicy.EXCLUDE_RETRANSMITTED,
                 config.analysis().handshakeRttPolicy());
         assertEquals(AnalysisSettings.InvalidPacketPolicy.FAIL_CAPTURE, ConfigLoader.load(Map.of(
-                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "INVALID_PACKET_POLICY", "FAIL_CAPTURE"))
+                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "INVALID_PACKET_POLICY", "FAIL_CAPTURE",
+                "POSTGRES_PASSWORD", "test-password"))
                 .analysis().invalidPacketPolicy());
         ConfigurationException invalid = assertThrows(ConfigurationException.class, () -> ConfigLoader.load(Map.of(
-                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "HANDSHAKE_RTT_POLICY", "UNKNOWN")));
+                ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "HANDSHAKE_RTT_POLICY", "UNKNOWN",
+                "POSTGRES_PASSWORD", "test-password")));
         assertTrue(invalid.getMessage().contains("analysis.handshake-rtt-policy"));
     }
 }

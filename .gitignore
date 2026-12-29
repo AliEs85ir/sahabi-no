@@ -12,3 +12,9 @@ data/
 *.pcapng
 *.bin
 *.BIN
+*.dump
+*.backup
+private-backups/
+metabase-login.txt
+/text.txt
+/گزارش/

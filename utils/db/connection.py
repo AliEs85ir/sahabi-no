@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 DB_NAME = os.getenv("POSTGRES_DB", "sahabino_db")
 DB_USER = os.getenv("POSTGRES_USER", "sahabino_user")
-DB_PASSWORD = os.getenv("POSTGRES_PASSWORD", "sahabino_secret_2026")
+DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 DB_HOST = os.getenv("POSTGRES_HOST", "localhost")
 DB_PORT = os.getenv("POSTGRES_PORT", "5432")
 
@@ -22,6 +22,8 @@ _connection: PsycopgConnection | None = None
 
 def _connect() -> PsycopgConnection:
     """Open a fresh psycopg2 connection with TCP keepalives, from the POSTGRES_* env vars."""
+    if not DB_PASSWORD:
+        raise RuntimeError("POSTGRES_PASSWORD must be set")
     return psycopg2.connect(
         dbname=DB_NAME,
         user=DB_USER,

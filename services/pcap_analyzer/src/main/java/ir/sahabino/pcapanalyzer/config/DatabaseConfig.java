@@ -1,7 +1,6 @@
 package ir.sahabino.pcapanalyzer.config;
 
 import java.util.List;
-import java.util.Objects;
 
 import javax.sql.DataSource;
 
@@ -16,7 +15,7 @@ public record DatabaseConfig(String host, int port, String database, String user
     public static final int DEFAULT_PORT = 5432;
     public static final String DEFAULT_DATABASE = "sahabino_db";
     public static final String DEFAULT_USER = "sahabino_user";
-    public static final String DEFAULT_PASSWORD = "sahabino_secret_2026";
+    public static final String DEFAULT_PASSWORD = "";
 
     private static final int CONNECT_TIMEOUT_SECONDS = 10;
 
@@ -24,7 +23,7 @@ public record DatabaseConfig(String host, int port, String database, String user
         requireText(host, "database.host");
         requireText(database, "database.database");
         requireText(user, "database.user");
-        Objects.requireNonNull(password, "database.password must not be null");
+        requireText(password, "database.password");
         if (port < 1 || port > 65535) {
             throw new ConfigurationException("database.port must be between 1 and 65535, was " + port);
         }

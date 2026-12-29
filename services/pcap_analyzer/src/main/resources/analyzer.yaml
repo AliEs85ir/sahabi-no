@@ -20,7 +20,7 @@ database:
   port: 5432
   database: sahabino_db
   user: sahabino_user
-  password: sahabino_secret_2026
+  password: ""
 
 analysis:
   # Override with HANDSHAKE_RTT_POLICY or INVALID_PACKET_POLICY.

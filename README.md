@@ -63,8 +63,14 @@ flowchart LR
 sahabi-no/
 ├── deployment/
 │   ├── docker-compose.yml
+│   ├── docker-compose.demo.yml
 │   ├── init.sql
+│   ├── load_demo.sql
+│   ├── .env.example
 │   └── migrate_application_activation.sql
+├── demo-data/
+├── metabase-export/
+├── scripts/
 ├── services/
 │   ├── crawler/
 │   │   ├── src/
@@ -85,6 +91,31 @@ sahabi-no/
 ```
 
 ## Getting Started
+
+### Demo Mode (historical snapshot)
+
+Demo Mode uses `deployment/docker-compose.demo.yml`, its own PostgreSQL volume and local ports. It starts only PostgreSQL and Metabase; the crawler and PCAP analyzer do not run. It does not use the live database or volume. Run these commands from `deployment/`:
+
+```bash
+cp .env.example .env.demo
+# Edit .env.demo: set a strong DEMO_POSTGRES_PASSWORD.
+docker compose --env-file .env.demo -f docker-compose.demo.yml up -d
+docker compose --env-file .env.demo -f docker-compose.demo.yml exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /demo/load.sql'
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env.demo` in place of `cp`. Open `http://127.0.0.1:3001`, create a local Metabase administrator account, and skip adding a database during setup. Put that administrator email on line 1 and password on line 2 of a private UTF-8 text file **outside the repository**. Then run from the repository root:
+
+```bash
+python scripts/provision_demo.py --env deployment/.env.demo --login /path/to/private/metabase-login.txt
+```
+
+Replace the login path with your local file path (quote it if it contains spaces). The script connects Metabase to the demo PostgreSQL and creates the 28 questions and seven dashboards in a `Sahabino Demo` collection. It replaces only relative time fallbacks in memory with fixed bounds covering the snapshot; the [exported SQL](metabase-export/README.md) remains unchanged, and dashboard date filters remain editable. Running the loader or provisioning script again updates the demo content without duplicating rows, questions or dashboards. `TRUNCATE` in the loader applies **only to the isolated demo database**.
+
+The demo PostgreSQL port defaults to `127.0.0.1:55432` and Metabase to `127.0.0.1:3001`; change `DEMO_POSTGRES_PORT` or `DEMO_METABASE_PORT` in `.env.demo` if occupied. Keep `.env.demo` and the Metabase login file private. The [demo data notes](demo-data/README.md) describe the snapshot period and rounding of review times. Stop the demo with `docker compose --env-file .env.demo -f docker-compose.demo.yml stop` from `deployment/`. Do not use `down -v` if you want to keep the demo volume.
+
+### Live Mode
+
+Copy `deployment/.env.example` to `deployment/.env`, set `POSTGRES_PASSWORD`, then run `docker compose up -d --build` from `deployment/`. This existing Compose file starts PostgreSQL, the scheduled crawler and Metabase on the live volume. The PCAP analyzer remains available through its `analysis` profile and requires local raw PCAP files under `data/pcap`. Live Mode is independent of Demo Mode.
 
 ### Prerequisites
 
@@ -111,7 +142,7 @@ cd sahabi-no
 ```dotenv
 POSTGRES_DB=sahabino_db
 POSTGRES_USER=sahabino_user
-POSTGRES_PASSWORD=CHANGE_ME
+POSTGRES_PASSWORD=<set-a-private-password>
 
 POSTGRES_HOST_PORT=5432
 DB_BIND_IP=127.0.0.1
@@ -122,7 +153,7 @@ METABASE_PORT=3000
 
 <div dir="rtl">
 
-مقدار `POSTGRES_PASSWORD` باید با یک رمز عبور مناسب جایگزین شود. فایل `.env` نباید وارد Git شود.
+فایل `deployment/.env.example` را به `deployment/.env` کپی کنید و `POSTGRES_PASSWORD` را با رمز مناسب تنظیم کنید. مقدار خالی پذیرفته نمی‌شود و فایل `.env` نباید وارد Git شود.
 
 </div>
 
@@ -337,20 +368,22 @@ http://localhost:3000
 
 در جریان توسعه پروژه، هفت داشبورد شامل ۲۸ پرس‌وجوی تحلیلی طراحی شده‌اند.
 
-| Dashboard | Questions |
+| Dashboard | Card placements |
 |---|---:|
 | Ratings & User Experience | 5 |
-| Installs & App Updates | 4 |
+| Installs & App Updates | 5 |
 | Network Performance | 5 |
 | Review Rating Distribution | 3 |
 | Rating Gap Analysis | 3 |
 | Install Growth Analysis | 4 |
 | Network Performance Analysis | 4 |
-| **Total** | **28** |
+| **Total** | **29** |
+
+These are 29 card placements referencing 28 distinct saved SQL questions.
 
 <div dir="rtl">
 
-تنظیمات، پرس‌وجوها و داشبوردهای Metabase در پایگاه داده داخلی آن نگهداری می‌شوند. راه‌اندازی یک محیط جدید از GitHub به‌تنهایی به معنای بازیابی داشبوردهای قبلی و داده‌های تاریخی نیست.
+نسخه نمایشی داده‌های تاریخی و تعریف داشبوردها در `demo-data/` و `metabase-export/` منتشر شده و طبق دستورهای Demo Mode بارگذاری و بازسازی می‌شود. حساب‌ها و تنظیمات خصوصی Metabase در این خروجی نیستند.
 
 </div>
 
@@ -414,7 +447,7 @@ See [AGENTS.md](AGENTS.md) for detailed development guidelines.
 - دسترسی به داده‌های Google Play به شرایط شبکه و محدودیت‌های منبع وابسته است.
 - تحلیلگر شبکه از Classic PCAP پشتیبانی می‌کند؛ PCAPNG و بازسازی IP Fragment خارج از محدوده فعلی آن هستند.
 - شاخص‌های TCP مشاهده‌شده در PCAPdroid الزاماً معادل عملکرد انتهابه‌انتهای شبکه نیستند.
-- بازتولید کامل تحلیل‌های تاریخی نیازمند دسترسی به داده‌ها و تنظیمات داشبوردهای مربوط است.
+- نسخه نمایشی شامل داده‌های پالایش‌شده و بازه زمانی مستندشده است و جایگزین پشتیبان کامل پایگاه‌های عملیاتی نیست.
 
 </div>
 
