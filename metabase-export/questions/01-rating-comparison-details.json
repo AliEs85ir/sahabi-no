@@ -1,0 +1,154 @@
+{
+  "name": "Rating Comparison Details",
+  "description": null,
+  "display": "table",
+  "visualization_settings": {
+    "table.pivot": false,
+    "table.pivot_column": "store_rating",
+    "table.cell_column": "review_rating",
+    "column_settings": {
+      "[\"name\",\"bucket\"]": {
+        "column_title": "UTC bucket"
+      },
+      "[\"name\",\"store_rating\"]": {
+        "column_title": "Store rating (1–5)"
+      },
+      "[\"name\",\"review_rating\"]": {
+        "column_title": "Review mean (1–5)",
+        "decimals": 4
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "Valid reviews"
+      },
+      "[\"name\",\"rating_difference\"]": {
+        "column_title": "Difference (review - store)",
+        "decimals": 4
+      }
+    }
+  },
+  "template_tags": [
+    {
+      "name": "bucket_hours",
+      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
+      "display-name": "Bucket Hours",
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "start_date",
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date",
+      "display-name": "Start Date"
+    },
+    {
+      "name": "end_date",
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date",
+      "display-name": "End Date"
+    },
+    {
+      "name": "category",
+      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
+      "type": "text",
+      "display-name": "Category"
+    },
+    {
+      "name": "application",
+      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
+      "type": "text",
+      "display-name": "Application"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "slug": "bucket_hours",
+      "values_query_type": "list",
+      "default": "1",
+      "name": "Bucket Hours",
+      "isMultiSelect": false,
+      "type": "number/=",
+      "values_source_type": "static-list",
+      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "bucket_hours"
+        ]
+      ],
+      "values_source_config": {
+        "values": [
+          [
+            "1",
+            "1 hour"
+          ],
+          [
+            "6",
+            "6 hours"
+          ],
+          [
+            "24",
+            "1 day"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "start_date"
+        ]
+      ],
+      "name": "Start Date",
+      "slug": "start_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "end_date"
+        ]
+      ],
+      "name": "End Date",
+      "slug": "end_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "category"
+        ]
+      ],
+      "name": "Category",
+      "slug": "category",
+      "isMultiSelect": false
+    },
+    {
+      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    }
+  ]
+}

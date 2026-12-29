@@ -1,0 +1,55 @@
+{
+  "name": "Network Experiment Details",
+  "description": null,
+  "display": "table",
+  "visualization_settings": {
+    "table.pivot": false,
+    "table.pivot_column": "zero_window_event_count",
+    "table.cell_column": "handshake_rtt_ms"
+  },
+  "template_tags": [
+    {
+      "name": "application",
+      "id": "0ca7b816-3792-4322-b1e1-0080f6dae504",
+      "type": "text",
+      "display-name": "Application"
+    },
+    {
+      "name": "scenario",
+      "id": "cf47db9f-bb6d-4fc9-8741-bc4a9c2c673a",
+      "type": "text",
+      "display-name": "Scenario"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "0ca7b816-3792-4322-b1e1-0080f6dae504",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "cf47db9f-bb6d-4fc9-8741-bc4a9c2c673a",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "scenario"
+        ]
+      ],
+      "name": "Scenario",
+      "slug": "scenario",
+      "isMultiSelect": false
+    }
+  ]
+}

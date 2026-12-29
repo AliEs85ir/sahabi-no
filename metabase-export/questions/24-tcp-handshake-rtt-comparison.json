@@ -1,0 +1,59 @@
+{
+  "name": "TCP Handshake RTT Comparison",
+  "description": null,
+  "display": "row",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "scenario",
+      "application"
+    ],
+    "graph.metrics": [
+      "mean_rtt_ms"
+    ]
+  },
+  "template_tags": [
+    {
+      "name": "application",
+      "id": "1ba43428-9747-4a05-a522-80918c7aa947",
+      "type": "text",
+      "display-name": "Application"
+    },
+    {
+      "name": "scenario",
+      "id": "b9842541-8e3f-4af1-afc9-f99e4b424abb",
+      "type": "text",
+      "display-name": "Scenario"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "1ba43428-9747-4a05-a522-80918c7aa947",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "b9842541-8e3f-4af1-afc9-f99e4b424abb",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "scenario"
+        ]
+      ],
+      "name": "Scenario",
+      "slug": "scenario",
+      "isMultiSelect": false
+    }
+  ]
+}

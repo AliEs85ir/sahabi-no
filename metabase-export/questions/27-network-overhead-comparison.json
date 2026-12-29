@@ -1,0 +1,59 @@
+{
+  "name": "Network Overhead Comparison",
+  "description": null,
+  "display": "row",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "scenario",
+      "application"
+    ],
+    "graph.metrics": [
+      "mean_overhead_pct"
+    ]
+  },
+  "template_tags": [
+    {
+      "name": "application",
+      "id": "9459f86e-980c-47d8-9834-935059974ef3",
+      "type": "text",
+      "display-name": "Application"
+    },
+    {
+      "name": "scenario",
+      "id": "a60a276b-91e1-47eb-813d-340701dac5b9",
+      "type": "text",
+      "display-name": "Scenario"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "9459f86e-980c-47d8-9834-935059974ef3",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "a60a276b-91e1-47eb-813d-340701dac5b9",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "scenario"
+        ]
+      ],
+      "name": "Scenario",
+      "slug": "scenario",
+      "isMultiSelect": false
+    }
+  ]
+}

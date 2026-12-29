@@ -1,0 +1,117 @@
+{
+  "name": "Rating Gap Statistics",
+  "description": null,
+  "display": "table",
+  "visualization_settings": {
+    "table.pivot": false,
+    "table.pivot_column": "category",
+    "table.cell_column": "review_count"
+  },
+  "template_tags": [
+    {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
+      "type": "date",
+      "name": "start_date",
+      "display-name": "Start Date"
+    },
+    {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
+      "type": "date",
+      "name": "end_date",
+      "display-name": "End Date"
+    },
+    {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
+      "type": "text",
+      "name": "category",
+      "display-name": "Category"
+    },
+    {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
+      "type": "text",
+      "name": "application",
+      "display-name": "Application"
+    },
+    {
+      "display-name": "Window Hours",
+      "type": "number",
+      "name": "window_hours",
+      "id": "643e33bc-58af-4bc9-a61e-f89f8534ff47",
+      "default": "24"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "start_date"
+        ]
+      ],
+      "name": "Start Date",
+      "slug": "start_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "end_date"
+        ]
+      ],
+      "name": "End Date",
+      "slug": "end_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "category"
+        ]
+      ],
+      "name": "Category",
+      "slug": "category",
+      "isMultiSelect": false
+    },
+    {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "643e33bc-58af-4bc9-a61e-f89f8534ff47",
+      "type": "number/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "window_hours"
+        ]
+      ],
+      "name": "Window Hours",
+      "slug": "window_hours",
+      "default": "24",
+      "isMultiSelect": false
+    }
+  ]
+}

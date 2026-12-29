@@ -1,0 +1,209 @@
+{
+  "name": "Review Rating Distribution",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Category",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "category",
+      "id": "2e01008",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "d08e4d71",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Start Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "start_date",
+      "id": "49cfe9a1"
+    },
+    {
+      "name": "End Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "end_date",
+      "id": "bc6d7dff"
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "08-review-rating-distribution",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2e01008",
+          "card_id": "08-review-rating-distribution",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d08e4d71",
+          "card_id": "08-review-rating-distribution",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "49cfe9a1",
+          "card_id": "08-review-rating-distribution",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "bc6d7dff",
+          "card_id": "08-review-rating-distribution",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "07-user-dissatisfaction-ranking",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2e01008",
+          "card_id": "07-user-dissatisfaction-ranking",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d08e4d71",
+          "card_id": "07-user-dissatisfaction-ranking",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "49cfe9a1",
+          "card_id": "07-user-dissatisfaction-ranking",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "bc6d7dff",
+          "card_id": "07-user-dissatisfaction-ranking",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "06-review-rating-statistics",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2e01008",
+          "card_id": "06-review-rating-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d08e4d71",
+          "card_id": "06-review-rating-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "49cfe9a1",
+          "card_id": "06-review-rating-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "bc6d7dff",
+          "card_id": "06-review-rating-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

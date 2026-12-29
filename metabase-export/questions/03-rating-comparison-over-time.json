@@ -1,0 +1,149 @@
+{
+  "name": "Rating Comparison Over Time",
+  "description": null,
+  "display": "line",
+  "visualization_settings": {
+    "graph.y_axis.title_text": "Rating (1–5)",
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "graph.x_axis.labels_enabled": true,
+    "table.cell_column": "review_rating",
+    "graph.x_axis.title_text": "Time (UTC)",
+    "graph.y_axis.labels_enabled": true,
+    "graph.metrics": [
+      "rating"
+    ],
+    "table.pivot_column": "store_rating",
+    "timeline.selected_timeline_ids": [],
+    "graph.x_axis.scale": "timeseries",
+    "graph.dimensions": [
+      "bucket",
+      "series"
+    ]
+  },
+  "template_tags": [
+    {
+      "type": "number",
+      "name": "bucket_hours",
+      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
+      "display-name": "Bucket Hours",
+      "default": "1"
+    },
+    {
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date",
+      "name": "start_date",
+      "display-name": "Start Date"
+    },
+    {
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date",
+      "name": "end_date",
+      "display-name": "End Date"
+    },
+    {
+      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
+      "type": "text",
+      "name": "category",
+      "display-name": "Category"
+    },
+    {
+      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
+      "type": "text",
+      "name": "application",
+      "display-name": "Application"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "slug": "bucket_hours",
+      "values_query_type": "list",
+      "default": "1",
+      "name": "Bucket Hours",
+      "isMultiSelect": false,
+      "type": "number/=",
+      "values_source_type": "static-list",
+      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "bucket_hours"
+        ]
+      ],
+      "values_source_config": {
+        "values": [
+          [
+            "1",
+            "1 hour"
+          ],
+          [
+            "6",
+            "6 hours"
+          ],
+          [
+            "24",
+            "1 day"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "start_date"
+        ]
+      ],
+      "name": "Start Date",
+      "slug": "start_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "end_date"
+        ]
+      ],
+      "name": "End Date",
+      "slug": "end_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "category"
+        ]
+      ],
+      "name": "Category",
+      "slug": "category",
+      "isMultiSelect": false
+    },
+    {
+      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    }
+  ]
+}

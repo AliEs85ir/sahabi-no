@@ -1,0 +1,196 @@
+{
+  "name": "Network Performance Analysis",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "1c85c18a",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "File Size",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "file_size",
+      "id": "ddf289d7",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Direction",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "direction",
+      "id": "a8b4a0ba",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "21-rtt-relative-variability",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "1c85c18a",
+          "card_id": "21-rtt-relative-variability",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ddf289d7",
+          "card_id": "21-rtt-relative-variability",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "file_size"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "a8b4a0ba",
+          "card_id": "21-rtt-relative-variability",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "direction"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "22-file-size-impact-on-overhead",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "1c85c18a",
+          "card_id": "22-file-size-impact-on-overhead",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "a8b4a0ba",
+          "card_id": "22-file-size-impact-on-overhead",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "direction"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "20-network-stability-statistics",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "1c85c18a",
+          "card_id": "20-network-stability-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ddf289d7",
+          "card_id": "20-network-stability-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "file_size"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "a8b4a0ba",
+          "card_id": "20-network-stability-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "direction"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "23-upload-vs-download-asymmetry",
+      "row": 6,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "1c85c18a",
+          "card_id": "23-upload-vs-download-asymmetry",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ddf289d7",
+          "card_id": "23-upload-vs-download-asymmetry",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "file_size"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

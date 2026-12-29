@@ -1,0 +1,18 @@
+id,title,package_name,category,crawl_enabled,network_analysis_enabled,created_at,updated_at
+1,Telegram,org.telegram.messenger,Messaging,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+2,WhatsApp,com.whatsapp,Messaging,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+3,Myirancell,com.myirancell,Operator,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+4,Mymci,ir.mci.ecareapp,Operator,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+5,Namava,com.shatelland.namava.mobile,Video Streaming,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+6,Lenz,com.likotv,Video Streaming,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+7,Tamashakhonehtv,ir.tamashakhonehtv,Video Streaming,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+8,Fandogh,com.plus9.fandogh,Word Game,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+9,Amirza,com.BrainLadder.AmirzaGP,Word Game,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+10,Samavar,com.plus9.samavar,Word Game,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+11,Baham,ir.android.baham,Dating & Chat,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+12,Pinno,app.pinno,Dating & Chat,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+13,Instagram,com.instagram.android,Social Media,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+14,Facebook,com.facebook.katana,Social Media,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+15,TikTok,com.zhiliaoapp.musically,Social Media,t,f,2026-12-25 20:57:28.118715+00,2026-12-25 20:57:28.118715+00
+16,Eitaa,ir.eitaa.messenger,Messaging,f,t,2026-12-26 08:10:16.707172+00,2026-12-26 08:10:16.707172+00
+17,Bale,ir.nasim,Messaging,f,t,2026-12-26 08:10:16.707172+00,2026-12-26 08:10:16.707172+00

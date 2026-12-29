@@ -1,0 +1,108 @@
+{
+  "name": "Review Rating Distribution",
+  "description": null,
+  "display": "bar",
+  "visualization_settings": {
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "table.cell_column": "review_count",
+    "graph.series_order_dimension": null,
+    "graph.metrics": [
+      "pct"
+    ],
+    "graph.series_order": null,
+    "table.pivot_column": "category",
+    "timeline.selected_timeline_ids": [],
+    "graph.x_axis.scale": "ordinal",
+    "graph.dimensions": [
+      "application",
+      "rating"
+    ],
+    "stackable.stack_type": "normalized"
+  },
+  "template_tags": [
+    {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
+      "type": "date",
+      "name": "start_date",
+      "display-name": "Start Date"
+    },
+    {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
+      "type": "date",
+      "name": "end_date",
+      "display-name": "End Date"
+    },
+    {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
+      "type": "text",
+      "name": "category",
+      "display-name": "Category"
+    },
+    {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
+      "type": "text",
+      "name": "application",
+      "display-name": "Application"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "start_date"
+        ]
+      ],
+      "name": "Start Date",
+      "slug": "start_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "end_date"
+        ]
+      ],
+      "name": "End Date",
+      "slug": "end_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "category"
+        ]
+      ],
+      "name": "Category",
+      "slug": "category",
+      "isMultiSelect": false
+    },
+    {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    }
+  ]
+}

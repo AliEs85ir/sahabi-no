@@ -1,0 +1,434 @@
+{
+  "name": "Installs & App Updates",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Category",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "category",
+      "id": "e94d135a",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "aef691fc",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Start Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "start_date",
+      "id": "ed84412e"
+    },
+    {
+      "name": "End Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "end_date",
+      "id": "75f8a296"
+    },
+    {
+      "slug": "time_granularity",
+      "values_query_type": "list",
+      "default": [
+        "1"
+      ],
+      "name": "Time Granularity",
+      "isMultiSelect": false,
+      "type": "number/=",
+      "sectionId": "number",
+      "values_source_type": "static-list",
+      "id": "f4abb282",
+      "values_source_config": {
+        "values": [
+          [
+            "1",
+            "1 hour"
+          ],
+          [
+            "6",
+            "6 hours"
+          ],
+          [
+            "24",
+            "24 hours"
+          ]
+        ]
+      }
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "12-cumulative-installs-trend",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "e94d135a",
+          "card_id": "12-cumulative-installs-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "aef691fc",
+          "card_id": "12-cumulative-installs-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ed84412e",
+          "card_id": "12-cumulative-installs-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "75f8a296",
+          "card_id": "12-cumulative-installs-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "f4abb282",
+          "card_id": "12-cumulative-installs-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "granularity_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "13-install-count-changes",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {
+        "visualization": {
+          "display": "bar",
+          "columnValuesMapping": {
+            "COLUMN_1": [
+              {
+                "sourceId": "card:52",
+                "originalName": "bin_at",
+                "name": "COLUMN_1"
+              }
+            ],
+            "COLUMN_2": [
+              {
+                "sourceId": "card:52",
+                "originalName": "real_installs",
+                "name": "COLUMN_2"
+              }
+            ],
+            "COLUMN_4": [
+              {
+                "sourceId": "card:52",
+                "originalName": "contiguous_install_change",
+                "name": "COLUMN_4"
+              }
+            ],
+            "COLUMN_5": [
+              {
+                "sourceId": "card:52",
+                "originalName": "application",
+                "name": "COLUMN_5"
+              }
+            ]
+          },
+          "settings": {
+            "graph.x_axis.scale": "timeseries",
+            "graph.dimensions": [
+              "COLUMN_1",
+              "COLUMN_5"
+            ],
+            "graph.metrics": [
+              "COLUMN_4"
+            ],
+            "timeline.selected_timeline_ids": [],
+            "timeline.excluded_timeline_event_ids": [],
+            "table.pivot": false,
+            "table.pivot_column": "gap_bins",
+            "table.cell_column": "real_installs"
+          }
+        }
+      },
+      "parameter_mappings": [
+        {
+          "parameter_id": "e94d135a",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "aef691fc",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ed84412e",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "75f8a296",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "f4abb282",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "granularity_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "14-latest-app-versions",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "e94d135a",
+          "card_id": "14-latest-app-versions",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "aef691fc",
+          "card_id": "14-latest-app-versions",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ed84412e",
+          "card_id": "14-latest-app-versions",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "75f8a296",
+          "card_id": "14-latest-app-versions",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "15-app-version-history",
+      "row": 6,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "e94d135a",
+          "card_id": "15-app-version-history",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "aef691fc",
+          "card_id": "15-app-version-history",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ed84412e",
+          "card_id": "15-app-version-history",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "75f8a296",
+          "card_id": "15-app-version-history",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "13-install-count-changes",
+      "row": 15,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "e94d135a",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "aef691fc",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ed84412e",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "75f8a296",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "f4abb282",
+          "card_id": "13-install-count-changes",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "granularity_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

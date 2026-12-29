@@ -1,0 +1,65 @@
+{
+  "name": "TCP Reliability",
+  "description": null,
+  "display": "bar",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "scenario",
+      "series"
+    ],
+    "graph.metrics": [
+      "mean_events_per_capture"
+    ],
+    "table.pivot": false,
+    "table.pivot_column": "observations",
+    "table.cell_column": "mean_retransmissions",
+    "graph.x_axis.scale": "ordinal",
+    "timeline.selected_timeline_ids": [],
+    "timeline.excluded_timeline_event_ids": []
+  },
+  "template_tags": [
+    {
+      "name": "application",
+      "id": "c589b625-e400-4ea6-8d63-6a1b24bb33fb",
+      "type": "text",
+      "display-name": "Application"
+    },
+    {
+      "name": "scenario",
+      "id": "d1795ac1-f31b-4f0d-b445-c4fe4bf05776",
+      "type": "text",
+      "display-name": "Scenario"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "c589b625-e400-4ea6-8d63-6a1b24bb33fb",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "d1795ac1-f31b-4f0d-b445-c4fe4bf05776",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "scenario"
+        ]
+      ],
+      "name": "Scenario",
+      "slug": "scenario",
+      "isMultiSelect": false
+    }
+  ]
+}

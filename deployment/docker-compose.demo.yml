@@ -1,0 +1,38 @@
+name: sahabino-demo
+services:
+  postgres:
+    image: docker-mirror.liara.ir/library/postgres:15-alpine
+    environment:
+      POSTGRES_DB: sahabino_demo_db
+      POSTGRES_USER: ${DEMO_POSTGRES_USER:-sahabino_demo}
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:?Set DEMO_POSTGRES_PASSWORD in a private env file}
+    ports:
+      - "127.0.0.1:${DEMO_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - demo_pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ../demo-data:/demo-data:ro
+      - ./load_demo.sql:/demo/load.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  metabase:
+    image: metabase/metabase:v0.66.2
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase_db
+      MB_DB_PORT: 5432
+      MB_DB_USER: ${DEMO_POSTGRES_USER:-sahabino_demo}
+      MB_DB_PASS: ${DEMO_POSTGRES_PASSWORD:?Set DEMO_POSTGRES_PASSWORD in a private env file}
+      MB_DB_HOST: postgres
+    ports:
+      - "127.0.0.1:${DEMO_METABASE_PORT:-3001}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  demo_pgdata:

@@ -1,0 +1,75 @@
+{
+  "name": "Network Stability Statistics",
+  "description": null,
+  "display": "table",
+  "visualization_settings": {
+    "table.pivot": false,
+    "table.pivot_column": "observation_count",
+    "table.cell_column": "mean"
+  },
+  "template_tags": [
+    {
+      "name": "application",
+      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
+      "type": "text",
+      "display-name": "Application"
+    },
+    {
+      "name": "file_size",
+      "id": "177097a8-8364-42a3-acb8-22b944ca9501",
+      "type": "text",
+      "display-name": "File Size"
+    },
+    {
+      "name": "direction",
+      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
+      "type": "text",
+      "display-name": "Direction"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "177097a8-8364-42a3-acb8-22b944ca9501",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "file_size"
+        ]
+      ],
+      "name": "File Size",
+      "slug": "file_size",
+      "isMultiSelect": false
+    },
+    {
+      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "direction"
+        ]
+      ],
+      "name": "Direction",
+      "slug": "direction",
+      "isMultiSelect": false
+    }
+  ]
+}

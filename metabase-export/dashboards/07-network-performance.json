@@ -1,0 +1,199 @@
+{
+  "name": "Network Performance",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "90037042",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Scenario",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "scenario",
+      "id": "ecf53db9",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "24-tcp-handshake-rtt-comparison",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "90037042",
+          "card_id": "24-tcp-handshake-rtt-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ecf53db9",
+          "card_id": "24-tcp-handshake-rtt-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "scenario"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "25-tcp-reliability",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "90037042",
+          "card_id": "25-tcp-reliability",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ecf53db9",
+          "card_id": "25-tcp-reliability",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "scenario"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "26-traffic-volume-comparison",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "90037042",
+          "card_id": "26-traffic-volume-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ecf53db9",
+          "card_id": "26-traffic-volume-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "scenario"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "27-network-overhead-comparison",
+      "row": 6,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "90037042",
+          "card_id": "27-network-overhead-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ecf53db9",
+          "card_id": "27-network-overhead-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "scenario"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "28-network-experiment-details",
+      "row": 12,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "90037042",
+          "card_id": "28-network-experiment-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ecf53db9",
+          "card_id": "28-network-experiment-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "scenario"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

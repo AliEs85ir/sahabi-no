@@ -1,0 +1,267 @@
+{
+  "name": "Install Growth Analysis",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Category",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "category",
+      "id": "abdfc9e6",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "7909b297",
+      "values_query_type": "none",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Start Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "start_date",
+      "id": "5e4775f"
+    },
+    {
+      "name": "End Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "end_date",
+      "id": "e989b879"
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "16-absolute-install-growth",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "abdfc9e6",
+          "card_id": "16-absolute-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "7909b297",
+          "card_id": "16-absolute-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5e4775f",
+          "card_id": "16-absolute-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e989b879",
+          "card_id": "16-absolute-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "17-relative-install-growth",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "abdfc9e6",
+          "card_id": "17-relative-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "7909b297",
+          "card_id": "17-relative-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5e4775f",
+          "card_id": "17-relative-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e989b879",
+          "card_id": "17-relative-install-growth",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "18-normalized-install-growth-trend",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "abdfc9e6",
+          "card_id": "18-normalized-install-growth-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "7909b297",
+          "card_id": "18-normalized-install-growth-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5e4775f",
+          "card_id": "18-normalized-install-growth-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e989b879",
+          "card_id": "18-normalized-install-growth-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "19-install-growth-statistics",
+      "row": 6,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "abdfc9e6",
+          "card_id": "19-install-growth-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "7909b297",
+          "card_id": "19-install-growth-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5e4775f",
+          "card_id": "19-install-growth-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e989b879",
+          "card_id": "19-install-growth-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

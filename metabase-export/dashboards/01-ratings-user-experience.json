@@ -1,0 +1,372 @@
+{
+  "name": "Ratings & User Experience",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Category",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "category",
+      "id": "2f43ea06",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "d7a479f6",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Start Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "start_date",
+      "id": "1e47134f"
+    },
+    {
+      "name": "End Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "end_date",
+      "id": "5f6744c0"
+    },
+    {
+      "slug": "time_granularity",
+      "values_query_type": "list",
+      "default": [
+        "1"
+      ],
+      "name": "Time Granularity",
+      "isMultiSelect": false,
+      "type": "number/=",
+      "sectionId": "number",
+      "values_source_type": "static-list",
+      "id": "e4eb32bd",
+      "values_source_config": {
+        "values": [
+          [
+            "1",
+            "1 hour"
+          ],
+          [
+            "6",
+            "6 hours"
+          ],
+          [
+            "24",
+            "1 day"
+          ]
+        ]
+      }
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "01-rating-comparison-details",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2f43ea06",
+          "card_id": "01-rating-comparison-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d7a479f6",
+          "card_id": "01-rating-comparison-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "1e47134f",
+          "card_id": "01-rating-comparison-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5f6744c0",
+          "card_id": "01-rating-comparison-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e4eb32bd",
+          "card_id": "01-rating-comparison-details",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "bucket_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "02-store-rating-trend",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2f43ea06",
+          "card_id": "02-store-rating-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d7a479f6",
+          "card_id": "02-store-rating-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "1e47134f",
+          "card_id": "02-store-rating-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5f6744c0",
+          "card_id": "02-store-rating-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e4eb32bd",
+          "card_id": "02-store-rating-trend",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "bucket_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "03-rating-comparison-over-time",
+      "row": 6,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2f43ea06",
+          "card_id": "03-rating-comparison-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d7a479f6",
+          "card_id": "03-rating-comparison-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "1e47134f",
+          "card_id": "03-rating-comparison-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5f6744c0",
+          "card_id": "03-rating-comparison-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e4eb32bd",
+          "card_id": "03-rating-comparison-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "bucket_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "04-review-sample-size",
+      "row": 9,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "2f43ea06",
+          "card_id": "04-review-sample-size",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "d7a479f6",
+          "card_id": "04-review-sample-size",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "1e47134f",
+          "card_id": "04-review-sample-size",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5f6744c0",
+          "card_id": "04-review-sample-size",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "e4eb32bd",
+          "card_id": "04-review-sample-size",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "bucket_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "05-all-applications-comparison",
+      "row": 12,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "1e47134f",
+          "card_id": "05-all-applications-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "5f6744c0",
+          "card_id": "05-all-applications-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "All Applications Comparison",
+  "description": null,
+  "display": "table",
+  "visualization_settings": {
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "table.cell_column": "review_rating",
+    "graph.series_order_dimension": null,
+    "graph.metrics": [
+      "store_rating",
+      "review_rating"
+    ],
+    "graph.series_order": null,
+    "table.pivot_column": "store_rating",
+    "column_settings": {
+      "[\"name\",\"store_rating\"]": {
+        "column_title": "Store rating (1–5)"
+      },
+      "[\"name\",\"review_rating\"]": {
+        "column_title": "Review mean (1–5)",
+        "decimals": 4
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "Valid reviews"
+      },
+      "[\"name\",\"rating_difference\"]": {
+        "column_title": "Difference (review - store)",
+        "decimals": 4
+      }
+    },
+    "timeline.selected_timeline_ids": [],
+    "graph.x_axis.scale": "timeseries",
+    "graph.dimensions": [
+      "application"
+    ]
+  },
+  "template_tags": [
+    {
+      "name": "start_date",
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date",
+      "display-name": "Start Date"
+    },
+    {
+      "name": "end_date",
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date",
+      "display-name": "End Date"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "start_date"
+        ]
+      ],
+      "name": "Start Date",
+      "slug": "start_date",
+      "isMultiSelect": false
+    },
+    {
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
+      "type": "date/single",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "end_date"
+        ]
+      ],
+      "name": "End Date",
+      "slug": "end_date",
+      "isMultiSelect": false
+    }
+  ]
+}

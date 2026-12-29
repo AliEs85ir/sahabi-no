@@ -1,0 +1,271 @@
+{
+  "name": "Rating Gap Analysis",
+  "description": null,
+  "parameters": [
+    {
+      "name": "Category",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "category",
+      "id": "cf6ffa9d",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Application",
+      "type": "string/=",
+      "sectionId": "string",
+      "slug": "application",
+      "id": "28b1d8a3",
+      "isMultiSelect": false
+    },
+    {
+      "name": "Start Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "start_date",
+      "id": "108b5d1a"
+    },
+    {
+      "name": "End Date",
+      "type": "date/single",
+      "sectionId": "date",
+      "slug": "end_date",
+      "id": "6241e341"
+    },
+    {
+      "slug": "window_hours",
+      "values_query_type": "list",
+      "default": [
+        "24"
+      ],
+      "name": "Window Hours",
+      "isMultiSelect": false,
+      "type": "number/=",
+      "sectionId": "number",
+      "values_source_type": "static-list",
+      "id": "ff184196",
+      "values_source_config": {
+        "values": [
+          [
+            "24",
+            "24 hours"
+          ],
+          [
+            "72",
+            "72 hours"
+          ],
+          [
+            "168",
+            "168 hours"
+          ]
+        ]
+      }
+    }
+  ],
+  "width": "fixed",
+  "auto_apply_filters": true,
+  "tabs": [],
+  "cards": [
+    {
+      "question": "10-rating-gap-over-time",
+      "row": 0,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "cf6ffa9d",
+          "card_id": "10-rating-gap-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "28b1d8a3",
+          "card_id": "10-rating-gap-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "108b5d1a",
+          "card_id": "10-rating-gap-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "6241e341",
+          "card_id": "10-rating-gap-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ff184196",
+          "card_id": "10-rating-gap-over-time",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "window_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "11-latest-rating-gap-comparison",
+      "row": 0,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "cf6ffa9d",
+          "card_id": "11-latest-rating-gap-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "28b1d8a3",
+          "card_id": "11-latest-rating-gap-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "108b5d1a",
+          "card_id": "11-latest-rating-gap-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "6241e341",
+          "card_id": "11-latest-rating-gap-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ff184196",
+          "card_id": "11-latest-rating-gap-comparison",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "window_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    },
+    {
+      "question": "09-rating-gap-statistics",
+      "row": 6,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 9,
+      "visualization_settings": {},
+      "parameter_mappings": [
+        {
+          "parameter_id": "cf6ffa9d",
+          "card_id": "09-rating-gap-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "category"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "28b1d8a3",
+          "card_id": "09-rating-gap-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "application"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "108b5d1a",
+          "card_id": "09-rating-gap-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "6241e341",
+          "card_id": "09-rating-gap-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "end_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "ff184196",
+          "card_id": "09-rating-gap-statistics",
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "window_hours"
+            ]
+          ]
+        }
+      ],
+      "series": [],
+      "text": null
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "File Size Impact on Overhead",
+  "description": null,
+  "display": "row",
+  "visualization_settings": {
+    "table.pivot": false,
+    "table.pivot_column": "observation_count",
+    "table.cell_column": "mean",
+    "graph.dimensions": [
+      "app_direction"
+    ],
+    "graph.metrics": [
+      "overhead_1mb_pct",
+      "overhead_10mb_pct",
+      "delta_10mb_minus_1mb_pp"
+    ],
+    "graph.series_order_dimension": null,
+    "graph.series_order": null
+  },
+  "template_tags": [
+    {
+      "type": "text",
+      "name": "application",
+      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
+      "display-name": "Application"
+    },
+    {
+      "type": "text",
+      "name": "direction",
+      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
+      "display-name": "Direction"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "direction"
+        ]
+      ],
+      "name": "Direction",
+      "slug": "direction",
+      "isMultiSelect": false
+    }
+  ]
+}

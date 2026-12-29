@@ -1,0 +1,62 @@
+{
+  "name": "Traffic Volume Comparison",
+  "description": null,
+  "display": "bar",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "scenario",
+      "series"
+    ],
+    "graph.metrics": [
+      "mean_mib"
+    ],
+    "graph.x_axis.scale": "ordinal",
+    "timeline.selected_timeline_ids": [],
+    "timeline.excluded_timeline_event_ids": []
+  },
+  "template_tags": [
+    {
+      "id": "a842b490-a35c-48f8-ab4d-0279312beac5",
+      "type": "text",
+      "name": "application",
+      "display-name": "Application"
+    },
+    {
+      "id": "cb4c4050-a819-4198-b9ac-f840ba892b0b",
+      "type": "text",
+      "name": "scenario",
+      "display-name": "Scenario"
+    }
+  ],
+  "database_id": 2,
+  "parameters": [
+    {
+      "id": "a842b490-a35c-48f8-ab4d-0279312beac5",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "application"
+        ]
+      ],
+      "name": "Application",
+      "slug": "application",
+      "isMultiSelect": false
+    },
+    {
+      "id": "cb4c4050-a819-4198-b9ac-f840ba892b0b",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "scenario"
+        ]
+      ],
+      "name": "Scenario",
+      "slug": "scenario",
+      "isMultiSelect": false
+    }
+  ]
+}
