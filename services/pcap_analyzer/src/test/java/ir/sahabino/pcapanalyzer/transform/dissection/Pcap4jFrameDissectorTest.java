@@ -3,7 +3,7 @@ package ir.sahabino.pcapanalyzer.transform.dissection;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.InetAddress;
@@ -24,7 +24,6 @@ class Pcap4jFrameDissectorTest {
 
     @Test
     void testEthernetTcpFrameBecomesATcpSegment() throws UnknownHostException {
-        // Given
         Frame frame = frame(DataLinkType.EN10MB, SyntheticTraffic.tcpFrame(
                 SyntheticTraffic.CLIENT_IP,
                 SyntheticTraffic.SERVER_IP,
@@ -36,10 +35,8 @@ class Pcap4jFrameDissectorTest {
                 65535,
                 PAYLOAD));
 
-        // When
         TransportSegment.Tcp segment = tcpOf(frame);
 
-        // Then
         assertEquals(new Endpoint(addressOf(SyntheticTraffic.CLIENT_IP), SyntheticTraffic.CLIENT_PORT),
                 segment.source());
         assertEquals(new Endpoint(addressOf(SyntheticTraffic.SERVER_IP), SyntheticTraffic.SERVER_PORT),
@@ -54,7 +51,6 @@ class Pcap4jFrameDissectorTest {
 
     @Test
     void testZeroWindowAndResetFlagsAreDetected() throws UnknownHostException {
-        // Given
         Frame frame = frame(DataLinkType.EN10MB, SyntheticTraffic.tcpFrame(
                 SyntheticTraffic.SERVER_IP,
                 SyntheticTraffic.CLIENT_IP,
@@ -66,10 +62,8 @@ class Pcap4jFrameDissectorTest {
                 0,
                 new byte[0]));
 
-        // When
         TransportSegment.Tcp segment = tcpOf(frame);
 
-        // Then
         assertTrue(segment.windowIsZero());
         assertTrue(segment.rst());
         assertEquals(0, segment.payloadLength());
@@ -77,7 +71,6 @@ class Pcap4jFrameDissectorTest {
 
     @Test
     void testEthernetUdpFrameBecomesAUdpDatagram() throws UnknownHostException {
-        // Given
         Frame frame = frame(DataLinkType.EN10MB, SyntheticTraffic.udpFrame(
                 SyntheticTraffic.CLIENT_IP,
                 SyntheticTraffic.SERVER_IP,
@@ -85,10 +78,8 @@ class Pcap4jFrameDissectorTest {
                 53,
                 PAYLOAD));
 
-        // When
         FrameSample sample = dissect(frame);
 
-        // Then
         TransportSegment.Udp datagram =
                 assertInstanceOf(TransportSegment.Udp.class, ((FrameSample.Transport) sample).segment());
         assertEquals(5353, datagram.source().port());
@@ -99,7 +90,6 @@ class Pcap4jFrameDissectorTest {
 
     @Test
     void testIpv6TcpFrameBecomesATcpSegment() throws UnknownHostException {
-        // Given
         Frame frame = frame(DataLinkType.EN10MB, SyntheticTraffic.ipv6TcpFrame(
                 SyntheticTraffic.CLIENT_IPV6,
                 SyntheticTraffic.SERVER_IPV6,
@@ -111,17 +101,14 @@ class Pcap4jFrameDissectorTest {
                 65535,
                 new byte[0]));
 
-        // When
         TransportSegment.Tcp segment = tcpOf(frame);
 
-        // Then
         assertEquals(addressOf(SyntheticTraffic.CLIENT_IPV6), segment.source().address());
         assertEquals(addressOf(SyntheticTraffic.SERVER_IPV6), segment.destination().address());
     }
 
     @Test
     void testLinuxCookedV1FrameBecomesATcpSegment() {
-        // Given
         Frame frame = frame(DataLinkType.LINUX_SLL, SyntheticTraffic.linuxSllFrame(SyntheticTraffic.rawIpv4TcpPacket(
                 SyntheticTraffic.CLIENT_IP,
                 SyntheticTraffic.SERVER_IP,
@@ -131,16 +118,13 @@ class Pcap4jFrameDissectorTest {
                 SyntheticTraffic.TH_ACK,
                 PAYLOAD)));
 
-        // When
         TransportSegment.Tcp segment = tcpOf(frame);
 
-        // Then
         assertEquals(PAYLOAD.length, segment.payloadLength());
     }
 
     @Test
     void testRawIpLinkTypeIsDissected() {
-        // Given
         Frame frame = frame(DataLinkType.RAW, SyntheticTraffic.rawIpv4TcpPacket(
                 SyntheticTraffic.CLIENT_IP,
                 SyntheticTraffic.SERVER_IP,
@@ -150,16 +134,13 @@ class Pcap4jFrameDissectorTest {
                 SyntheticTraffic.TH_ACK,
                 PAYLOAD));
 
-        // When
         TransportSegment.Tcp segment = tcpOf(frame);
 
-        // Then
         assertEquals(PAYLOAD.length, segment.payloadLength());
     }
 
     @Test
     void testLinkTypeIpv4AndIpv6AreDissected() {
-        // Given
         Frame ipv4Frame = frame(DataLinkType.getInstance(228), SyntheticTraffic.rawIpv4TcpPacket(
                 SyntheticTraffic.CLIENT_IP,
                 SyntheticTraffic.SERVER_IP,
@@ -177,50 +158,36 @@ class Pcap4jFrameDissectorTest {
                 SyntheticTraffic.TH_ACK,
                 PAYLOAD));
 
-        // When
         TransportSegment.Tcp ipv4Segment = tcpOf(ipv4Frame);
         TransportSegment.Tcp ipv6Segment = tcpOf(ipv6Frame);
 
-        // Then
         assertEquals(PAYLOAD.length, ipv4Segment.payloadLength());
         assertEquals(PAYLOAD.length, ipv6Segment.payloadLength());
     }
 
     @Test
     void testNonIpTrafficKeepsItsFrameBytesOnly() {
-        // Given
         Frame arpFrame = frame(DataLinkType.EN10MB, SyntheticTraffic.arpFrame());
 
-        // When
         FrameSample sample = dissect(arpFrame);
 
-        // Then
         assertEquals(arpFrame.length(), assertInstanceOf(FrameSample.Unrelated.class, sample).frameBytes());
     }
 
     @Test
     void testIpTrafficWithoutTcpOrUdpKeepsItsFrameBytesOnly() {
-        // Given
         Frame icmpFrame = frame(DataLinkType.EN10MB, SyntheticTraffic.icmpFrame());
 
-        // When
         FrameSample sample = dissect(icmpFrame);
 
-        // Then
         assertEquals(icmpFrame.length(), assertInstanceOf(FrameSample.Unrelated.class, sample).frameBytes());
     }
 
     @Test
-    void testUndissectableFrameIsReportedAsMalformed() {
-        // Given
+    void testUndissectableFrameIsRejected() {
         Frame brokenFrame = frame(DataLinkType.EN10MB, SyntheticTraffic.malformedFrame());
 
-        // When
-        FrameSample sample = dissect(brokenFrame);
-
-        // Then
-        assertSame(FrameSample.Malformed.INSTANCE, sample);
-        assertEquals(0, sample.frameBytes());
+        assertThrows(IllegalArgumentException.class, () -> dissect(brokenFrame));
     }
 
     private TransportSegment.Tcp tcpOf(Frame frame) {

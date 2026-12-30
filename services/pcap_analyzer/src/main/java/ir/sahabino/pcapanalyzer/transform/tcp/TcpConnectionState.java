@@ -7,7 +7,6 @@ import ir.sahabino.pcapanalyzer.transform.dissection.Endpoint;
 import ir.sahabino.pcapanalyzer.transform.dissection.TransportSegment;
 import ir.sahabino.pcapanalyzer.transform.tcp.FlowKey.Direction;
 
-/** Mutable state for one generation of a TCP five-tuple. */
 public final class TcpConnectionState {
     private final EnumMap<Direction, DirectionState> directions = new EnumMap<>(Direction.class);
     private Endpoint responder;
@@ -26,17 +25,13 @@ public final class TcpConnectionState {
         for (Direction direction : Direction.values()) directions.put(direction, new DirectionState());
     }
 
-    public DirectionState direction(Direction direction) {
-        return directions.get(direction);
-    }
+    public DirectionState direction(Direction direction) { return directions.get(direction); }
 
     public Endpoint responder() {
         return roleConflicted ? null : responder;
     }
 
-    public long payloadBytes() {
-        return payloadBytes;
-    }
+    public long payloadBytes() { return payloadBytes; }
 
     public void addPayload(int bytes) {
         payloadBytes += bytes;
@@ -73,6 +68,7 @@ public final class TcpConnectionState {
     public void observeHandshake(TransportSegment.Tcp packet, Direction direction, Instant timestamp) {
         if (packet.rst()) reset = true;
         if (!packet.syn()) return;
+
         if (!packet.ack()) {
             if (initiatingDirection == null) {
                 initiatingDirection = direction;
@@ -95,6 +91,7 @@ public final class TcpConnectionState {
                 matchingSynAckTime = timestamp;
             }
         }
+
         if (packet.payloadLength() > 0) ambiguousHandshake = true; // TCP Fast Open is outside the RTT model.
     }
 

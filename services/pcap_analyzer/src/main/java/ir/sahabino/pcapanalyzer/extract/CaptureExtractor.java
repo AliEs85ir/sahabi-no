@@ -14,7 +14,6 @@ import org.slf4j.LoggerFactory;
 
 import ir.sahabino.pcapanalyzer.config.CaptureSettings;
 
-/** Matches files to active applications and checks whether their content is already stored. */
 public final class CaptureExtractor {
 
     private static final Logger logger = LoggerFactory.getLogger(CaptureExtractor.class);

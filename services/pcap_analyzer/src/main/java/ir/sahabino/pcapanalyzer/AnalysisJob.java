@@ -14,7 +14,6 @@ import ir.sahabino.pcapanalyzer.transform.CaptureAnalyzer;
 import ir.sahabino.pcapanalyzer.transform.CaptureMetrics;
 import ir.sahabino.pcapanalyzer.transform.CaptureFormatException;
 
-/** Runs extract, transform and load for each capture, then reports the batch outcome. */
 public final class AnalysisJob {
 
     private static final Logger logger = LoggerFactory.getLogger(AnalysisJob.class);
@@ -33,6 +32,7 @@ public final class AnalysisJob {
         int analyzed = 0;
         int skipped = 0;
         int failed = 0;
+
         for (MatchedCapture match : extractor.findCaptures()) {
             Capture capture = match.capture();
             try {
@@ -45,8 +45,9 @@ public final class AnalysisJob {
 
                 logger.info("analyzing {}", capture);
                 CaptureMetrics metrics = analyzer.analyze(capture.path());
-                NetworkMetricsRow row =
-                        new NetworkMetricsRow(match.applicationId(), capture.scenario(), capture.fileName(), hash, metrics);
+                NetworkMetricsRow row = new NetworkMetricsRow(
+                        match.applicationId(), capture.scenario(), capture.fileName(), hash, metrics);
+
                 if (loader.store(row)) {
                     analyzed++;
                     logger.info("stored metrics for {}: {}", capture, metrics);
@@ -60,6 +61,7 @@ public final class AnalysisJob {
                 logger.error("failed to analyze {}: {}", capture, exception.getMessage(), exception);
             }
         }
+
         logger.info("run finished: {} analyzed, {} skipped as already analyzed, {} failed", analyzed, skipped, failed);
         return new RunReport(analyzed, skipped, failed);
     }

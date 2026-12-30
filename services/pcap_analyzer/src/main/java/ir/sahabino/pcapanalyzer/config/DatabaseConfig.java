@@ -6,9 +6,6 @@ import javax.sql.DataSource;
 
 import org.postgresql.ds.PGSimpleDataSource;
 
-/**
- * PostgreSQL settings, shared with the Python services through the same {@code POSTGRES_*} variables.
- */
 public record DatabaseConfig(String host, int port, String database, String user, String password) {
 
     public static final String DEFAULT_HOST = "localhost";
@@ -46,9 +43,6 @@ public record DatabaseConfig(String host, int port, String database, String user
         return dataSource;
     }
 
-    /**
-     * Returns the settings with the password masked, for logging.
-     */
     public List<String> describe() {
         return List.of("host=" + host, "port=" + port, "database=" + database, "user=" + user);
     }

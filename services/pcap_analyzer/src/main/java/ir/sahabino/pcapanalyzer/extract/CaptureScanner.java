@@ -14,9 +14,6 @@ import org.slf4j.LoggerFactory;
 
 import ir.sahabino.pcapanalyzer.config.CaptureSettings;
 
-/**
- * Finds the captures under the configured root, in the {@code <application>/<scenario>/<capture>} layout.
- */
 public final class CaptureScanner {
 
     private static final Logger logger = LoggerFactory.getLogger(CaptureScanner.class);
@@ -28,9 +25,6 @@ public final class CaptureScanner {
         this.settings = Objects.requireNonNull(settings, "settings");
     }
 
-    /**
-     * Returns every capture file under the root, ordered by path so a run is reproducible.
-     */
     public List<Capture> scan() {
         Path root = settings.root();
         if (!Files.isDirectory(root)) {

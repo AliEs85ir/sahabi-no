@@ -9,7 +9,6 @@ import ir.sahabino.pcapanalyzer.transform.dissection.FrameSample;
 import ir.sahabino.pcapanalyzer.transform.dissection.Pcap4jFrameDissector;
 import ir.sahabino.pcapanalyzer.transform.reader.RawPacket;
 
-/** Checks capture bounds and fragmentation before delegating layer decoding to Pcap4J. */
 public final class PacketParser {
     private static final int ETHERNET = 1, RAW = 101, LEGACY_RAW = 12, SLL = 113, SLL2 = 276;
     private static final int IPV4 = 228, IPV6 = 229;
@@ -25,6 +24,7 @@ public final class PacketParser {
     public FrameSample parse(RawPacket raw, int linkType) {
         byte[] frame = raw.bytes();
         if (raw.capturedLength() < raw.originalLength()) throw new IllegalArgumentException("capture-truncated packet");
+
         int offset;
         int etherType;
         switch (linkType) {
@@ -38,8 +38,16 @@ public final class PacketParser {
                     offset += 4;
                 }
             }
-            case SLL -> { require(frame, 0, 16); offset = 16; etherType = word(frame, 14); }
-            case SLL2 -> { require(frame, 0, 20); offset = 20; etherType = word(frame, 0); }
+            case SLL -> {
+                require(frame, 0, 16);
+                offset = 16;
+                etherType = word(frame, 14);
+            }
+            case SLL2 -> {
+                require(frame, 0, 20);
+                offset = 20;
+                etherType = word(frame, 0);
+            }
             case IPV4 -> { offset = 0; etherType = 0x0800; }
             case IPV6 -> { offset = 0; etherType = 0x86dd; }
             case RAW, LEGACY_RAW -> {
@@ -53,16 +61,18 @@ public final class PacketParser {
             }
             default -> throw new CaptureFormatException("unsupported PCAP link type: " + linkType);
         }
+
         if (etherType != 0x0800 && etherType != 0x86dd) return new FrameSample.Unrelated(frame.length);
         int validatedPayloadLength = validateIp(frame, offset, etherType == 0x0800);
         // Outer IP protocols other than TCP/UDP are unrelated traffic, even if a tunnel contains TCP.
         if (validatedPayloadLength < 0) return new FrameSample.Unrelated(frame.length);
+
         // SLL2 is not decoded by the pinned Pcap4J version. Its fixed header is checked above.
         byte[] decoded = linkType == SLL2 ? Arrays.copyOfRange(frame, offset, frame.length) : frame;
         int decoderType = linkType == SLL2 ? (etherType == 0x0800 ? IPV4 : IPV6) : linkType;
         FrameSample sample = dissector.dissect(decoded, DataLinkType.getInstance(decoderType),
                 raw.timestamp(), validatedPayloadLength);
-        if (sample == FrameSample.Malformed.INSTANCE) throw new IllegalArgumentException("undissectable packet");
+
         if (validatedPayloadLength >= 0 && !(sample instanceof FrameSample.Transport)) {
             throw new IllegalArgumentException("undecodable transport segment");
         }
@@ -76,6 +86,7 @@ public final class PacketParser {
         if (ipv4) {
             require(frame, offset, 20);
             if ((frame[offset] >>> 4 & 15) != 4) throw new IllegalArgumentException("invalid IPv4 version");
+
             int header = (frame[offset] & 15) * 4;
             int total = word(frame, offset + 2);
             if (header < 20 || total < header) throw new IllegalArgumentException("invalid IPv4 length");
@@ -86,6 +97,7 @@ public final class PacketParser {
         } else {
             require(frame, offset, 40);
             if ((frame[offset] >>> 4 & 15) != 6) throw new IllegalArgumentException("invalid IPv6 version");
+
             int payload = word(frame, offset + 4);
             require(frame, offset, 40 + payload);
             int protocol = frame[offset + 6] & 255;
@@ -102,6 +114,7 @@ public final class PacketParser {
                     remaining -= 8;
                     continue;
                 }
+
                 int extension = protocol == 51 ? (frame[transport + 1] & 255) * 4 + 8
                         : (frame[transport + 1] & 255) * 8 + 8;
                 if (extension > remaining) throw new IllegalArgumentException("invalid IPv6 extension");

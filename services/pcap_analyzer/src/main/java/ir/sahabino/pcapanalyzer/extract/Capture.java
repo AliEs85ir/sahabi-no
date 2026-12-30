@@ -14,12 +14,10 @@ import org.slf4j.LoggerFactory;
 
 import ir.sahabino.pcapanalyzer.config.CaptureSettings;
 
-/** A capture file and the folders that describe it. */
 public record Capture(Path path, String applicationName, String scenario) {
 
     private static final Logger logger = LoggerFactory.getLogger(Capture.class);
 
-    /** Computes the file identity used by both analyzers. */
     public String hash() {
         return sha256(path);
     }
@@ -41,9 +39,6 @@ public record Capture(Path path, String applicationName, String scenario) {
         }
     }
 
-    /**
-     * Returns the file name without its directory, as stored in {@code network_metrics.pcap_filename}.
-     */
     public String fileName() {
         return path.getFileName().toString();
     }

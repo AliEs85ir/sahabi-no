@@ -10,7 +10,6 @@ import ir.sahabino.pcapanalyzer.StorageException;
 import ir.sahabino.pcapanalyzer.database.ApplicationEntity;
 import ir.sahabino.pcapanalyzer.database.NetworkMetricsEntity;
 
-/** Reads the database state needed to select captures. */
 public final class PostgresInputs {
 
     private final SessionFactory database;

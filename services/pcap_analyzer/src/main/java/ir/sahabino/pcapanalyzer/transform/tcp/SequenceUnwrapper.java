@@ -1,6 +1,5 @@
 package ir.sahabino.pcapanalyzer.transform.tcp;
 
-/** Places nearby unsigned TCP sequence numbers on a continuous long axis. */
 public final class SequenceUnwrapper {
     private long anchor;
     private boolean initialized;

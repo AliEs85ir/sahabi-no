@@ -9,7 +9,6 @@ import ir.sahabino.pcapanalyzer.StorageException;
 import ir.sahabino.pcapanalyzer.database.NetworkMetricsEntity;
 import ir.sahabino.pcapanalyzer.transform.CaptureMetrics;
 
-/** Writes one capture's metrics in a Hibernate transaction. */
 public final class PostgresMetricsLoader implements MetricsSink {
 
     private static final String UNIQUE_VIOLATION = "23505";

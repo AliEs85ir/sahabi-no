@@ -6,9 +6,6 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/**
- * Builds the raw Ethernet, IP and transport headers the tests feed to the readers and the dissector.
- */
 public final class SyntheticTraffic {
 
     public static final String CLIENT_IP = "192.168.10.24";
@@ -39,9 +36,6 @@ public final class SyntheticTraffic {
     private SyntheticTraffic() {
     }
 
-    /**
-     * Builds one Ethernet + IPv4 + TCP frame.
-     */
     public static byte[] tcpFrame(
             String sourceIp,
             String destinationIp,
@@ -60,18 +54,12 @@ public final class SyntheticTraffic {
                         sourcePort, destinationPort, sequenceNumber, acknowledgmentNumber, flags, windowSize, payload)));
     }
 
-    /**
-     * Builds one Ethernet + IPv4 + UDP frame.
-     */
     public static byte[] udpFrame(
             String sourceIp, String destinationIp, int sourcePort, int destinationPort, byte[] payload) {
         return ethernetFrame(ETHER_TYPE_IPV4, ipv4Packet(
                 sourceIp, destinationIp, 17, udpDatagram(sourcePort, destinationPort, payload)));
     }
 
-    /**
-     * Builds one Ethernet + IPv6 + TCP frame.
-     */
     public static byte[] ipv6TcpFrame(
             String sourceIp,
             String destinationIp,
@@ -90,9 +78,6 @@ public final class SyntheticTraffic {
                         sourcePort, destinationPort, sequenceNumber, acknowledgmentNumber, flags, windowSize, payload)));
     }
 
-    /**
-     * Builds one bare IPv4 + TCP packet, as it appears in a raw-IP or LINKTYPE_IPV4 capture.
-     */
     public static byte[] rawIpv4TcpPacket(
             String sourceIp,
             String destinationIp,
@@ -108,9 +93,6 @@ public final class SyntheticTraffic {
                 tcpSegment(sourcePort, destinationPort, sequenceNumber, 0, flags, 65535, payload));
     }
 
-    /**
-     * Builds one bare IPv6 + TCP packet, as it appears in a LINKTYPE_IPV6 capture.
-     */
     public static byte[] rawIpv6TcpPacket(
             String sourceIp,
             String destinationIp,
@@ -126,9 +108,6 @@ public final class SyntheticTraffic {
                 tcpSegment(sourcePort, destinationPort, sequenceNumber, 0, flags, 65535, payload));
     }
 
-    /**
-     * Builds one Ethernet ARP frame, which is valid traffic but no flow.
-     */
     public static byte[] arpFrame() {
         ByteBuffer frame = ByteBuffer.allocate(ETHERNET_HEADER_BYTES + 28);
         frame.put(BROADCAST_MAC);
@@ -137,9 +116,6 @@ public final class SyntheticTraffic {
         return frame.array();
     }
 
-    /**
-     * Wraps an IPv4 packet in the 16-byte Linux cooked header that {@code tcpdump -i any} writes with older libpcap.
-     */
     public static byte[] linuxSllFrame(byte[] ipPacket) {
         ByteBuffer frame = ByteBuffer.allocate(LINUX_SLL_HEADER_BYTES + ipPacket.length);
         frame.putShort((short) 0); // packet type: PACKET_HOST
@@ -152,10 +128,6 @@ public final class SyntheticTraffic {
         return frame.array();
     }
 
-    /**
-     * Wraps an IPv4 packet in the 20-byte Linux cooked v2 header that libpcap 1.10 and newer write for
-     * {@code tcpdump -i any}.
-     */
     public static byte[] linuxSll2Frame(byte[] ipPacket) {
         ByteBuffer frame = ByteBuffer.allocate(LINUX_SLL2_HEADER_BYTES + ipPacket.length);
         frame.putShort((short) ETHER_TYPE_IPV4); // protocol comes first in SLL2
@@ -170,23 +142,14 @@ public final class SyntheticTraffic {
         return frame.array();
     }
 
-    /**
-     * Builds one Ethernet + IPv4 frame that carries ICMP, which is valid traffic but no flow.
-     */
     public static byte[] icmpFrame() {
         return ethernetFrame(ETHER_TYPE_IPV4, ipv4Packet(CLIENT_IP, SERVER_IP, 1, new byte[8]));
     }
 
-    /**
-     * Builds a frame too short to hold any header.
-     */
     public static byte[] malformedFrame() {
         return new byte[] {0x00, 0x01, 0x02};
     }
 
-    /**
-     * Builds a SYN, SYN-ACK and data exchange on one stream: RTT 0.05 s and a 100-byte payload.
-     */
     public static List<TimedFrame> handshakeFrames() {
         return List.of(
                 new TimedFrame(

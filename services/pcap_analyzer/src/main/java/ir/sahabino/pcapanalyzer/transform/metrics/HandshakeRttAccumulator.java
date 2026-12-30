@@ -1,12 +1,11 @@
 package ir.sahabino.pcapanalyzer.transform.metrics;
 
-import java.util.OptionalDouble;
 import java.time.Duration;
+import java.util.OptionalDouble;
 
 import ir.sahabino.pcapanalyzer.config.AnalysisSettings.HandshakeRttPolicy;
 import ir.sahabino.pcapanalyzer.transform.tcp.TcpConnectionState;
 
-/** One SYN to matching SYN-ACK elapsed sample per connection. */
 public final class HandshakeRttAccumulator {
     private final HandshakeRttPolicy policy;
     private double sumSeconds;
@@ -24,6 +23,7 @@ public final class HandshakeRttAccumulator {
         }
         Duration elapsed = Duration.between(connection.initialSynTime(), connection.matchingSynAckTime());
         if (elapsed.isNegative()) return;
+
         sumSeconds += elapsed.getSeconds() + elapsed.getNano() / 1_000_000_000.0;
         samples++;
     }

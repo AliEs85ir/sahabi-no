@@ -49,7 +49,6 @@ class PostgresEtlTest {
 
     @Test
     void testOnlyNetworkAnalysisEnabledApplicationsAreLoaded() throws SQLException {
-        // Given
         int activeId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         int inactiveId = PostgresContainerExtension.seedApplication("Pinno", "app.pinno", false);
         try (Connection connection = PostgresContainerExtension.openConnection();
@@ -57,10 +56,8 @@ class PostgresEtlTest {
             statement.executeUpdate("UPDATE applications SET crawl_enabled = TRUE WHERE id = " + inactiveId);
         }
 
-        // When
         List<Application> applications = inputs.networkAnalysisEnabledApplications();
 
-        // Then
         assertEquals(1, applications.size());
         assertEquals(activeId, applications.get(0).id());
         assertEquals("Baham", applications.get(0).title());
@@ -75,7 +72,6 @@ class PostgresEtlTest {
 
     @Test
     void testStoredMetricsCanBeReadBack() throws SQLException {
-        // Given
         int applicationId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         NetworkMetricsRow row = new NetworkMetricsRow(
                 applicationId,
@@ -85,10 +81,8 @@ class PostgresEtlTest {
                 new CaptureMetrics(OptionalDouble.of(0.05), 1, 2, 3, 262, 100,
                         OptionalDouble.of(162.0 / 262), OptionalInt.of(443)));
 
-        // When
         assertTrue(loader.store(row));
 
-        // Then
         assertTrue(inputs.alreadyAnalyzed("b".repeat(64)));
         try (Connection connection = PostgresContainerExtension.openConnection();
                 Statement statement = connection.createStatement();
@@ -115,7 +109,6 @@ class PostgresEtlTest {
 
     @Test
     void testMissingMeasurementsAreStoredAsNull() throws SQLException {
-        // Given
         int applicationId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         NetworkMetricsRow row = new NetworkMetricsRow(
                 applicationId,
@@ -125,10 +118,8 @@ class PostgresEtlTest {
                 new CaptureMetrics(OptionalDouble.empty(), 0, 0, 0, 0, 0,
                         OptionalDouble.empty(), OptionalInt.empty()));
 
-        // When
         assertTrue(loader.store(row));
 
-        // Then
         try (Connection connection = PostgresContainerExtension.openConnection();
                 Statement statement = connection.createStatement();
                 ResultSet resultSet = statement.executeQuery(
@@ -144,7 +135,6 @@ class PostgresEtlTest {
 
     @Test
     void testTheSameContentCannotBeStoredTwice() throws SQLException {
-        // Given
         int applicationId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         NetworkMetricsRow row = new NetworkMetricsRow(
                 applicationId,

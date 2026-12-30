@@ -4,7 +4,6 @@ import ir.sahabino.pcapanalyzer.transform.dissection.TransportSegment;
 import ir.sahabino.pcapanalyzer.transform.tcp.FlowKey.Direction;
 import ir.sahabino.pcapanalyzer.transform.tcp.TcpConnectionState;
 
-/** Counts one retransmission when a segment overlaps previously observed sequence space. */
 public final class RetransmissionAccumulator {
     private int count;
 

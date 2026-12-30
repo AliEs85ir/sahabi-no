@@ -46,10 +46,8 @@ class AnalysisJobTest {
         // Given the folder is spelled differently from the application title
         Path captureFile = writeCapture("baham", "upload", "capture-1.pcap", SyntheticTraffic.handshakeFrames());
 
-        // When
         RunReport report = job(false).run();
 
-        // Then
         assertEquals(new RunReport(1, 0, 0), report);
         List<NetworkMetricsRow> stored = sink.stored();
         assertEquals(1, stored.size());
@@ -67,27 +65,21 @@ class AnalysisJobTest {
 
     @Test
     void testACaptureFolderWithoutAnApplicationIsIgnored() throws IOException {
-        // Given
         writeCapture("NoSuchApp", "upload", "capture-1.pcap", SyntheticTraffic.handshakeFrames());
 
-        // When
         RunReport report = job(false).run();
 
-        // Then
         assertEquals(new RunReport(0, 0, 0), report);
         assertTrue(sink.stored().isEmpty());
     }
 
     @Test
     void testCaptureWithAKnownContentHashIsSkipped() throws IOException {
-        // Given
         Path captureFile = writeCapture("Baham", "upload", "capture-1.pcap", SyntheticTraffic.handshakeFrames());
         sink.markAnalyzed(TestPcapFiles.sha256Hex(captureFile));
 
-        // When
         RunReport report = job(false).run();
 
-        // Then
         assertEquals(new RunReport(0, 1, 0), report);
         assertTrue(sink.stored().isEmpty());
     }
@@ -99,10 +91,8 @@ class AnalysisJobTest {
         Path brokenFile = root.resolve("Baham").resolve("upload").resolve("capture-2.pcap");
         Files.write(brokenFile, TestPcapFiles.truncatedRecordPcapBytes());
 
-        // When
         RunReport report = job(false).run();
 
-        // Then
         assertEquals(new RunReport(1, 0, 1), report);
         assertEquals(1, sink.stored().size());
         assertTrue(report.hasFailures());
@@ -115,23 +105,18 @@ class AnalysisJobTest {
         writeCapture("Baham", "upload", "b.pcap", SyntheticTraffic.handshakeFrames());
         sink.failStoring("a.pcap");
 
-        // When
         RunReport report = job(false).run();
 
-        // Then
         assertEquals(new RunReport(1, 0, 1), report);
         assertEquals("b.pcap", sink.stored().get(0).pcapFilename());
     }
 
     @Test
     void testAProcessedCaptureIsRenamedAndNotAnalyzedAgain() throws IOException {
-        // Given
         writeCapture("Baham", "upload", "capture-1.pcap", SyntheticTraffic.handshakeFrames());
 
-        // When
         RunReport firstRun = job(true).run();
 
-        // Then
         assertEquals(new RunReport(1, 0, 0), firstRun);
         Path processedFile = root.resolve("Baham").resolve("upload").resolve("capture-1.processed.pcap");
         assertTrue(Files.exists(processedFile));
@@ -140,24 +125,20 @@ class AnalysisJobTest {
         InMemoryMetricsSink secondSink = new InMemoryMetricsSink();
         RunReport secondRun = job(true, secondSink).run();
 
-        // Then
         assertEquals(new RunReport(0, 0, 0), secondRun);
         assertTrue(secondSink.stored().isEmpty());
     }
 
     @Test
     void testAMissingRootIsAnEmptyRun() {
-        // Given
         CaptureSettings missingRoot =
                 new CaptureSettings(tempDirectory.resolve("missing"), List.of(".pcap"), false);
 
-        // When
         RunReport report = new AnalysisJob(
                         new CaptureExtractor(missingRoot, List.of(BAHAM), sink::alreadyAnalyzed),
                         new CaptureAnalyzer(), sink)
                 .run();
 
-        // Then
         assertEquals(new RunReport(0, 0, 0), report);
         assertFalse(report.hasFailures());
     }

@@ -24,14 +24,11 @@ class CaptureScannerTest {
 
     @Test
     void testCapturesAreFoundInTheApplicationScenarioLayout() throws IOException {
-        // Given
         Path captureFile = writeCapture("Baham", "upload", "capture-1.pcap");
         writeCapture("Baham", "upload", "capture-2.PCAP");
 
-        // When
         List<Capture> captures = scanner(false).scan();
 
-        // Then
         assertEquals(2, captures.size());
         assertEquals(captureFile.getFileName().toString(), captures.get(0).fileName());
         assertEquals("Baham", captures.get(0).applicationName());
@@ -47,7 +44,6 @@ class CaptureScannerTest {
 
     @Test
     void testUnsupportedFilesAndDeepNestingAreIgnored() throws IOException {
-        // Given
         writeCapture("Baham", "upload", "capture-1.pcap");
         Files.writeString(tempDirectory.resolve("Baham").resolve("upload").resolve("notes.txt"), "not a capture");
         Files.createDirectories(tempDirectory.resolve("Baham").resolve("upload").resolve("nested"));
@@ -55,49 +51,39 @@ class CaptureScannerTest {
                 tempDirectory.resolve("Baham").resolve("upload").resolve("nested").resolve("deep.pcap"),
                 List.of(new TimedFrame(1.0, SyntheticTraffic.arpFrame())));
 
-        // When
         List<Capture> captures = scanner(false).scan();
 
-        // Then
         assertEquals(1, captures.size());
     }
 
     @Test
     void testMarkedCapturesAreIgnored() throws IOException {
-        // Given
         writeCapture("Baham", "upload", "capture-1.processed.pcap");
         writeCapture("Baham", "upload", "capture-2.pcap");
 
-        // When
         List<Capture> captures = scanner(false).scan();
 
-        // Then
         assertEquals(1, captures.size());
         assertEquals("capture-2.pcap", captures.get(0).fileName());
     }
 
     @Test
     void testAMissingRootYieldsNoCaptures() {
-        // When
         List<Capture> captures = new CaptureScanner(
                         new CaptureSettings(tempDirectory.resolve("missing"), List.of(".pcap"), false))
                 .scan();
 
-        // Then
         assertTrue(captures.isEmpty());
     }
 
     @Test
     void testDiscoveryIsOrderedByPath() throws IOException {
-        // Given
         writeCapture("Zeta", "upload", "b.pcap");
         writeCapture("Alpha", "download", "c.pcap");
         writeCapture("Alpha", "download", "a.pcap");
 
-        // When
         List<Capture> captures = scanner(false).scan();
 
-        // Then
         assertEquals(
                 List.of("a.pcap", "c.pcap", "b.pcap"),
                 captures.stream().map(Capture::fileName).toList());
@@ -105,25 +91,20 @@ class CaptureScannerTest {
 
     @Test
     void testHashIsTheSha256OfTheFileContent() throws IOException {
-        // Given
         Path captureFile = writeCapture("Baham", "upload", "capture-1.pcap");
         Capture capture = scanner(false).scan().get(0);
 
-        // When / Then
         assertEquals(TestPcapFiles.sha256Hex(captureFile), capture.hash());
     }
 
     @Test
     void testMarkingACaptureRenamesItWithTheProcessedMarker() throws IOException {
-        // Given
         Path captureFile = writeCapture("Baham", "upload", "capture-1.pcap");
         CaptureSettings settings = new CaptureSettings(tempDirectory, List.of(".pcap"), true);
         Capture capture = new CaptureScanner(settings).scan().get(0);
 
-        // When
         boolean renamed = capture.markProcessed(settings);
 
-        // Then
         assertTrue(renamed);
         assertFalse(Files.exists(captureFile));
         assertTrue(Files.exists(tempDirectory.resolve("Baham").resolve("upload").resolve("capture-1.processed.pcap")));

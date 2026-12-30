@@ -5,7 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class SequenceRangeSetTest {
-    @Test void overlapCanSpanSeveralDisjointRangesWhileAdjacencyDoesNotCount() {
+    @Test
+    void overlapCanSpanSeveralDisjointRangesWhileAdjacencyDoesNotCount() {
         SequenceRangeSet ranges = new SequenceRangeSet();
         assertFalse(ranges.add(0, 5));
         assertFalse(ranges.add(10, 15));
@@ -15,7 +16,8 @@ class SequenceRangeSetTest {
         assertTrue(ranges.add(0, 30));
     }
 
-    @Test void sequenceNumbersUnwrapAcrossUnsignedBoundary() {
+    @Test
+    void sequenceNumbersUnwrapAcrossUnsignedBoundary() {
         SequenceUnwrapper unwrapper = new SequenceUnwrapper();
         assertEquals(0xffff_fffeL, unwrapper.unwrap(0xffff_fffeL));
         assertEquals(0x1_0000_0000L, unwrapper.unwrap(0));

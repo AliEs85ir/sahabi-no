@@ -1,12 +1,14 @@
 package ir.sahabino.pcapanalyzer.transform;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,33 +23,43 @@ import ir.sahabino.pcapanalyzer.config.AnalysisSettings.InvalidPacketPolicy;
 import ir.sahabino.pcapanalyzer.support.SyntheticTraffic;
 import ir.sahabino.pcapanalyzer.support.TestPcapFiles;
 import ir.sahabino.pcapanalyzer.support.TimedFrame;
+import ir.sahabino.pcapanalyzer.transform.parser.PacketParser;
 import ir.sahabino.pcapanalyzer.transform.reader.CaptureReader;
 import ir.sahabino.pcapanalyzer.transform.reader.RawPacket;
-import ir.sahabino.pcapanalyzer.transform.parser.PacketParser;
 
 class CaptureAnalyzerTest {
-    @TempDir Path directory;
-    private static final String CLIENT = SyntheticTraffic.CLIENT_IP, SERVER = SyntheticTraffic.SERVER_IP;
-    private static final int CLIENT_PORT = SyntheticTraffic.CLIENT_PORT, SERVER_PORT = SyntheticTraffic.SERVER_PORT;
-    private static final int SYN = SyntheticTraffic.TH_SYN, ACK = SyntheticTraffic.TH_ACK;
-    private static final int FIN = SyntheticTraffic.TH_FIN, RST = SyntheticTraffic.TH_RST;
+    private static final String CLIENT = SyntheticTraffic.CLIENT_IP;
+    private static final String SERVER = SyntheticTraffic.SERVER_IP;
+    private static final int CLIENT_PORT = SyntheticTraffic.CLIENT_PORT;
+    private static final int SERVER_PORT = SyntheticTraffic.SERVER_PORT;
+    private static final int SYN = SyntheticTraffic.TH_SYN;
+    private static final int ACK = SyntheticTraffic.TH_ACK;
+    private static final int FIN = SyntheticTraffic.TH_FIN;
+    private static final int RST = SyntheticTraffic.TH_RST;
 
-    @Test void volumesAndEmptyCapture() throws IOException {
+    @TempDir
+    Path directory;
+
+    @Test
+    void volumesAndEmptyCapture() throws IOException {
         CaptureMetrics empty = analyze(List.of());
         assertEquals(0, empty.transferredBytes());
         assertTrue(empty.overheadRatio().isEmpty());
         assertTrue(empty.handshakeRttAverage().isEmpty());
+
         var frames = List.of(frame(1, tcp(100, 0, ACK, 10)),
                 frame(2, SyntheticTraffic.udpFrame(CLIENT, SERVER, CLIENT_PORT, 53, new byte[7])),
                 frame(3, SyntheticTraffic.arpFrame()));
         CaptureMetrics metrics = analyze(frames);
+
         assertEquals(frames.stream().mapToInt(f -> f.bytes().length).sum(), metrics.transferredBytes());
         assertEquals(17, metrics.payloadBytes());
         assertEquals((double) (metrics.transferredBytes() - 17) / metrics.transferredBytes(),
                 metrics.overheadRatio().orElseThrow(), 1e-12);
     }
 
-    @Test void handshakePoliciesAndRepeatedSynAck() throws IOException {
+    @Test
+    void handshakePoliciesAndRepeatedSynAck() throws IOException {
         List<TimedFrame> frames = List.of(frame(1, tcp(100, 0, SYN, 0)), frame(1.02, tcp(100, 0, SYN, 0)),
                 frame(1.05, reverse(300, 101, SYN | ACK, 0)), frame(1.06, reverse(300, 101, SYN | ACK, 0)));
         assertEquals(0.05, analyze(frames).handshakeRttAverage().orElseThrow(), 1e-9);
@@ -58,7 +70,8 @@ class CaptureAnalyzerTest {
                 frame(2, reverse(300, 102, SYN | ACK, 0)))).handshakeRttAverage().isEmpty());
     }
 
-    @Test void lateDuplicateSynDoesNotInvalidateAnAlreadyMatchedHandshake() throws IOException {
+    @Test
+    void lateDuplicateSynDoesNotInvalidateAnAlreadyMatchedHandshake() throws IOException {
         List<TimedFrame> frames = List.of(
                 frame(1, tcp(100, 0, SYN, 0)),
                 frame(1.05, reverse(300, 101, SYN | ACK, 0)),
@@ -69,7 +82,8 @@ class CaptureAnalyzerTest {
         assertEquals(1, metrics.retransmissions());
     }
 
-    @Test void reverseSynAfterMatchedHandshakeStartsAnIndependentConnection() throws IOException {
+    @Test
+    void reverseSynAfterMatchedHandshakeStartsAnIndependentConnection() throws IOException {
         List<TimedFrame> frames = List.of(
                 frame(1, tcp(100, 0, SYN, 0)),
                 frame(1.1, reverse(300, 101, SYN | ACK, 0)),
@@ -83,7 +97,8 @@ class CaptureAnalyzerTest {
         assertEquals(CLIENT_PORT, metrics.dominantServerPort().orElseThrow());
     }
 
-    @Test void handshakeRejectsWrongAckAndNegativeTimeButRoleRemainsKnown() throws IOException {
+    @Test
+    void handshakeRejectsWrongAckAndNegativeTimeButRoleRemainsKnown() throws IOException {
         List<TimedFrame> frames = List.of(frame(2, tcp(100, 0, SYN, 0)),
                 frame(2.1, reverse(300, 102, SYN | ACK, 0)),
                 frame(1.9, reverse(300, 101, SYN | ACK, 0)),
@@ -94,14 +109,16 @@ class CaptureAnalyzerTest {
         assertEquals(SERVER_PORT, metrics.dominantServerPort().orElseThrow());
     }
 
-    @Test void responderIsKnownEvenWhenHandshakeRttCannotBeMeasured() throws IOException {
+    @Test
+    void responderIsKnownEvenWhenHandshakeRttCannotBeMeasured() throws IOException {
         CaptureMetrics metrics = analyze(List.of(frame(1, tcp(100, 0, SYN, 0)),
                 frame(2, tcp(101, 0, ACK, 8))));
         assertTrue(metrics.handshakeRttAverage().isEmpty());
         assertEquals(SERVER_PORT, metrics.dominantServerPort().orElseThrow());
     }
 
-    @Test void sequenceOverlapAdjacencyOutOfOrderAndWraparound() throws IOException {
+    @Test
+    void sequenceOverlapAdjacencyOutOfOrderAndWraparound() throws IOException {
         List<TimedFrame> frames = List.of(frame(1, tcp(100, 0, ACK, 10)),
                 frame(2, tcp(110, 0, ACK, 10)), // adjacent
                 frame(3, tcp(105, 0, ACK, 10)), // partial overlap
@@ -113,25 +130,35 @@ class CaptureAnalyzerTest {
         assertEquals(3, analyze(frames).retransmissions());
     }
 
-    @Test void synFinZeroWindowAndResetAreCountedIndependently() throws IOException {
-        List<TimedFrame> frames = List.of(frame(1, tcp(100, 0, SYN, 0)), frame(2, tcp(100, 0, SYN, 0)),
-                frame(3, tcp(101, 0, FIN | ACK, 0)), frame(4, tcp(101, 0, FIN | ACK, 0)),
-                frame(5, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT, 102, 0, ACK, 0, new byte[0])),
-                frame(6, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT, 102, 0, ACK, 0, new byte[0])),
-                frame(7, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT, 102, 0, RST | ACK, 0, new byte[0])));
+    @Test
+    void synFinZeroWindowAndResetAreCountedIndependently() throws IOException {
+        List<TimedFrame> frames = List.of(
+                frame(1, tcp(100, 0, SYN, 0)),
+                frame(2, tcp(100, 0, SYN, 0)),
+                frame(3, tcp(101, 0, FIN | ACK, 0)),
+                frame(4, tcp(101, 0, FIN | ACK, 0)),
+                frame(5, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
+                        102, 0, ACK, 0, new byte[0])),
+                frame(6, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
+                        102, 0, ACK, 0, new byte[0])),
+                frame(7, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
+                        102, 0, RST | ACK, 0, new byte[0])));
         CaptureMetrics metrics = analyze(frames);
         assertEquals(2, metrics.retransmissions());
         assertEquals(2, metrics.zeroWindowEvents());
         assertEquals(1, metrics.tcpResets());
     }
 
-    @Test void dominantPortUsesResponderAcrossConnectionsAndTiesAreMissing() throws IOException {
+    @Test
+    void dominantPortUsesResponderAcrossConnectionsAndTiesAreMissing() throws IOException {
         List<TimedFrame> frames = new ArrayList<>();
         frames.add(frame(1, tcp(1, 0, SYN, 0)));
         frames.add(frame(2, reverse(1, 2, SYN | ACK, 10)));
         frames.add(frame(3, tcp(2, 0, ACK, 10)));
-        frames.add(frame(4, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT + 1, SERVER_PORT, 1, 0, SYN, 1, new byte[0])));
-        frames.add(frame(5, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT + 1, SERVER_PORT, 2, 0, ACK, 1, new byte[20])));
+        frames.add(frame(4, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT + 1, SERVER_PORT,
+                1, 0, SYN, 1, new byte[0])));
+        frames.add(frame(5, SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT + 1, SERVER_PORT,
+                2, 0, ACK, 1, new byte[20])));
         assertEquals(SERVER_PORT, analyze(frames).dominantServerPort().orElseThrow());
         assertTrue(analyze(List.of(frame(1, tcp(1, 0, ACK, 10)))).dominantServerPort().isEmpty());
         assertTrue(analyze(List.of(frame(1, tcp(1, 0, SYN, 0)), frame(2, tcp(2, 0, ACK, 10)),
@@ -140,7 +167,8 @@ class CaptureAnalyzerTest {
                 .dominantServerPort().isEmpty());
     }
 
-    @Test void rawSllSll2AndIpv6AreDecoded() throws IOException {
+    @Test
+    void rawSllSll2AndIpv6AreDecoded() throws IOException {
         byte[] raw = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT, 1, ACK, new byte[5]);
         assertEquals(5, analyze(List.of(frame(1, raw)), 101).payloadBytes());
         assertEquals(5, analyze(List.of(frame(1, raw)), 12).payloadBytes());
@@ -159,7 +187,8 @@ class CaptureAnalyzerTest {
         assertEquals(5, analyze(List.of(frame(1, withExtension)), 229).payloadBytes());
     }
 
-    @Test void ethernetPaddingDoesNotInflatePayload() throws IOException {
+    @Test
+    void ethernetPaddingDoesNotInflatePayload() throws IOException {
         byte[] datagram = SyntheticTraffic.udpFrame(CLIENT, SERVER, CLIENT_PORT, 53, new byte[5]);
         byte[] padded = Arrays.copyOf(datagram, datagram.length + 20);
         CaptureMetrics metrics = analyze(List.of(frame(1, padded)));
@@ -167,7 +196,8 @@ class CaptureAnalyzerTest {
         assertEquals(5, metrics.payloadBytes());
     }
 
-    @Test void invalidPacketsFailOrReportIncompleteWithoutProducingMetrics() throws IOException {
+    @Test
+    void invalidPacketsFailOrReportIncompleteWithoutProducingMetrics() throws IOException {
         List<TimedFrame> frames = List.of(frame(1, tcp(1, 0, ACK, 10)), frame(2, SyntheticTraffic.malformedFrame()));
         assertThrows(CaptureFormatException.class, () -> analyze(frames));
         CaptureFormatException skipped = assertThrows(CaptureFormatException.class, () -> analyze(frames,
@@ -178,7 +208,8 @@ class CaptureAnalyzerTest {
         assertThrows(CaptureFormatException.class, () -> new CaptureAnalyzer().analyze(truncated));
     }
 
-    @Test void eachFileHasIndependentState() throws IOException {
+    @Test
+    void eachFileHasIndependentState() throws IOException {
         CaptureAnalyzer analyzer = new CaptureAnalyzer();
         Path first = write(List.of(frame(1, tcp(100, 0, SYN, 0))), 1);
         Path second = directory.resolve("second.pcap");
@@ -187,7 +218,8 @@ class CaptureAnalyzerTest {
         assertEquals(0, analyzer.analyze(second).retransmissions());
     }
 
-    @Test void resetEndsGenerationAndReverseSynDoesNotInventAnotherConnection() throws IOException {
+    @Test
+    void resetEndsGenerationAndReverseSynDoesNotInventAnotherConnection() throws IOException {
         List<TimedFrame> resetReuse = List.of(frame(1, tcp(100, 0, SYN, 0)),
                 frame(2, reverse(300, 101, SYN | ACK, 0)), frame(3, tcp(101, 0, RST, 0)),
                 frame(4, tcp(100, 0, SYN, 0)), frame(5, reverse(400, 101, SYN | ACK, 0)));
@@ -202,7 +234,8 @@ class CaptureAnalyzerTest {
         assertTrue(ambiguous.dominantServerPort().isEmpty());
     }
 
-    @Test void nanosecondRttNearCurrentUnixTimeRetainsPrecision() throws IOException {
+    @Test
+    void nanosecondRttNearCurrentUnixTimeRetainsPrecision() throws IOException {
         byte[] syn = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
                 100, SYN, new byte[0]);
         byte[] synAck = SyntheticTraffic.tcpFrame(SERVER, CLIENT, SERVER_PORT, CLIENT_PORT,
@@ -219,26 +252,31 @@ class CaptureAnalyzerTest {
         assertEquals(1e-9, new CaptureAnalyzer().analyze(file).handshakeRttAverage().orElseThrow(), 1e-15);
     }
 
-    @Test void injectedReaderIsClosedAndUsed() {
+    @Test
+    void injectedReaderIsClosedAndUsed() {
         boolean[] closed = {false};
         CaptureAnalyzer analyzer = new CaptureAnalyzer(AnalysisSettings.defaults(), new PacketParser(), path ->
                 new CaptureReader() {
                     private boolean read;
-                    @Override public int linkType() { return 101; }
-                    @Override public RawPacket next() {
+                    @Override
+                    public int linkType() { return 101; }
+                    @Override
+                    public RawPacket next() {
                         if (read) return null;
                         read = true;
                         byte[] packet = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT,
                                 SERVER_PORT, 1, ACK, new byte[5]);
                         return new RawPacket(packet, packet.length, Instant.EPOCH);
                     }
-                    @Override public void close() { closed[0] = true; }
+                    @Override
+                    public void close() { closed[0] = true; }
                 });
         assertEquals(5, analyzer.analyze(directory.resolve("unused.pcap")).payloadBytes());
         assertTrue(closed[0]);
     }
 
-    @Test void ipTunnelDoesNotUseInnerTcpEndpoints() throws IOException {
+    @Test
+    void ipTunnelDoesNotUseInnerTcpEndpoints() throws IOException {
         byte[] inner = SyntheticTraffic.rawIpv4TcpPacket(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
                 1, ACK, new byte[5]);
         byte[] outer = Arrays.copyOf(inner, 20 + inner.length);
@@ -252,7 +290,8 @@ class CaptureAnalyzerTest {
         assertTrue(metrics.dominantServerPort().isEmpty());
     }
 
-    @Test void tupleReuseStartsANewConnectionWithoutMixingSequenceRanges() throws IOException {
+    @Test
+    void tupleReuseStartsANewConnectionWithoutMixingSequenceRanges() throws IOException {
         List<TimedFrame> frames = List.of(frame(1, tcp(100, 0, SYN, 0)),
                 frame(2, reverse(300, 101, SYN | ACK, 0)), frame(3, tcp(101, 0, ACK, 10)),
                 frame(4, tcp(500, 0, SYN, 0)), frame(5, reverse(700, 501, SYN | ACK, 0)),
@@ -263,7 +302,8 @@ class CaptureAnalyzerTest {
         assertEquals(SERVER_PORT, metrics.dominantServerPort().orElseThrow());
     }
 
-    @Test void fileOrderAndTimestampPrecisionArePreserved() throws IOException {
+    @Test
+    void fileOrderAndTimestampPrecisionArePreserved() throws IOException {
         List<TimedFrame> frames = List.of(frame(1, tcp(100, 0, SYN, 0)),
                 frame(1.125, reverse(300, 101, SYN | ACK, 0)));
         Path bigEndian = directory.resolve("big.pcap");
@@ -274,7 +314,8 @@ class CaptureAnalyzerTest {
         assertEquals(0.125, new CaptureAnalyzer().analyze(nanoseconds).handshakeRttAverage().orElseThrow(), 1e-9);
     }
 
-    @Test void captureTruncationAndFragmentationAreRejected() throws IOException {
+    @Test
+    void captureTruncationAndFragmentationAreRejected() throws IOException {
         byte[] full = tcp(1, 0, ACK, 5);
         Path file = write(List.of(frame(1, full)), 1);
         byte[] data = Files.readAllBytes(file);
@@ -289,22 +330,28 @@ class CaptureAnalyzerTest {
     }
 
     private CaptureMetrics analyze(List<TimedFrame> frames) throws IOException { return analyze(frames, 1); }
+
     private CaptureMetrics analyze(List<TimedFrame> frames, int link) throws IOException {
         return new CaptureAnalyzer().analyze(write(frames, link));
     }
+
     private CaptureMetrics analyze(List<TimedFrame> frames, AnalysisSettings settings) throws IOException {
         return new CaptureAnalyzer(settings).analyze(write(frames, 1));
     }
+
     private Path write(List<TimedFrame> frames, int link) throws IOException {
         Path file = directory.resolve("capture.pcap");
         TestPcapFiles.writePcap(file, frames, link);
         return file;
     }
+
     private static TimedFrame frame(double time, byte[] bytes) { return new TimedFrame(time, bytes); }
+
     private static byte[] tcp(long sequence, long acknowledgment, int flags, int payload) {
         return SyntheticTraffic.tcpFrame(CLIENT, SERVER, CLIENT_PORT, SERVER_PORT,
                 sequence, acknowledgment, flags, 100, new byte[payload]);
     }
+
     private static byte[] reverse(long sequence, long acknowledgment, int flags, int payload) {
         return SyntheticTraffic.tcpFrame(SERVER, CLIENT, SERVER_PORT, CLIENT_PORT,
                 sequence, acknowledgment, flags, 100, new byte[payload]);

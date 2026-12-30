@@ -36,8 +36,10 @@ public final class Main {
             try (SessionFactory database = HibernateDatabase.open(config.database().dataSource())) {
                 PostgresInputs inputs = new PostgresInputs(database);
                 CaptureExtractor extractor =
-                        new CaptureExtractor(config.capture(), inputs.networkAnalysisEnabledApplications(), inputs::alreadyAnalyzed);
-                AnalysisJob job = new AnalysisJob(extractor, new CaptureAnalyzer(config.analysis()), new PostgresMetricsLoader(database));
+                        new CaptureExtractor(config.capture(), inputs.networkAnalysisEnabledApplications(),
+                                inputs::alreadyAnalyzed);
+                AnalysisJob job = new AnalysisJob(
+                        extractor, new CaptureAnalyzer(config.analysis()), new PostgresMetricsLoader(database));
                 return job.run().hasFailures() ? 1 : 0;
             }
         } catch (ConfigurationException | StorageException | UncheckedIOException exception) {

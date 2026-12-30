@@ -5,5 +5,6 @@ import java.io.IOException;
 public interface CaptureReader extends AutoCloseable {
     int linkType();
     RawPacket next() throws IOException;
-    @Override void close() throws IOException;
+    @Override
+    void close() throws IOException;
 }

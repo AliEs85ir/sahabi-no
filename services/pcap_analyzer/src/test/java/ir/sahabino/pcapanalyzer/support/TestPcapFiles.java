@@ -10,9 +10,6 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 
-/**
- * Writes synthetic classic PCAP fixtures for offline reader tests.
- */
 public final class TestPcapFiles {
 
     public static final int ETHERNET_LINK_TYPE = 1;
@@ -27,37 +24,22 @@ public final class TestPcapFiles {
     private TestPcapFiles() {
     }
 
-    /**
-     * Writes a little-endian classic pcap file of Ethernet frames.
-     */
     public static void writePcap(Path path, List<TimedFrame> frames) throws IOException {
         writePcap(path, frames, ETHERNET_LINK_TYPE);
     }
 
-    /**
-     * Writes a little-endian classic pcap file with the given link type.
-     */
     public static void writePcap(Path path, List<TimedFrame> frames, int linkType) throws IOException {
         writePcap(path, frames, linkType, ByteOrder.LITTLE_ENDIAN, MICROSECOND_MAGIC, MICROSECOND_UNITS_PER_SECOND);
     }
 
-    /**
-     * Writes a big-endian classic pcap file.
-     */
     public static void writeBigEndianPcap(Path path, List<TimedFrame> frames, int linkType) throws IOException {
         writePcap(path, frames, linkType, ByteOrder.BIG_ENDIAN, MICROSECOND_MAGIC, MICROSECOND_UNITS_PER_SECOND);
     }
 
-    /**
-     * Writes a little-endian classic pcap file with nanosecond timestamps.
-     */
     public static void writeNanosecondPcap(Path path, List<TimedFrame> frames, int linkType) throws IOException {
         writePcap(path, frames, linkType, ByteOrder.LITTLE_ENDIAN, NANOSECOND_MAGIC, 1_000_000_000.0);
     }
 
-    /**
-     * Builds a classic pcap file whose first record header is cut short.
-     */
     public static byte[] truncatedRecordPcapBytes() {
         ByteBuffer buffer = ByteBuffer.allocate(GLOBAL_HEADER_BYTES + 3).order(ByteOrder.LITTLE_ENDIAN);
         buffer.putInt(MICROSECOND_MAGIC);
@@ -71,9 +53,6 @@ public final class TestPcapFiles {
         return buffer.array();
     }
 
-    /**
-     * Returns the lowercase SHA-256 hex digest of a file's content.
-     */
     public static String sha256Hex(Path path) throws IOException {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");

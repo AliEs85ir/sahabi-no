@@ -21,10 +21,8 @@ class ConfigLoaderTest {
 
     @Test
     void testBundledDocumentProvidesTheDefaults() {
-        // When
         AnalyzerConfig config = ConfigLoader.load(Map.of("POSTGRES_PASSWORD", "test-password"));
 
-        // Then
         assertEquals(Path.of("data/pcap"), config.capture().root());
         assertEquals(List.of(".pcap"), config.capture().extensions());
         assertFalse(config.capture().markProcessed());
@@ -43,7 +41,6 @@ class ConfigLoaderTest {
 
     @Test
     void testEnvironmentOverridesTheDocument() {
-        // When
         AnalyzerConfig config = ConfigLoader.load(Map.of(
                 "PCAP_ROOT", "/data/captures",
                 "CAPTURE_MARK_PROCESSED", "true",
@@ -53,7 +50,6 @@ class ConfigLoaderTest {
                 "POSTGRES_USER", "collector",
                 "POSTGRES_PASSWORD", "secret"));
 
-        // Then
         assertEquals(Path.of("/data/captures"), config.capture().root());
         assertTrue(config.capture().markProcessed());
         assertEquals("postgres", config.database().host());
@@ -65,7 +61,6 @@ class ConfigLoaderTest {
 
     @Test
     void testAnExternalDocumentReplacesTheBundledOne() throws IOException {
-        // Given
         Path document = writeDocument("""
                 capture:
                   root: /srv/pcap
@@ -80,10 +75,8 @@ class ConfigLoaderTest {
                   password: secret
                 """);
 
-        // When
         AnalyzerConfig config = ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString()));
 
-        // Then
         assertEquals(Path.of("/srv/pcap"), config.capture().root());
         assertEquals(List.of(".cap"), config.capture().extensions());
         assertTrue(config.capture().markProcessed());
@@ -93,7 +86,6 @@ class ConfigLoaderTest {
 
     @Test
     void testTheEnvironmentStillWinsOverAnExternalDocument() throws IOException {
-        // Given
         Path document = writeDocument("""
                 capture:
                   root: /srv/pcap
@@ -101,97 +93,80 @@ class ConfigLoaderTest {
                   host: db.internal
                 """);
 
-        // When
         AnalyzerConfig config = ConfigLoader.load(
                 Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(), "PCAP_ROOT", "/override",
                         "POSTGRES_PASSWORD", "test-password"));
 
-        // Then
         assertEquals(Path.of("/override"), config.capture().root());
         assertEquals("db.internal", config.database().host());
     }
 
     @Test
     void testAnUnknownSettingIsRejectedWithItsPath() throws IOException {
-        // Given
         Path document = writeDocument("""
                 capture:
                   root: /srv/pcap
                   retention-days: 3
                 """);
 
-        // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
                 () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString())));
 
-        // Then
         assertTrue(exception.getMessage().contains("capture.retention-days"), exception.getMessage());
     }
 
     @Test
     void testANonNumericPortIsRejected() throws IOException {
-        // Given
         Path document = writeDocument("""
                 database:
                   port: five-four-three-two
                 """);
 
-        // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
                 () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString())));
 
-        // Then
         assertTrue(exception.getMessage().contains("database.port"), exception.getMessage());
     }
 
     @Test
     void testAPortOutOfRangeIsRejected() throws IOException {
-        // Given
         Path document = writeDocument("""
                 database:
                   port: 70000
                 """);
 
-        // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
                 () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString(),
                         "POSTGRES_PASSWORD", "test-password")));
 
-        // Then
         assertTrue(exception.getMessage().contains("between 1 and 65535"), exception.getMessage());
     }
 
     @Test
     void testAMissingExternalDocumentIsReported() {
-        // Given
         String missingDocument = tempDirectory.resolve("missing.yaml").toString();
 
-        // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
                 () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, missingDocument)));
 
-        // Then
         assertTrue(exception.getMessage().contains("missing.yaml"), exception.getMessage());
     }
 
     @Test
     void testExtensionsGivenAsAScalarAreRejected() throws IOException {
-        // Given
         Path document = writeDocument("""
                 capture:
                   extensions: .pcap
                 """);
 
-        // When
         ConfigurationException exception = assertThrows(
                 ConfigurationException.class,
                 () -> ConfigLoader.load(Map.of(ConfigLoader.CONFIG_FILE_VARIABLE, document.toString())));
 
-        // Then
         assertTrue(exception.getMessage().contains("capture.extensions"), exception.getMessage());
     }
 

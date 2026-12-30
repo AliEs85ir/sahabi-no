@@ -3,7 +3,6 @@ package ir.sahabino.pcapanalyzer.transform.tcp;
 import ir.sahabino.pcapanalyzer.transform.dissection.Endpoint;
 import ir.sahabino.pcapanalyzer.transform.dissection.TransportSegment.Protocol;
 
-/** Canonical TCP five-tuple, shared by both directions. */
 public record FlowKey(Endpoint first, Endpoint second, Protocol protocol) {
     public static FlowKey of(Endpoint source, Endpoint destination) {
         return source.compareTo(destination) <= 0 ? new FlowKey(source, destination, Protocol.TCP)

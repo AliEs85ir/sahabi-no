@@ -2,17 +2,8 @@ package ir.sahabino.pcapanalyzer.transform.dissection;
 
 import java.util.Objects;
 
-/**
- * One decoded transport segment or datagram.
- *
- * <p>TCP keeps the connection state the metrics need; UDP only carries byte counters. The protocol is part of the
- * type, so a caller that only cares about TCP says so by matching on {@link Tcp}.
- */
 public sealed interface TransportSegment permits TransportSegment.Tcp, TransportSegment.Udp {
 
-    /**
-     * Returns the transport protocol this segment belongs to.
-     */
     Protocol protocol();
 
     Endpoint source();
@@ -22,8 +13,6 @@ public sealed interface TransportSegment permits TransportSegment.Tcp, Transport
     int payloadLength();
 
     /**
-     * One TCP segment.
-     *
      * @param sequenceNumber sequence number of the segment (including SYN when present), as an unsigned 32-bit value
      * @param windowIsZero whether the receiver advertised a zero window with this segment
      */
@@ -53,9 +42,6 @@ public sealed interface TransportSegment permits TransportSegment.Tcp, Transport
         }
     }
 
-    /**
-     * One UDP datagram.
-     */
     record Udp(Endpoint source, Endpoint destination, int payloadLength) implements TransportSegment {
 
         public Udp {
@@ -72,9 +58,6 @@ public sealed interface TransportSegment permits TransportSegment.Tcp, Transport
         }
     }
 
-    /**
-     * Transport protocols the analyzer separates into distinct flows.
-     */
     enum Protocol {
         TCP,
         UDP

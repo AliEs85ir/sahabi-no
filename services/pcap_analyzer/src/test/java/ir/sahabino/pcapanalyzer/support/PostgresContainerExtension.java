@@ -17,9 +17,6 @@ import org.testcontainers.utility.MountableFile;
 
 import ir.sahabino.pcapanalyzer.config.DatabaseConfig;
 
-/**
- * Starts one PostgreSQL container for the whole test JVM, seeded with the schema of {@code deployment/init.sql}.
- */
 public final class PostgresContainerExtension implements BeforeAllCallback {
 
     private static final String POSTGRES_IMAGE = "docker-mirror.liara.ir/library/postgres:15-alpine";
@@ -36,9 +33,6 @@ public final class PostgresContainerExtension implements BeforeAllCallback {
         startContainer();
     }
 
-    /**
-     * Starts the shared container on first use; later calls are no-ops.
-     */
     public static synchronized void startContainer() {
         if (container == null) {
             Path initScript = INIT_SCRIPT.toAbsolutePath().normalize();
@@ -60,9 +54,6 @@ public final class PostgresContainerExtension implements BeforeAllCallback {
         }
     }
 
-    /**
-     * Returns the connection settings of the running container.
-     */
     public static DatabaseConfig config() {
         startContainer();
         return new DatabaseConfig(
@@ -73,18 +64,12 @@ public final class PostgresContainerExtension implements BeforeAllCallback {
                 container.getPassword());
     }
 
-    /**
-     * Opens one JDBC connection to the container, for asserting what the store wrote.
-     */
     public static Connection openConnection() throws SQLException {
         startContainer();
         return DriverManager.getConnection(
                 container.getJdbcUrl(), container.getUsername(), container.getPassword());
     }
 
-    /**
-     * Wipes every table so each test starts from an empty, seed-free database.
-     */
     public static void resetDatabase() throws SQLException {
         try (Connection connection = openConnection();
                 Statement statement = connection.createStatement()) {
@@ -93,10 +78,8 @@ public final class PostgresContainerExtension implements BeforeAllCallback {
         }
     }
 
-    /**
-     * Inserts one application row and returns its generated id.
-     */
-    public static int seedApplication(String title, String packageName, boolean networkAnalysisEnabled) throws SQLException {
+    public static int seedApplication(
+            String title, String packageName, boolean networkAnalysisEnabled) throws SQLException {
         String sql = "INSERT INTO applications (title, package_name, category, network_analysis_enabled) "
                 + "VALUES (?, ?, 'Games', ?) RETURNING id";
         try (Connection connection = openConnection();

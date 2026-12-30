@@ -61,16 +61,13 @@ class AnalysisJobIntegrationTest {
 
     @Test
     void testACaptureIsAnalyzedIntoTheDatabaseOnce() throws IOException, SQLException {
-        // Given
         int applicationId = PostgresContainerExtension.seedApplication("Baham", "ir.android.baham", true);
         Path captureFile = root.resolve("Baham").resolve("upload").resolve("capture-1.pcap");
         Files.createDirectories(captureFile.getParent());
         TestPcapFiles.writePcap(captureFile, SyntheticTraffic.handshakeFrames());
 
-        // When
         RunReport firstRun = job().run();
 
-        // Then
         assertEquals(new RunReport(1, 0, 0), firstRun);
         try (Connection connection = PostgresContainerExtension.openConnection();
                 Statement statement = connection.createStatement();

@@ -11,7 +11,6 @@ import ir.sahabino.pcapanalyzer.transform.metrics.TrafficVolumeAccumulator;
 import ir.sahabino.pcapanalyzer.transform.metrics.ZeroWindowAccumulator;
 import ir.sahabino.pcapanalyzer.transform.tcp.TcpConnectionTracker;
 
-/** All mutable measurements belong to a single file. */
 final class CaptureAnalysisSession {
     private final TrafficVolumeAccumulator volume = new TrafficVolumeAccumulator();
     private final HandshakeRttAccumulator handshake;

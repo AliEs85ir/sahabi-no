@@ -6,7 +6,6 @@ import java.util.OptionalInt;
 
 import ir.sahabino.pcapanalyzer.transform.tcp.TcpConnectionState;
 
-/** Aggregates observed TCP payload by the known responder's port. */
 public final class DominantServerPortAccumulator {
     private final Map<Integer, Long> payloadByPort = new HashMap<>();
 
@@ -20,13 +19,17 @@ public final class DominantServerPortAccumulator {
         long highest = 0;
         int winner = -1;
         boolean tie = false;
+
         for (var entry : payloadByPort.entrySet()) {
             if (entry.getValue() > highest) {
                 highest = entry.getValue();
                 winner = entry.getKey();
                 tie = false;
-            } else if (entry.getValue() == highest) tie = true;
+            } else if (entry.getValue() == highest) {
+                tie = true;
+            }
         }
+
         return winner < 0 || tie ? OptionalInt.empty() : OptionalInt.of(winner);
     }
 }

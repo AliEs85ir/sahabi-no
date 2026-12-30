@@ -13,23 +13,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.yaml.snakeyaml.Yaml;
 
-/**
- * Builds an {@link AnalyzerConfig} from a nested YAML document whose leaves can be overridden from the environment.
- *
- * <p>The document is the source of truth and carries the defaults: {@code analyzer.yaml} inside the jar, or the file
- * named by {@code CONFIG_FILE}. Environment variables win over the document so the same image can run in compose,
- * where the {@code POSTGRES_*} values are injected, without shipping a second YAML file.
- *
- * <p>Everything invalid — an unknown key, a wrong type, a bad port — fails here, at startup, with the offending
- * dotted path in the message. No part of the analysis pipeline sees an unchecked configuration.
- */
+/** Loads YAML defaults with environment overrides and rejects invalid settings at startup. */
 public final class ConfigLoader {
 
     private static final Logger logger = LoggerFactory.getLogger(ConfigLoader.class);
 
-    /**
-     * Names an external YAML document; when unset the bundled {@code analyzer.yaml} is used.
-     */
     public static final String CONFIG_FILE_VARIABLE = "CONFIG_FILE";
 
     private static final String CAPTURE = "capture";
@@ -42,9 +30,6 @@ public final class ConfigLoader {
     private ConfigLoader() {
     }
 
-    /**
-     * Loads the configuration from {@code CONFIG_FILE} (or the bundled document) and the process environment.
-     */
     public static AnalyzerConfig load() {
         return load(System.getenv());
     }
@@ -54,6 +39,7 @@ public final class ConfigLoader {
         Section capture = section(document, CAPTURE);
         Section database = section(document, DATABASE);
         Section analysis = section(document, ANALYSIS);
+
         capture.rejectUnknownKeys(CAPTURE_KEYS);
         database.rejectUnknownKeys(DATABASE_KEYS);
         analysis.rejectUnknownKeys(ANALYSIS_KEYS);
@@ -64,7 +50,8 @@ public final class ConfigLoader {
                 Boolean.parseBoolean(value(environment, "CAPTURE_MARK_PROCESSED", capture, "mark-processed", "false")));
         DatabaseConfig databaseConfig = new DatabaseConfig(
                 value(environment, "POSTGRES_HOST", database, "host", DatabaseConfig.DEFAULT_HOST),
-                port(value(environment, "POSTGRES_PORT", database, "port", Integer.toString(DatabaseConfig.DEFAULT_PORT))),
+                port(value(environment, "POSTGRES_PORT", database, "port",
+                        Integer.toString(DatabaseConfig.DEFAULT_PORT))),
                 value(environment, "POSTGRES_DB", database, "database", DatabaseConfig.DEFAULT_DATABASE),
                 value(environment, "POSTGRES_USER", database, "user", DatabaseConfig.DEFAULT_USER),
                 value(environment, "POSTGRES_PASSWORD", database, "password", DatabaseConfig.DEFAULT_PASSWORD));
@@ -165,9 +152,6 @@ public final class ConfigLoader {
         }
     }
 
-    /**
-     * One nested mapping of the document, with typed accessors that report the dotted path on any mismatch.
-     */
     private static final class Section {
 
         private final String name;

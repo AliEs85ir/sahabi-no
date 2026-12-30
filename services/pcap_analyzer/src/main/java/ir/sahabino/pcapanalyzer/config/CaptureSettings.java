@@ -28,18 +28,11 @@ public record CaptureSettings(Path root, List<String> extensions, boolean markPr
         }
     }
 
-    /**
-     * Returns whether this file is a capture this run should look at, ignoring already marked files.
-     */
     public boolean isCaptureFile(Path file) {
         String name = file.getFileName().toString().toLowerCase(Locale.ROOT);
         return !isMarkedProcessed(name) && extensions.stream().anyMatch(name::endsWith);
     }
 
-    /**
-     * Returns the name a successful run renames this capture to, with the marker in front of the suffix
-     * ({@code download.pcap} becomes {@code download.processed.pcap}).
-     */
     public Path processedPath(Path captureFile) {
         String name = captureFile.getFileName().toString();
         int suffixStart = name.lastIndexOf('.');

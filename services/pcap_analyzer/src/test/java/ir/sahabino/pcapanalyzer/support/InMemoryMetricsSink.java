@@ -9,9 +9,6 @@ import ir.sahabino.pcapanalyzer.StorageException;
 import ir.sahabino.pcapanalyzer.load.MetricsSink;
 import ir.sahabino.pcapanalyzer.load.NetworkMetricsRow;
 
-/**
- * In-memory sink that behaves like the PostgreSQL one, including its ability to reject one row.
- */
 public final class InMemoryMetricsSink implements MetricsSink {
 
     private final Set<String> analyzedHashes = new HashSet<>();
@@ -34,16 +31,10 @@ public final class InMemoryMetricsSink implements MetricsSink {
         return true;
     }
 
-    /**
-     * Registers a hash as already analyzed.
-     */
     public void markAnalyzed(String pcapHash) {
         analyzedHashes.add(pcapHash);
     }
 
-    /**
-     * Makes the sink reject every row with this file name.
-     */
     public void failStoring(String pcapFileName) {
         failingFileNames.add(pcapFileName);
     }

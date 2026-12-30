@@ -2,7 +2,6 @@ package ir.sahabino.pcapanalyzer.transform.metrics;
 
 import java.util.OptionalDouble;
 
-/** Observed captured bytes and TCP/UDP payload, including repeated payload. */
 public final class TrafficVolumeAccumulator {
     private long transferredBytes;
     private long payloadBytes;

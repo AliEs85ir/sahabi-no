@@ -20,10 +20,8 @@ class NetworkMetricsRowTest {
 
     @Test
     void testARowCarriesTheCaptureIdentityAndItsMetrics() {
-        // When
         NetworkMetricsRow row = new NetworkMetricsRow(7, "upload", "capture-1.pcap", HASH, METRICS);
 
-        // Then
         assertEquals(7, row.applicationId());
         assertEquals("upload", row.scenario());
         assertEquals("capture-1.pcap", row.pcapFilename());
@@ -33,22 +31,20 @@ class NetworkMetricsRowTest {
 
     @Test
     void testAScenarioLongerThanTheColumnIsRejectedBeforeTheInsert() {
-        // When
         StorageException exception = assertThrows(
-                StorageException.class, () -> new NetworkMetricsRow(7, "a-scenario-that-is-far-too-long", "capture-1.pcap", HASH, METRICS));
+                StorageException.class,
+                () -> new NetworkMetricsRow(7, "a-scenario-that-is-far-too-long", "capture-1.pcap", HASH, METRICS));
 
-        // Then
         assertTrue(exception.getMessage().contains("scenario"), exception.getMessage());
         assertTrue(exception.getMessage().contains("20"), exception.getMessage());
     }
 
     @Test
     void testAFileNameLongerThanTheColumnIsRejectedBeforeTheInsert() {
-        // When
         StorageException exception = assertThrows(
-                StorageException.class, () -> new NetworkMetricsRow(7, "upload", "x".repeat(256) + ".pcap", HASH, METRICS));
+                StorageException.class,
+                () -> new NetworkMetricsRow(7, "upload", "x".repeat(256) + ".pcap", HASH, METRICS));
 
-        // Then
         assertTrue(exception.getMessage().contains("pcap file name"), exception.getMessage());
     }
 }
