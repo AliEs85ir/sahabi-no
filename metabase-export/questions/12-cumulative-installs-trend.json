@@ -1,6 +1,9 @@
 {
-  "name": "Cumulative Installs Trend",
-  "description": null,
+  "name": "روند شمار کل نصب گزارش‌شده برای برنامه‌ها در سطل‌های زمانی",
+  "source_id": 51,
+  "source_collection_id": 8,
+  "original_name": "Cumulative Installs Trend",
+  "description": "این نمودار سطح تعداد نصب برنامه‌ها را در طول زمان نشان می‌دهد. داده از real_installs در app_metrics می‌آید و برای هر برنامه و هر سطل زمانی، آخرین مشاهده معتبر انتخاب می‌شود؛ مقادیر داخل سطل جمع یا میانگین نمی‌شوند. محور عمودی «تعداد نصب گزارش‌شده» و محور افقی زمان خزش UTC است. فیلترهای تاریخ، برنامه، دسته و طول سطل، دامنه و تفکیک روند را تعیین می‌کنند. این عدد تجمعی است؛ برای فهم رشد دوره‌ای باید اختلاف مشاهده‌های متوالی را جداگانه دید. نبود نقطه میان دو خزش، نبود تغییر واقعی را ثابت نمی‌کند.",
   "display": "line",
   "visualization_settings": {
     "graph.x_axis.scale": "timeseries",
@@ -12,39 +15,52 @@
       "real_installs"
     ],
     "timeline.selected_timeline_ids": [],
-    "timeline.excluded_timeline_event_ids": []
+    "timeline.excluded_timeline_event_ids": [],
+    "column_settings": {
+      "[\"name\",\"bin_at\"]": {
+        "column_title": "آغاز سطل زمانی (UTC)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"real_installs\"]": {
+        "column_title": "شمار نصب گزارش‌شده"
+      }
+    },
+    "graph.x_axis.title_text": "زمان خزش (UTC)",
+    "graph.y_axis.title_text": "شمار نصب گزارش‌شده"
   },
   "template_tags": [
     {
+      "type": "number",
       "name": "granularity_hours",
       "id": "52189c65-e44b-4320-9925-bb536d5d0321",
-      "display-name": "Granularity Hours",
-      "type": "number",
+      "display-name": "طول بازه تجمیع (ساعت)",
       "default": "1"
     },
     {
+      "name": "start_date",
       "id": "bac393c5-453b-443c-bb60-a80b51b36fee",
       "type": "date",
-      "name": "start_date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "name": "end_date",
       "id": "5df6d14c-c061-42b8-b16f-fee20ad9efdc",
       "type": "date",
-      "name": "end_date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "name": "category",
       "id": "2f179720-b112-4cde-b131-259733b1a6e6",
       "type": "text",
-      "name": "category",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "name": "application",
       "id": "7c795ed8-9823-4e2c-b295-8820dc1d97c3",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -59,7 +75,7 @@
           "granularity_hours"
         ]
       ],
-      "name": "Granularity Hours",
+      "name": "طول بازه تجمیع (ساعت)",
       "slug": "granularity_hours",
       "default": "1",
       "isMultiSelect": false
@@ -74,7 +90,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -88,7 +104,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -102,7 +118,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -116,7 +132,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

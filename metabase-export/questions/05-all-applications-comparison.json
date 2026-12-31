@@ -1,6 +1,9 @@
 {
-  "name": "All Applications Comparison",
-  "description": null,
+  "name": "مقایسه همه برنامه‌ها از نظر امتیاز فروشگاه، نقدها و اختلاف آن‌ها",
+  "source_id": 44,
+  "source_collection_id": 6,
+  "original_name": "All Applications Comparison",
+  "description": "این جدول نمای مقطعی همه برنامه‌های فعال در خزش است. برای هر برنامه، آخرین امتیاز معتبر فروشگاه در بازه انتخابی با میانگین امتیاز نقدهای معتبر منتشرشده در همان بازه مقایسه می‌شود و تعداد نقد و اختلاف «میانگین نقد − امتیاز فروشگاه» نیز می‌آید. واحد اختلاف، امتیاز از ۵ است؛ مقدار منفی یعنی میانگین نقدها پایین‌تر است. تنها فیلترهای شروع و پایان تاریخ در این سؤال وجود دارند. آخرین مشاهده فروشگاه با میانگین کل نقدهای بازه از نظر زمان و جامعه آماری یکسان نیست؛ تعداد نقد و خالی بودن داده‌ها را در رتبه‌بندی در نظر بگیرید.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
@@ -15,18 +18,24 @@
     "table.pivot_column": "store_rating",
     "column_settings": {
       "[\"name\",\"store_rating\"]": {
-        "column_title": "Store rating (1–5)"
+        "column_title": "امتیاز فروشگاه (از ۵)"
       },
       "[\"name\",\"review_rating\"]": {
-        "column_title": "Review mean (1–5)",
+        "column_title": "میانگین امتیاز نقدها (از ۵)",
         "decimals": 4
       },
       "[\"name\",\"review_count\"]": {
-        "column_title": "Valid reviews"
+        "column_title": "تعداد نقد معتبر"
       },
       "[\"name\",\"rating_difference\"]": {
-        "column_title": "Difference (review - store)",
+        "column_title": "اختلاف نقد با فروشگاه (امتیاز)",
         "decimals": 4
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
       }
     },
     "timeline.selected_timeline_ids": [],
@@ -37,16 +46,16 @@
   },
   "template_tags": [
     {
+      "type": "date",
       "name": "start_date",
       "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     }
   ],
   "database_id": 2,
@@ -61,7 +70,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -75,7 +84,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     }

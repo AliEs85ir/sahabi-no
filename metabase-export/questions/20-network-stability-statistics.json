@@ -1,30 +1,74 @@
 {
-  "name": "Network Stability Statistics",
-  "description": null,
+  "name": "میانگین، واریانس و ضریب تغییرات شاخص‌های هر سناریوی شبکه",
+  "source_id": 59,
+  "source_collection_id": 7,
+  "original_name": "Network Stability Statistics",
+  "description": "این جدول تکرارهای هر برنامه و سناریوی شبکه را برای هفت شاخص کنار هم خلاصه می‌کند: RTT دست‌دهی، سربار، بازانتقال، TCP Reset، پنجره صفر، بایت کل و بایت محموله. برای هر شاخص، تعداد مقدار معتبر، میانگین، میانه، واریانس جامعه، انحراف معیار و دامنه بیشینه منهای کمینه محاسبه می‌شود. CV فقط برای RTT و سربار با میانگین غیرصفر محاسبه می‌شود: ۱۰۰ × انحراف معیار ÷ میانگین؛ واحد آن درصد است و پراکندگی نسبی را می‌سنجد. واحد هر سطر در ستون «واحد» مشخص است. سه اجرای هر سناریو برای نتیجه‌گیری قطعی کم است؛ CV بزرگ را نشانه نیاز به بررسی بیشتر بدانید، نه اثبات اختلال شبکه.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
     "table.pivot_column": "observation_count",
-    "table.cell_column": "mean"
+    "table.cell_column": "mean",
+    "column_settings": {
+      "[\"name\",\"cv_pct\"]": {
+        "column_title": "ضریب تغییرات CV (درصد)"
+      },
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"range\"]": {
+        "column_title": "دامنه؛ بیشینه منهای کمینه"
+      },
+      "[\"name\",\"unit\"]": {
+        "column_title": "واحد شاخص"
+      },
+      "[\"name\",\"direction\"]": {
+        "column_title": "جهت انتقال"
+      },
+      "[\"name\",\"variance\"]": {
+        "column_title": "واریانس جامعه"
+      },
+      "[\"name\",\"mean\"]": {
+        "column_title": "میانگین"
+      },
+      "[\"name\",\"file_size\"]": {
+        "column_title": "اندازه فایل"
+      },
+      "[\"name\",\"metric\"]": {
+        "column_title": "شاخص شبکه"
+      },
+      "[\"name\",\"stddev\"]": {
+        "column_title": "انحراف معیار جامعه"
+      },
+      "[\"name\",\"median\"]": {
+        "column_title": "میانه"
+      },
+      "[\"name\",\"observation_count\"]": {
+        "column_title": "تعداد مشاهده معتبر"
+      }
+    }
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "file_size",
       "id": "177097a8-8364-42a3-acb8-22b944ca9501",
-      "type": "text",
-      "display-name": "File Size"
+      "display-name": "اندازه فایل آزمایش"
     },
     {
+      "type": "text",
       "name": "direction",
       "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
-      "type": "text",
-      "display-name": "Direction"
+      "display-name": "جهت انتقال"
     }
   ],
   "database_id": 2,
@@ -39,7 +83,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -53,7 +97,7 @@
           "file_size"
         ]
       ],
-      "name": "File Size",
+      "name": "اندازه فایل آزمایش",
       "slug": "file_size",
       "isMultiSelect": false
     },
@@ -67,7 +111,7 @@
           "direction"
         ]
       ],
-      "name": "Direction",
+      "name": "جهت انتقال",
       "slug": "direction",
       "isMultiSelect": false
     }

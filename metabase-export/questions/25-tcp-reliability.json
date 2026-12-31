@@ -1,34 +1,50 @@
 {
-  "name": "TCP Reliability",
-  "description": null,
+  "name": "میانگین رخدادهای بازانتقال، TCP Reset و پنجره صفر در هر اجرا",
+  "source_id": 64,
+  "source_collection_id": 9,
+  "original_name": "TCP Reliability",
+  "description": "برای هر برنامه و سناریو، شمار سه نوع رخداد TCP در اجراهای ثبت‌شده میانگین گرفته می‌شود: هم‌پوشانی بازه توالی به‌عنوان تخمین بازانتقال، بسته‌های RST و اعلان‌های پنجره دریافت صفر. ارتفاع ستون، میانگین تعداد رخداد در هر فایل آزمایش است؛ این سه سنجه یک علت مشترک یا شدت یکسان ندارند. فیلتر برنامه و سناریو مقایسه را محدود می‌کند. مقدار بالاتر می‌تواند نشانه رفتار متفاوت ترافیک باشد، اما بازانتقال به‌تنهایی اثبات اتلاف بسته و RST به‌تنهایی اثبات شکست انتقال نیست؛ نقطه مشاهده PCAPdroid نیز در تفسیر مهم است.",
   "display": "bar",
   "visualization_settings": {
-    "graph.dimensions": [
-      "scenario",
-      "series"
-    ],
+    "graph.y_axis.title_text": "میانگین تعداد رخداد در هر اجرا",
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "table.cell_column": "mean_retransmissions",
+    "graph.x_axis.title_text": "سناریوی آزمایش",
     "graph.metrics": [
       "mean_events_per_capture"
     ],
-    "table.pivot": false,
     "table.pivot_column": "observations",
-    "table.cell_column": "mean_retransmissions",
-    "graph.x_axis.scale": "ordinal",
+    "column_settings": {
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"series\"]": {
+        "column_title": "برنامه و شاخص"
+      },
+      "[\"name\",\"mean_events_per_capture\"]": {
+        "column_title": "میانگین رخداد در هر اجرا"
+      }
+    },
     "timeline.selected_timeline_ids": [],
-    "timeline.excluded_timeline_event_ids": []
+    "graph.x_axis.scale": "ordinal",
+    "graph.dimensions": [
+      "scenario",
+      "series"
+    ]
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "c589b625-e400-4ea6-8d63-6a1b24bb33fb",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "scenario",
       "id": "d1795ac1-f31b-4f0d-b445-c4fe4bf05776",
-      "type": "text",
-      "display-name": "Scenario"
+      "display-name": "سناریوی آزمایش"
     }
   ],
   "database_id": 2,
@@ -43,7 +59,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -57,7 +73,7 @@
           "scenario"
         ]
       ],
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "slug": "scenario",
       "isMultiSelect": false
     }

@@ -1,42 +1,83 @@
 {
-  "name": "Rating Gap Statistics",
-  "description": null,
+  "name": "آمار شکاف امتیاز نقدهای اخیر و فروشگاه در پنجره متحرک",
+  "source_id": 48,
+  "source_collection_id": 7,
+  "original_name": "Rating Gap Statistics",
+  "description": "برای هر خزش، نقدهای معتبر همان برنامه در «طول پنجره نقدها» ساعتِ پیش از زمان خزش انتخاب می‌شوند. میانگین آن‌ها منهای امتیاز فروشگاه، شکاف همان مشاهده است. جدول تازه‌ترین شکاف قابل محاسبه، تعداد و واریانس نقدهای آن پنجره، میانگین و واریانس شکاف در خزش‌های بازه، درصد شکاف‌های منفی و شمار مشاهده‌های معتبر را نشان می‌دهد. واریانس، میانگین مربع فاصله از میانگین است؛ مقدار بزرگ‌تر از نوسان بیشتر حکایت دارد. واحد شکاف امتیاز از ۵ و واحد واریانس، امتیازِ مربع است. تاریخ اصلی بر زمان خزش اعمال می‌شود؛ پنجره نقدها مستقل از آن است و نبود نقد در پنجره، شکاف را خالی می‌گذارد.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
     "table.pivot_column": "category",
-    "table.cell_column": "review_count"
+    "table.cell_column": "review_count",
+    "column_settings": {
+      "[\"name\",\"latest_store_rating\"]": {
+        "column_title": "آخرین امتیاز فروشگاه (از ۵)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
+      },
+      "[\"name\",\"latest_review_count\"]": {
+        "column_title": "تعداد نقد در آخرین پنجره"
+      },
+      "[\"name\",\"latest_rating_gap\"]": {
+        "column_title": "آخرین شکاف امتیاز نقد با فروشگاه"
+      },
+      "[\"name\",\"latest_review_variance\"]": {
+        "column_title": "واریانس امتیاز نقدهای آخرین پنجره"
+      },
+      "[\"name\",\"latest_recent_review_rating\"]": {
+        "column_title": "میانگین نقدهای پنجره اخیر (از ۵)"
+      },
+      "[\"name\",\"gap_variance\"]": {
+        "column_title": "واریانس شکاف امتیاز"
+      },
+      "[\"name\",\"latest_crawl_at\"]": {
+        "column_title": "زمان آخرین خزش دارای شکاف"
+      },
+      "[\"name\",\"pct_negative\"]": {
+        "column_title": "سهم شکاف منفی (درصد)"
+      },
+      "[\"name\",\"valid_observations\"]": {
+        "column_title": "تعداد خزش دارای شکاف معتبر"
+      },
+      "[\"name\",\"mean_gap\"]": {
+        "column_title": "میانگین شکاف امتیاز"
+      }
+    }
   },
   "template_tags": [
     {
+      "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
       "type": "date",
-      "name": "start_date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
       "type": "date",
-      "name": "end_date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
       "type": "text",
-      "name": "category",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
-      "display-name": "Window Hours",
+      "id": "643e33bc-58af-4bc9-a61e-f89f8534ff47",
+      "display-name": "طول پنجره نقدها (ساعت)",
       "type": "number",
       "name": "window_hours",
-      "id": "643e33bc-58af-4bc9-a61e-f89f8534ff47",
       "default": "24"
     }
   ],
@@ -52,7 +93,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -66,7 +107,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -80,7 +121,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -94,7 +135,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -108,7 +149,7 @@
           "window_hours"
         ]
       ],
-      "name": "Window Hours",
+      "name": "طول پنجره نقدها (ساعت)",
       "slug": "window_hours",
       "default": "24",
       "isMultiSelect": false

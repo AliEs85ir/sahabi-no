@@ -1,53 +1,91 @@
 {
-  "name": "Install Count Changes",
-  "description": null,
+  "name": "اختلاف تعداد نصب بین مشاهده‌های متوالی و تشخیص فاصله خزش",
+  "source_id": 52,
+  "source_collection_id": 8,
+  "original_name": "Install Count Changes",
+  "description": "این جدول برای هر برنامه، شمار نصب فعلی و قبلی را در سطل‌های زمانی مرتب‌شده کنار هم می‌گذارد. تغییر نصب = نصب فعلی − نصب قبلی؛ فاصله واقعی دو خزش به ساعت و فاصله سطل‌ها نیز نمایش داده می‌شود. ستون «تغییر نصب در سطل‌های مجاور» فقط وقتی مقدار می‌گیرد که دو سطل پشت‌سرهم باشند؛ بنابراین رشد ناشی از یک شکاف طولانی در خزش به یک دوره کوتاه نسبت داده نمی‌شود. داده از real_installs و زمان scraped_at است و واحد نصب، «تعداد» است. فیلتر شروع فقط ردیف‌های خروجی را محدود می‌کند و مشاهده پیش از شروع می‌تواند مبنای اختلاف نخست باشد.",
   "display": "table",
   "visualization_settings": {
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "table.cell_column": "real_installs",
+    "graph.metrics": [
+      "contiguous_install_change"
+    ],
+    "table.pivot_column": "gap_bins",
+    "column_settings": {
+      "[\"name\",\"contiguous_install_change\"]": {
+        "column_title": "تغییر نصب در سطل‌های مجاور"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"observation_gap_hours\"]": {
+        "column_title": "فاصله دو خزش (ساعت)"
+      },
+      "[\"name\",\"install_change\"]": {
+        "column_title": "تغییر نصب نسبت به مشاهده قبلی"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
+      },
+      "[\"name\",\"previous_real_installs\"]": {
+        "column_title": "شمار نصب در مشاهده قبلی"
+      },
+      "[\"name\",\"gap_bins\"]": {
+        "column_title": "فاصله دو مشاهده (تعداد سطل)"
+      },
+      "[\"name\",\"bin_at\"]": {
+        "column_title": "آغاز سطل زمانی (UTC)"
+      },
+      "[\"name\",\"scraped_at\"]": {
+        "column_title": "زمان خزش (UTC)"
+      },
+      "[\"name\",\"previous_scraped_at\"]": {
+        "column_title": "زمان خزش قبلی (UTC)"
+      },
+      "[\"name\",\"real_installs\"]": {
+        "column_title": "شمار نصب گزارش‌شده"
+      }
+    },
+    "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "timeseries",
     "graph.dimensions": [
       "bin_at",
       "application"
-    ],
-    "graph.metrics": [
-      "contiguous_install_change"
-    ],
-    "timeline.selected_timeline_ids": [],
-    "timeline.excluded_timeline_event_ids": [],
-    "table.pivot": false,
-    "table.pivot_column": "gap_bins",
-    "table.cell_column": "real_installs"
+    ]
   },
   "template_tags": [
     {
-      "display-name": "Granularity Hours",
+      "id": "52189c65-e44b-4320-9925-bb536d5d0321",
+      "display-name": "طول بازه تجمیع (ساعت)",
       "type": "number",
       "name": "granularity_hours",
-      "id": "52189c65-e44b-4320-9925-bb536d5d0321",
       "default": "1"
     },
     {
+      "name": "start_date",
       "id": "bac393c5-453b-443c-bb60-a80b51b36fee",
       "type": "date",
-      "name": "start_date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "name": "end_date",
       "id": "5df6d14c-c061-42b8-b16f-fee20ad9efdc",
       "type": "date",
-      "name": "end_date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "name": "category",
       "id": "2f179720-b112-4cde-b131-259733b1a6e6",
       "type": "text",
-      "name": "category",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "name": "application",
       "id": "7c795ed8-9823-4e2c-b295-8820dc1d97c3",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -62,7 +100,7 @@
           "granularity_hours"
         ]
       ],
-      "name": "Granularity Hours",
+      "name": "طول بازه تجمیع (ساعت)",
       "slug": "granularity_hours",
       "default": "1",
       "isMultiSelect": false
@@ -77,7 +115,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -91,7 +129,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -105,7 +143,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -119,7 +157,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

@@ -1,9 +1,12 @@
 {
-  "name": "Network Performance",
-  "description": null,
+  "name": "مقایسه RTT، رخدادهای TCP، حجم ترافیک و سربار شبکه",
+  "source_id": 8,
+  "source_collection_id": 9,
+  "original_name": "Network Performance",
+  "description": "پنج نمای مکمل از ۲۴ آزمایش شبکه ارائه می‌شود: زمان پاسخ دست‌دهی TCP، میانگین رخدادهای بازانتقال و توقف، حجم کل در برابر محموله، درصد سربار و جدول تک‌تک اجراها. فیلتر برنامه و سناریو مقایسه را محدود می‌کند؛ جدول جزئیات امکان بررسی پشتوانه هر مقدار تجمیع‌شده را می‌دهد. حجم بر حسب MiB، RTT بر حسب میلی‌ثانیه و سربار بر حسب درصد نمایش داده می‌شوند. بازانتقال تخمینی و رخدادهای پنجره صفر به‌تنهایی اثبات خرابی انتقال یا رفتار سرور نیستند.",
   "parameters": [
     {
-      "name": "Application",
+      "name": "نام برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "application",
@@ -12,7 +15,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "type": "string/=",
       "sectionId": "string",
       "slug": "scenario",

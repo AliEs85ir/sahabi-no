@@ -1,17 +1,28 @@
 {
-  "name": "Latest Rating Gap Comparison",
-  "description": null,
+  "name": "مقایسه تازه‌ترین شکاف قابل محاسبه امتیاز در برنامه‌ها",
+  "source_id": 50,
+  "source_collection_id": 7,
+  "original_name": "Latest Rating Gap Comparison",
+  "description": "برای هر برنامه، تازه‌ترین خزش در بازه انتخابی که نقد معتبر در پنجره پیش از آن دارد انتخاب می‌شود. ارتفاع ستون برابر میانگین امتیاز آن نقدها منهای امتیاز فروشگاه است؛ واحد، امتیاز از ۵ و مقدار منفی نشانه پایین‌تر بودن میانگین نقدهای اخیر است. فیلترهای برنامه، دسته، تاریخ خزش و طول پنجره بر انتخاب مشاهده اثر می‌گذارند. این مقایسه بر «تازه‌ترین مشاهده قابل محاسبه» هر برنامه تکیه دارد، پس زمان واقعی ستون‌ها ممکن است یکسان نباشد و تعداد نقدهای پشت هر شکاف در خود نمودار دیده نمی‌شود؛ جدول آماری مکمل آن است.",
   "display": "bar",
   "visualization_settings": {
-    "graph.y_axis.title_text": "Rating gap (points)",
+    "graph.y_axis.title_text": "شکاف امتیاز (از ۵)",
     "table.pivot": false,
     "timeline.excluded_timeline_event_ids": [],
     "table.cell_column": "review_count",
-    "graph.x_axis.title_text": "Application",
+    "graph.x_axis.title_text": "برنامه",
     "graph.metrics": [
       "rating_gap"
     ],
     "table.pivot_column": "category",
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"rating_gap\"]": {
+        "column_title": "شکاف امتیاز نقد با فروشگاه"
+      }
+    },
     "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "ordinal",
     "graph.dimensions": [
@@ -20,34 +31,34 @@
   },
   "template_tags": [
     {
+      "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
       "type": "date",
-      "name": "start_date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
       "type": "date",
-      "name": "end_date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
       "type": "text",
-      "name": "category",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "number",
       "name": "window_hours",
       "id": "643e33bc-58af-4bc9-a61e-f89f8534ff47",
-      "display-name": "Window Hours",
-      "type": "number",
+      "display-name": "طول پنجره نقدها (ساعت)",
       "default": "24"
     }
   ],
@@ -63,7 +74,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -77,7 +88,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -91,7 +102,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -105,7 +116,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -119,7 +130,7 @@
           "window_hours"
         ]
       ],
-      "name": "Window Hours",
+      "name": "طول پنجره نقدها (ساعت)",
       "slug": "window_hours",
       "default": "24",
       "isMultiSelect": false

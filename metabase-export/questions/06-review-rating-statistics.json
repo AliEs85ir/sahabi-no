@@ -1,36 +1,80 @@
 {
-  "name": "Review Rating Statistics",
-  "description": null,
+  "name": "درصد امتیازهای ۱ تا ۵، رضایت و پراکندگی نقدها برای هر برنامه",
+  "source_id": 45,
+  "source_collection_id": 7,
+  "original_name": "Review Rating Statistics",
+  "description": "این جدول ترکیب امتیاز نقدها را برای هر برنامه شرح می‌دهد. از نقدهای معتبر reviews در بازه انتشار، سهم هر امتیاز ۱ تا ۵، رضایت (۴ و ۵)، نارضایتی (۱ و ۲)، خنثی (۳)، میانگین امتیاز و انحراف معیار جامعه محاسبه می‌شود. سهم‌ها درصد و میانگین و انحراف معیار بر حسب امتیاز از ۵ هستند. انحراف معیار بزرگ یعنی امتیازها حول میانگین پراکنده‌ترند؛ میانگین یکسان می‌تواند توزیع بسیار متفاوتی پنهان کند. فیلتر برنامه، دسته و تاریخ دامنه نقدها را تعیین می‌کند. برای برنامه بدون نقد معتبر، درصد و میانگین تعریف نمی‌شود؛ شمار نقد را پیش از مقایسه بررسی کنید.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
     "table.pivot_column": "category",
-    "table.cell_column": "review_count"
+    "table.cell_column": "review_count",
+    "column_settings": {
+      "[\"name\",\"pct_dissatisfied\"]": {
+        "column_title": "سهم نارضایتی؛ امتیاز ۱ و ۲ (درصد)"
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "تعداد نقد معتبر"
+      },
+      "[\"name\",\"pct_satisfied\"]": {
+        "column_title": "سهم رضایت؛ امتیاز ۴ و ۵ (درصد)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"pct_1\"]": {
+        "column_title": "سهم امتیاز ۱ (درصد)"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
+      },
+      "[\"name\",\"pct_4\"]": {
+        "column_title": "سهم امتیاز ۴ (درصد)"
+      },
+      "[\"name\",\"pct_5\"]": {
+        "column_title": "سهم امتیاز ۵ (درصد)"
+      },
+      "[\"name\",\"avg_score\"]": {
+        "column_title": "میانگین امتیاز نقدها (از ۵)"
+      },
+      "[\"name\",\"pct_2\"]": {
+        "column_title": "سهم امتیاز ۲ (درصد)"
+      },
+      "[\"name\",\"stddev_pop_score\"]": {
+        "column_title": "انحراف معیار امتیاز نقدها"
+      },
+      "[\"name\",\"pct_3\"]": {
+        "column_title": "سهم امتیاز ۳ (درصد)"
+      },
+      "[\"name\",\"pct_neutral\"]": {
+        "column_title": "سهم امتیاز خنثی ۳ (درصد)"
+      }
+    }
   },
   "template_tags": [
     {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
       "type": "date",
       "name": "start_date",
-      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
       "type": "date",
       "name": "end_date",
-      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
       "type": "text",
       "name": "category",
-      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
       "type": "text",
       "name": "application",
-      "id": "4248a489-1823-4bdd-a524-f01b60736260",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -45,7 +89,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -59,7 +103,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -73,7 +117,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -87,7 +131,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

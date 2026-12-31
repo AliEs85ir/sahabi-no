@@ -1,9 +1,12 @@
 {
-  "name": "Installs & App Updates",
-  "description": null,
+  "name": "تاریخچه نصب برنامه‌ها و تغییر نسخه‌های منتشرشده",
+  "source_id": 5,
+  "source_collection_id": 8,
+  "original_name": "Installs & App Updates",
+  "description": "این داشبورد سطح تعداد نصب گزارش‌شده را از تغییر آن بین مشاهده‌های متوالی جدا می‌کند. روند نصب، جدول اختلاف مشاهده‌ها، آخرین نسخه دیده‌شده و تاریخچه تغییر نسخه در کنار هم کمک می‌کنند رشد ظاهری را با زمان خزش و انتشار نسخه بررسی کنید. اختلاف نصب فقط برای سطل‌های زمانی مجاور در ستون مربوط معتبر شمرده می‌شود؛ فاصله در خزش نباید به رشد یک دوره کوتاه تعبیر شود. تاریخ به‌روزرسانی فروشگاه و زمان مشاهده نسخه نیز دو زمان متفاوت‌اند.",
   "parameters": [
     {
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "category",
@@ -12,7 +15,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "Application",
+      "name": "نام برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "application",
@@ -21,14 +24,14 @@
       "isMultiSelect": false
     },
     {
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "type": "date/single",
       "sectionId": "date",
       "slug": "start_date",
       "id": "ed84412e"
     },
     {
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "type": "date/single",
       "sectionId": "date",
       "slug": "end_date",
@@ -40,7 +43,7 @@
       "default": [
         "1"
       ],
-      "name": "Time Granularity",
+      "name": "دقت زمانی نمودار",
       "isMultiSelect": false,
       "type": "number/=",
       "sectionId": "number",
@@ -50,11 +53,11 @@
         "values": [
           [
             "1",
-            "1 hour"
+            "۱ ساعت"
           ],
           [
             "6",
-            "6 hours"
+            "۶ ساعت"
           ],
           [
             "24",
@@ -175,19 +178,21 @@
             ]
           },
           "settings": {
+            "graph.y_axis.title_text": "تغییر نصب در سطل‌های مجاور (تعداد)",
+            "table.pivot": false,
+            "timeline.excluded_timeline_event_ids": [],
+            "table.cell_column": "real_installs",
+            "graph.x_axis.title_text": "زمان خزش (UTC)",
+            "graph.metrics": [
+              "COLUMN_4"
+            ],
+            "table.pivot_column": "gap_bins",
+            "timeline.selected_timeline_ids": [],
             "graph.x_axis.scale": "timeseries",
             "graph.dimensions": [
               "COLUMN_1",
               "COLUMN_5"
-            ],
-            "graph.metrics": [
-              "COLUMN_4"
-            ],
-            "timeline.selected_timeline_ids": [],
-            "timeline.excluded_timeline_event_ids": [],
-            "table.pivot": false,
-            "table.pivot_column": "gap_bins",
-            "table.cell_column": "real_installs"
+            ]
           }
         }
       },

@@ -1,9 +1,12 @@
 {
-  "name": "Install Growth Analysis",
-  "description": null,
+  "name": "مقایسه رشد مطلق، نسبی و شاخص مبنای نصب برنامه‌ها",
+  "source_id": 6,
+  "source_collection_id": 7,
+  "original_name": "Install Growth Analysis",
+  "description": "سه نگاه مکمل به رشد نصب در بازه انتخابی ارائه می‌شود: افزایش تعداد نصب، درصد افزایش نسبت به مشاهده نخست و شاخصی که نخستین مقدار هر برنامه را ۱۰۰ می‌گیرد. جدول آماری، تعداد مشاهده و مدت واقعی پایش را کنار ابتدا و انتهای بازه نشان می‌دهد تا برنامه‌های با مقیاس یا مدت پایش متفاوت منصفانه‌تر مقایسه شوند. رشد نسبی برای مقدار آغازین صفر و رشد برای کمتر از دو مشاهده تعریف نمی‌شود. این اعداد تغییر در شمار نصب گزارش‌شده‌اند، نه شمار کاربران فعال.",
   "parameters": [
     {
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "category",
@@ -12,7 +15,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "Application",
+      "name": "نام برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "application",
@@ -21,14 +24,14 @@
       "isMultiSelect": false
     },
     {
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "type": "date/single",
       "sectionId": "date",
       "slug": "start_date",
       "id": "5e4775f"
     },
     {
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "type": "date/single",
       "sectionId": "date",
       "slug": "end_date",

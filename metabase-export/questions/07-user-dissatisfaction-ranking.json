@@ -1,6 +1,9 @@
 {
-  "name": "User Dissatisfaction Ranking",
-  "description": null,
+  "name": "رتبه‌بندی برنامه‌ها بر پایه سهم نقدهای ناراضی با امتیاز ۱ و ۲",
+  "source_id": 46,
+  "source_collection_id": 7,
+  "original_name": "User Dissatisfaction Ranking",
+  "description": "این نمودار برنامه‌ها را براساس درصد نقدهای ناراضی مرتب می‌کند. صورت کسر، شمار نقدهای با امتیاز ۱ یا ۲ و مخرج، تمام نقدهای معتبر با امتیاز ۱ تا ۵ و تاریخ انتشار در بازه انتخابی است؛ حاصل در ۱۰۰ ضرب می‌شود. واحد محور، درصد است و مقدار بالاتر سهم بیشتری از نقدهای کم‌امتیاز را نشان می‌دهد، نه الزاماً تعداد بیشتر کاربران ناراضی. تعداد نقد معتبر در داده سؤال موجود است و برای تفسیر رتبه‌های متکی به نمونه کوچک اهمیت دارد. فیلترهای تاریخ، دسته و برنامه جامعه مقایسه را محدود می‌کنند.",
   "display": "row",
   "visualization_settings": {
     "table.pivot": false,
@@ -11,32 +14,45 @@
     ],
     "graph.dimensions": [
       "application"
-    ]
+    ],
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "تعداد نقد معتبر"
+      },
+      "[\"name\",\"pct_dissatisfied\"]": {
+        "column_title": "سهم نارضایتی؛ امتیاز ۱ و ۲ (درصد)"
+      }
+    },
+    "graph.x_axis.title_text": "سهم نقدهای ناراضی (درصد)",
+    "graph.y_axis.title_text": "برنامه"
   },
   "template_tags": [
     {
+      "type": "date",
       "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "type": "text",
       "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
-      "type": "text",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "type": "text",
       "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -51,7 +67,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -65,7 +81,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -79,7 +95,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -93,7 +109,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

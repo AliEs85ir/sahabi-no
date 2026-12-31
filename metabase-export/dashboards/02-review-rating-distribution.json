@@ -1,9 +1,12 @@
 {
-  "name": "Review Rating Distribution",
-  "description": null,
+  "name": "توزیع امتیاز نقدها و سهم نارضایتی کاربران به تفکیک برنامه",
+  "source_id": 3,
+  "source_collection_id": 7,
+  "original_name": "Review Rating Distribution",
+  "description": "پنج سطح امتیاز نقدها، سهم نقدهای ناراضی با امتیاز ۱ یا ۲ و جدول شاخص‌های رضایت را کنار هم ببینید. نمودار توزیع شکل کلی نظرها را نشان می‌دهد، رتبه‌بندی برنامه‌های پرنارضایتی را برجسته می‌کند و جدول، درصد هر امتیاز، میانگین و پراکندگی را برای تفسیر دقیق‌تر می‌آورد. بازه زمانی بر تاریخ انتشار نقد اعمال می‌شود. درصدهای برنامه‌ای با تعداد نقد اندک ممکن است ناپایدار باشند؛ تعداد نقد معتبر را پیش از مقایسه بررسی کنید.",
   "parameters": [
     {
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "category",
@@ -11,7 +14,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "Application",
+      "name": "نام برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "application",
@@ -19,14 +22,14 @@
       "isMultiSelect": false
     },
     {
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "type": "date/single",
       "sectionId": "date",
       "slug": "start_date",
       "id": "49cfe9a1"
     },
     {
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "type": "date/single",
       "sectionId": "date",
       "slug": "end_date",

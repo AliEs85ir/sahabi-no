@@ -1,19 +1,33 @@
 {
-  "name": "Review Sample Size",
-  "description": null,
+  "name": "تعداد نقدهای معتبر پشت میانگین امتیاز هر برنامه در زمان",
+  "source_id": 43,
+  "source_collection_id": 6,
+  "original_name": "Review Sample Size",
+  "description": "هر ستون شمار نقدهای یک برنامه در یک سطل زمانی را نشان می‌دهد که امتیاز ۱ تا ۵ و تاریخ انتشار معتبر دارند. داده از reviews و بر پایه review_at گروه‌بندی می‌شود؛ واحد، «تعداد نقد» است. این نمودار به تفسیر روند میانگین نقدها کمک می‌کند: جهش میانگین با چند نقد اندک با جهش متکی به نمونه بزرگ یکسان نیست. فیلتر تاریخ، برنامه، دسته و طول سطل، گروه‌بندی را تغییر می‌دهند. شمار نقدهای جمع‌آوری‌شده الزاماً نماینده تمام نقدهای فروشگاه یا همه کاربران نیست.",
   "display": "bar",
   "visualization_settings": {
-    "graph.y_axis.title_text": "Valid reviews",
+    "graph.y_axis.title_text": "تعداد نقد معتبر",
     "table.pivot": false,
     "timeline.excluded_timeline_event_ids": [],
     "graph.x_axis.labels_enabled": true,
     "table.cell_column": "review_rating",
-    "graph.x_axis.title_text": "Time (UTC)",
+    "graph.x_axis.title_text": "زمان انتشار نقد (UTC)",
     "graph.y_axis.labels_enabled": true,
     "graph.metrics": [
       "review_count"
     ],
     "table.pivot_column": "store_rating",
+    "column_settings": {
+      "[\"name\",\"bucket\"]": {
+        "column_title": "بازه زمانی (UTC)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "تعداد نقد معتبر"
+      }
+    },
     "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "timeseries",
     "graph.dimensions": [
@@ -23,35 +37,35 @@
   },
   "template_tags": [
     {
-      "display-name": "Bucket Hours",
+      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
+      "display-name": "طول بازه تجمیع (ساعت)",
       "type": "number",
       "name": "bucket_hours",
-      "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
       "default": "1"
     },
     {
+      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
       "type": "date",
       "name": "start_date",
-      "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
       "type": "date",
       "name": "end_date",
-      "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
       "type": "text",
       "name": "category",
-      "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
       "type": "text",
       "name": "application",
-      "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -60,7 +74,7 @@
       "slug": "bucket_hours",
       "values_query_type": "list",
       "default": "1",
-      "name": "Bucket Hours",
+      "name": "طول بازه تجمیع (ساعت)",
       "isMultiSelect": false,
       "type": "number/=",
       "values_source_type": "static-list",
@@ -76,15 +90,15 @@
         "values": [
           [
             "1",
-            "1 hour"
+            "۱ ساعت"
           ],
           [
             "6",
-            "6 hours"
+            "۶ ساعت"
           ],
           [
             "24",
-            "1 day"
+            "۱ روز"
           ]
         ]
       }
@@ -99,7 +113,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -113,7 +127,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -127,7 +141,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -141,7 +155,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

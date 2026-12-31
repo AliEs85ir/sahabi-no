@@ -1,6 +1,9 @@
 {
-  "name": "Traffic Volume Comparison",
-  "description": null,
+  "name": "مقایسه میانگین حجم کل ترافیک و حجم محموله در سناریوهای شبکه",
+  "source_id": 65,
+  "source_collection_id": 9,
+  "original_name": "Traffic Volume Comparison",
+  "description": "دو حجم برای هر برنامه و سناریو مقایسه می‌شود: کل بایت‌های انتقال‌یافته در رکوردهای capture و بایت‌های محموله TCP/UDP مشاهده‌شده. ابتدا در اجراها میانگین گرفته و سپس بر ۱٬۰۴۸٬۵۷۶ تقسیم می‌شود؛ واحد نمودار MiB است، نه MB ده‌دهی اندازه فایل آزمایش. فاصله دو ستون بخشی از سربار ثبت‌شده را نشان می‌دهد، ولی تعریف محموله می‌تواند بایت‌های تکراری و ترافیک جانبی برنامه را هم دربرگیرد. فیلتر برنامه و سناریو قابل تغییر است. این حجم‌ها معادل اندازه یکتای فایل یا نرخ انتقال تأییدشده نیستند.",
   "display": "bar",
   "visualization_settings": {
     "graph.dimensions": [
@@ -12,20 +15,33 @@
     ],
     "graph.x_axis.scale": "ordinal",
     "timeline.selected_timeline_ids": [],
-    "timeline.excluded_timeline_event_ids": []
+    "timeline.excluded_timeline_event_ids": [],
+    "column_settings": {
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"series\"]": {
+        "column_title": "برنامه و شاخص"
+      },
+      "[\"name\",\"mean_mib\"]": {
+        "column_title": "میانگین حجم ترافیک (MiB)"
+      }
+    },
+    "graph.x_axis.title_text": "سناریوی آزمایش",
+    "graph.y_axis.title_text": "میانگین حجم ترافیک (MiB)"
   },
   "template_tags": [
     {
+      "name": "application",
       "id": "a842b490-a35c-48f8-ab4d-0279312beac5",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "name": "scenario",
       "id": "cb4c4050-a819-4198-b9ac-f840ba892b0b",
       "type": "text",
-      "name": "scenario",
-      "display-name": "Scenario"
+      "display-name": "سناریوی آزمایش"
     }
   ],
   "database_id": 2,
@@ -40,7 +56,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -54,7 +70,7 @@
           "scenario"
         ]
       ],
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "slug": "scenario",
       "isMultiSelect": false
     }

@@ -109,7 +109,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env.demo` in place of `cp`. 
 python scripts/provision_demo.py --env deployment/.env.demo --login /path/to/private/metabase-login.txt
 ```
 
-Replace the login path with your local file path (quote it if it contains spaces). The script connects Metabase to the demo PostgreSQL and creates the 28 questions and seven dashboards in a `Sahabino Demo` collection. It replaces only relative time fallbacks in memory with fixed bounds covering the snapshot; the [exported SQL](metabase-export/README.md) remains unchanged, and dashboard date filters remain editable. Running the loader or provisioning script again updates the demo content without duplicating rows, questions or dashboards. `TRUNCATE` in the loader applies **only to the isolated demo database**.
+Replace the login path with your local file path (quote it if it contains spaces). The script connects Metabase to the demo PostgreSQL and creates the 28 Persian questions and seven dashboards in the Sahabino collection hierarchy. It replaces only relative time fallbacks in memory with fixed bounds covering the snapshot; the [exported SQL](metabase-export/README.md) remains unchanged, and dashboard date filters remain editable. Running the loader or provisioning script again updates the demo content without duplicating rows, questions or dashboards. `TRUNCATE` in the loader applies **only to the isolated demo database**.
 
 The demo PostgreSQL port defaults to `127.0.0.1:55432` and Metabase to `127.0.0.1:3001`; change `DEMO_POSTGRES_PORT` or `DEMO_METABASE_PORT` in `.env.demo` if occupied. Keep `.env.demo` and the Metabase login file private. The [demo data notes](demo-data/README.md) describe the snapshot period and rounding of review times. Stop the demo with `docker compose --env-file .env.demo -f docker-compose.demo.yml stop` from `deployment/`. Do not use `down -v` if you want to keep the demo volume.
 
@@ -370,13 +370,13 @@ http://localhost:3000
 
 | Dashboard | Card placements |
 |---|---:|
-| Ratings & User Experience | 5 |
-| Installs & App Updates | 5 |
-| Network Performance | 5 |
-| Review Rating Distribution | 3 |
-| Rating Gap Analysis | 3 |
-| Install Growth Analysis | 4 |
-| Network Performance Analysis | 4 |
+| روند امتیاز فروشگاه و نقد کاربران در برنامه‌های موبایل | 5 |
+| تاریخچه نصب برنامه‌ها و تغییر نسخه‌های منتشرشده | 5 |
+| مقایسه RTT، رخدادهای TCP، حجم ترافیک و سربار شبکه | 5 |
+| توزیع امتیاز نقدها و سهم نارضایتی کاربران به تفکیک برنامه | 3 |
+| شکاف امتیاز فروشگاه با میانگین نقدهای اخیر و تغییر آن در زمان | 3 |
+| مقایسه رشد مطلق، نسبی و شاخص مبنای نصب برنامه‌ها | 4 |
+| پایداری آزمایش‌های شبکه و تفاوت جهت و اندازه انتقال | 4 |
 | **Total** | **29** |
 
 These are 29 card placements referencing 28 distinct saved SQL questions.

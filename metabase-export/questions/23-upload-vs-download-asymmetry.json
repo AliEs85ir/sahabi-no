@@ -1,6 +1,9 @@
 {
-  "name": "Upload vs Download Asymmetry",
-  "description": null,
+  "name": "مقایسه آپلود و دانلود هم‌اندازه از نظر RTT، سربار و رخدادهای TCP",
+  "source_id": 62,
+  "source_collection_id": 7,
+  "original_name": "Upload vs Download Asymmetry",
+  "description": "این جدول آپلود و دانلودِ یک اندازه فایل را برای هر برنامه جفت می‌کند. میانه RTT دست‌دهی به ثانیه، میانگین درصد سربار و میانگین شمار بازانتقال، TCP Reset و پنجره صفر برای هر جهت محاسبه می‌شود؛ ستون‌های اختلاف برابر «آپلود − دانلود» هستند. اختلاف سربار بر حسب واحد درصد و سایر اختلاف‌ها در واحد اصلی شاخص‌اند. شمار اجرای هر جهت نیز نمایش داده می‌شود تا مقایسه بی‌پشتوانه تشخیص داده شود. فیلتر برنامه و اندازه فایل دامنه جفت‌ها را تعیین می‌کند. تفاوت مشاهده‌شده به‌تنهایی علت شبکه‌ای ندارد؛ رفتار برنامه، ترافیک پس‌زمینه و نقطه مشاهده VPN/Proxy نیز دخیل‌اند.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
@@ -11,20 +14,79 @@
     ],
     "graph.metrics": [],
     "graph.series_order_dimension": null,
-    "graph.series_order": null
+    "graph.series_order": null,
+    "column_settings": {
+      "[\"name\",\"download_mean_retransmissions\"]": {
+        "column_title": "میانگین بازانتقال دانلود"
+      },
+      "[\"name\",\"upload_observations\"]": {
+        "column_title": "تعداد اجرای آپلود"
+      },
+      "[\"name\",\"delta_overhead_pp\"]": {
+        "column_title": "اختلاف سربار آپلود منهای دانلود (واحد درصد)"
+      },
+      "[\"name\",\"upload_mean_tcp_resets\"]": {
+        "column_title": "میانگین TCP Reset آپلود"
+      },
+      "[\"name\",\"upload_mean_zero_window_events\"]": {
+        "column_title": "میانگین پنجره صفر آپلود"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"delta_zero_window_events\"]": {
+        "column_title": "اختلاف پنجره صفر آپلود منهای دانلود"
+      },
+      "[\"name\",\"download_mean_zero_window_events\"]": {
+        "column_title": "میانگین پنجره صفر دانلود"
+      },
+      "[\"name\",\"download_observations\"]": {
+        "column_title": "تعداد اجرای دانلود"
+      },
+      "[\"name\",\"delta_retransmissions\"]": {
+        "column_title": "اختلاف بازانتقال آپلود منهای دانلود"
+      },
+      "[\"name\",\"upload_mean_overhead_pct\"]": {
+        "column_title": "میانگین سربار آپلود (درصد)"
+      },
+      "[\"name\",\"download_mean_overhead_pct\"]": {
+        "column_title": "میانگین سربار دانلود (درصد)"
+      },
+      "[\"name\",\"file_size\"]": {
+        "column_title": "اندازه فایل"
+      },
+      "[\"name\",\"download_median_rtt_seconds\"]": {
+        "column_title": "میانه RTT دانلود (ثانیه)"
+      },
+      "[\"name\",\"upload_mean_retransmissions\"]": {
+        "column_title": "میانگین بازانتقال آپلود"
+      },
+      "[\"name\",\"delta_tcp_resets\"]": {
+        "column_title": "اختلاف TCP Reset آپلود منهای دانلود"
+      },
+      "[\"name\",\"download_mean_tcp_resets\"]": {
+        "column_title": "میانگین TCP Reset دانلود"
+      },
+      "[\"name\",\"upload_median_rtt_seconds\"]": {
+        "column_title": "میانه RTT آپلود (ثانیه)"
+      },
+      "[\"name\",\"delta_rtt_seconds\"]": {
+        "column_title": "اختلاف RTT آپلود منهای دانلود (ثانیه)"
+      }
+    }
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "file_size",
       "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
-      "type": "text",
-      "display-name": "File Size"
+      "display-name": "اندازه فایل آزمایش"
     }
   ],
   "database_id": 2,
@@ -39,7 +101,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -53,7 +115,7 @@
           "file_size"
         ]
       ],
-      "name": "File Size",
+      "name": "اندازه فایل آزمایش",
       "slug": "file_size",
       "isMultiSelect": false
     }

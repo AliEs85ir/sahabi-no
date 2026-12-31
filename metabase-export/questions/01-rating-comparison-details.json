@@ -1,6 +1,9 @@
 {
-  "name": "Rating Comparison Details",
-  "description": null,
+  "name": "جزئیات اختلاف امتیاز فروشگاه و میانگین نقدها در هر بازه زمانی",
+  "source_id": 40,
+  "source_collection_id": 6,
+  "original_name": "Rating Comparison Details",
+  "description": "این جدول می‌پرسد برای هر برنامه و سطل زمانی، امتیاز ثبت‌شده فروشگاه با میانگین امتیاز نقدهای همان سطل چقدر تفاوت دارد. از app_metrics آخرین مشاهده معتبر امتیاز فروشگاه در هر سطل و از reviews میانگین نقدهای دارای امتیاز ۱ تا ۵ و تاریخ معتبر محاسبه می‌شود. اختلاف = میانگین نقدها − امتیاز فروشگاه و واحد آن «امتیاز از ۵» است؛ مقدار منفی از پایین‌تر بودن میانگین نقدها خبر می‌دهد. تعداد نقد کنار میانگین، پشتوانه مقایسه را نشان می‌دهد. زمان خزش و زمان انتشار نقد مبنای دو سوی جدول‌اند و سطل بدون داده می‌تواند مقدار خالی داشته باشد. فیلتر تاریخ، دسته، برنامه و طول سطل دامنه تحلیل را تغییر می‌دهد.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
@@ -8,55 +11,61 @@
     "table.cell_column": "review_rating",
     "column_settings": {
       "[\"name\",\"bucket\"]": {
-        "column_title": "UTC bucket"
+        "column_title": "بازه زمانی (UTC)"
       },
       "[\"name\",\"store_rating\"]": {
-        "column_title": "Store rating (1–5)"
+        "column_title": "امتیاز فروشگاه (از ۵)"
       },
       "[\"name\",\"review_rating\"]": {
-        "column_title": "Review mean (1–5)",
+        "column_title": "میانگین امتیاز نقدها (از ۵)",
         "decimals": 4
       },
       "[\"name\",\"review_count\"]": {
-        "column_title": "Valid reviews"
+        "column_title": "تعداد نقد معتبر"
       },
       "[\"name\",\"rating_difference\"]": {
-        "column_title": "Difference (review - store)",
+        "column_title": "اختلاف نقد با فروشگاه (امتیاز)",
         "decimals": 4
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
       }
     }
   },
   "template_tags": [
     {
+      "type": "number",
       "name": "bucket_hours",
       "id": "e05a2cb1-88e7-4318-a611-6f5c1e874170",
-      "display-name": "Bucket Hours",
-      "type": "number",
+      "display-name": "طول بازه تجمیع (ساعت)",
       "default": "1"
     },
     {
+      "type": "date",
       "name": "start_date",
       "id": "78f7fed4-f3a9-4b73-8eff-29dc460efc0c",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "b15707eb-54b2-4e41-a84a-f041b6d867ab",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "type": "text",
       "name": "category",
       "id": "728dc024-0074-4a01-aeab-1a48e94c3660",
-      "type": "text",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "type": "text",
       "name": "application",
       "id": "ff53d07d-cd6c-498c-b3de-3c526aa9b2b9",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -65,7 +74,7 @@
       "slug": "bucket_hours",
       "values_query_type": "list",
       "default": "1",
-      "name": "Bucket Hours",
+      "name": "طول بازه تجمیع (ساعت)",
       "isMultiSelect": false,
       "type": "number/=",
       "values_source_type": "static-list",
@@ -81,15 +90,15 @@
         "values": [
           [
             "1",
-            "1 hour"
+            "۱ ساعت"
           ],
           [
             "6",
-            "6 hours"
+            "۶ ساعت"
           ],
           [
             "24",
-            "1 day"
+            "۱ روز"
           ]
         ]
       }
@@ -104,7 +113,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -118,7 +127,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -132,7 +141,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -146,7 +155,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

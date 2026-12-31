@@ -1,6 +1,9 @@
 {
-  "name": "Install Growth Statistics",
-  "description": null,
+  "name": "آمار مقایسه‌ای رشد نصب، طول پایش و تعداد مشاهده‌های برنامه‌ها",
+  "source_id": 58,
+  "source_collection_id": 7,
+  "original_name": "Install Growth Statistics",
+  "description": "جدول ابتدا و انتهای بازه مشاهده هر برنامه را همراه با تعداد رکوردها، مدت پایش به ساعت و تعداد نصب آغازین و نهایی نشان می‌دهد. رشد مطلق، تفاضل دو مقدار؛ رشد نسبی، صد برابر این تفاضل تقسیم بر مقدار آغازین؛ و شاخص نهایی، صد برابر مقدار نهایی تقسیم بر مقدار آغازین است. این سه سنجه مقیاس‌های متفاوتی دارند و کنار مدت پایش بهتر تفسیر می‌شوند. فیلتر تاریخ، برنامه و دسته‌بندی ردیف‌های ورودی را تعیین می‌کند. رشد برای کمتر از دو مشاهده و نسبت‌ها برای نصب آغازین صفر خالی‌اند؛ مقدار خالی را صفر فرض نکنید.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
@@ -10,6 +13,41 @@
     "graph.metrics": [],
     "graph.series_order": null,
     "table.pivot_column": "category",
+    "column_settings": {
+      "[\"name\",\"final_installs\"]": {
+        "column_title": "نصب در پایان بازه"
+      },
+      "[\"name\",\"final_normalized_index\"]": {
+        "column_title": "شاخص نهایی نصب با مبنای ۱۰۰"
+      },
+      "[\"name\",\"last_observed_at\"]": {
+        "column_title": "زمان آخرین مشاهده (UTC)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
+      },
+      "[\"name\",\"relative_growth_pct\"]": {
+        "column_title": "رشد نسبی نصب (درصد)"
+      },
+      "[\"name\",\"observation_duration_hours\"]": {
+        "column_title": "مدت پایش (ساعت)"
+      },
+      "[\"name\",\"initial_installs\"]": {
+        "column_title": "نصب در آغاز بازه"
+      },
+      "[\"name\",\"first_observed_at\"]": {
+        "column_title": "زمان نخستین مشاهده (UTC)"
+      },
+      "[\"name\",\"absolute_growth\"]": {
+        "column_title": "رشد مطلق نصب (تعداد)"
+      },
+      "[\"name\",\"observation_count\"]": {
+        "column_title": "تعداد مشاهده معتبر"
+      }
+    },
     "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "timeseries",
     "graph.dimensions": [
@@ -19,28 +57,28 @@
   },
   "template_tags": [
     {
+      "type": "date",
       "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "type": "text",
       "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
-      "type": "text",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "type": "text",
       "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -55,7 +93,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -69,7 +107,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -83,7 +121,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -97,7 +135,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

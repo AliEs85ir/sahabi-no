@@ -53,6 +53,16 @@ def main(login_path):
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "questions").mkdir(exist_ok=True)
     (OUTPUT / "dashboards").mkdir(exist_ok=True)
+    existing_questions = {
+        data["source_id"]: (path.stem, data)
+        for path in (OUTPUT / "questions").glob("*.json")
+        if (data := json.loads(path.read_text(encoding="utf-8"))).get("source_id") is not None
+    }
+    existing_dashboards = {
+        data["source_id"]: (path.stem, data)
+        for path in (OUTPUT / "dashboards").glob("*.json")
+        if (data := json.loads(path.read_text(encoding="utf-8"))).get("source_id") is not None
+    }
     card_names = {}
     for index, listing in enumerate(sorted(cards, key=lambda card: card["id"]), 1):
         card = request(f"/card/{listing['id']}", session)
@@ -61,12 +71,15 @@ def main(login_path):
         native = native_stages[0] if len(native_stages) == 1 else query.get("native")
         if not native:
             raise ValueError(f"Question {index} is not a native SQL question")
-        stem = f"{index:02d}-{slug(card['name'])}"
+        stem, previous = existing_questions.get(card["id"], (f"{index:02d}-{slug(card['name'])}", {}))
         card_names[card["id"]] = stem
         sql = native.get("query", native.get("native"))
         (OUTPUT / "questions" / f"{stem}.sql").write_text(sql.rstrip() + "\n", encoding="utf-8")
         write_json(OUTPUT / "questions" / f"{stem}.json", {
             "name": card["name"],
+            "source_id": card["id"],
+            "source_collection_id": card["collection_id"],
+            "original_name": previous.get("original_name", card["name"]),
             "description": card.get("description"),
             "display": card.get("display"),
             "visualization_settings": card.get("visualization_settings", {}),
@@ -97,8 +110,13 @@ def main(login_path):
                 "series": [card_names.get(series["id"]) for series in item.get("series", [])],
                 "text": item.get("visualization_settings", {}).get("text"),
             })
-        write_json(OUTPUT / "dashboards" / f"{index:02d}-{slug(dashboard['name'])}.json", {
+        stem, previous = existing_dashboards.get(dashboard["id"],
+                                                 (f"{index:02d}-{slug(dashboard['name'])}", {}))
+        write_json(OUTPUT / "dashboards" / f"{stem}.json", {
             "name": dashboard["name"],
+            "source_id": dashboard["id"],
+            "source_collection_id": dashboard["collection_id"],
+            "original_name": previous.get("original_name", dashboard["name"]),
             "description": dashboard.get("description"),
             "parameters": dashboard.get("parameters", []),
             "width": dashboard.get("width"),
@@ -108,6 +126,11 @@ def main(login_path):
         })
     write_json(OUTPUT / "manifest.json", {"questions": len(cards), "dashboards": len(dashboards),
                                                "dashboard_cards": card_total})
+    write_json(OUTPUT / "collections.json", {
+        str(collection["id"]): collection["name"]
+        for collection in request("/collection", session)
+        if collection["id"] in {5, 6, 7, 8, 9}
+    })
     print(f"Exported {len(cards)} questions and {len(dashboards)} dashboards")
 
 

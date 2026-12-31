@@ -1,17 +1,36 @@
 {
-  "name": "Review Rating Distribution",
-  "description": null,
+  "name": "سهم نسبی پنج سطح امتیاز نقدها در هر برنامه",
+  "source_id": 47,
+  "source_collection_id": 7,
+  "original_name": "Review Rating Distribution",
+  "description": "برای هر برنامه پنج گروه امتیاز ۱ تا ۵ ساخته و سهم هر گروه از کل نقدهای معتبر همان برنامه محاسبه می‌شود: ۱۰۰ × تعداد نقدهای آن امتیاز ÷ تعداد کل نقدهای معتبر. نمودار ستونی پشته‌ای توزیع نسبی را نشان می‌دهد و می‌تواند دوقطبی بودن نظرها را آشکار کند؛ درصدها در هر برنامه جمعاً به ۱۰۰ نزدیک‌اند. نقدها با تاریخ انتشار و امتیاز معتبر در بازه فیلتر می‌شوند. ستون‌های صفر به معنی نبود نقد در آن سطح میان داده‌های جمع‌آوری‌شده است. اندازه نمونه در داده سؤال آمده و برای مقایسه برنامه‌ها ضروری است.",
   "display": "bar",
   "visualization_settings": {
+    "graph.y_axis.title_text": "سهم هر سطح امتیاز (درصد)",
     "table.pivot": false,
     "timeline.excluded_timeline_event_ids": [],
     "table.cell_column": "review_count",
     "graph.series_order_dimension": null,
+    "graph.x_axis.title_text": "برنامه",
     "graph.metrics": [
       "pct"
     ],
     "graph.series_order": null,
     "table.pivot_column": "category",
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"rating\"]": {
+        "column_title": "امتیاز / سطح امتیاز"
+      },
+      "[\"name\",\"pct\"]": {
+        "column_title": "سهم نقدها (درصد)"
+      },
+      "[\"name\",\"review_count\"]": {
+        "column_title": "تعداد نقد معتبر"
+      }
+    },
     "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "ordinal",
     "graph.dimensions": [
@@ -22,28 +41,28 @@
   },
   "template_tags": [
     {
+      "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
       "type": "date",
-      "name": "start_date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
       "type": "date",
-      "name": "end_date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
       "type": "text",
-      "name": "category",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -58,7 +77,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -72,7 +91,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -86,7 +105,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -100,7 +119,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

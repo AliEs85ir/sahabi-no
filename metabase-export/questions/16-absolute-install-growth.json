@@ -1,6 +1,9 @@
 {
-  "name": "Absolute Install Growth",
-  "description": null,
+  "name": "رشد مطلق شمار نصب از نخستین تا آخرین مشاهده هر برنامه",
+  "source_id": 55,
+  "source_collection_id": 7,
+  "original_name": "Absolute Install Growth",
+  "description": "برای هر برنامه، نخستین و آخرین مقدار معتبر real_installs در بازه تاریخ انتخاب می‌شود. رشد مطلق = مقدار نهایی − مقدار آغازین و واحد آن «تعداد نصب» است. نمودار رتبه‌بندی می‌کند کدام برنامه بیشترین افزایش عددی را در بازه داشته است. حداقل دو مشاهده برای محاسبه لازم است؛ مقدار خالی را صفر رشد تفسیر نکنید. چون اندازه اولیه برنامه‌ها متفاوت است، رشد مطلق به‌تنهایی برای مقایسه سرعت رشد برنامه کوچک و بزرگ کافی نیست؛ نمودار رشد نسبی را نیز ببینید. مقدار نصب، گزارش فروشگاه است و شمار کاربران فعال نیست.",
   "display": "row",
   "visualization_settings": {
     "table.pivot": false,
@@ -11,32 +14,42 @@
     ],
     "graph.dimensions": [
       "application"
-    ]
+    ],
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"absolute_growth\"]": {
+        "column_title": "رشد مطلق نصب (تعداد)"
+      }
+    },
+    "graph.x_axis.title_text": "رشد مطلق نصب (تعداد)",
+    "graph.y_axis.title_text": "برنامه"
   },
   "template_tags": [
     {
+      "type": "date",
       "name": "start_date",
       "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "type": "text",
       "name": "category",
       "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
-      "type": "text",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "type": "text",
       "name": "application",
       "id": "4248a489-1823-4bdd-a524-f01b60736260",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -51,7 +64,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -65,7 +78,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -79,7 +92,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -93,7 +106,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

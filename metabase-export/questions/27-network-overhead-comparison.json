@@ -1,6 +1,9 @@
 {
-  "name": "Network Overhead Comparison",
-  "description": null,
+  "name": "میانگین و دامنه درصد سربار ترافیک در برنامه‌ها و سناریوها",
+  "source_id": 66,
+  "source_collection_id": 9,
+  "original_name": "Network Overhead Comparison",
+  "description": "برای هر برنامه و سناریو، نسبت سربار هر اجرا به درصد تبدیل می‌شود: ۱۰۰ × (بایت کل − بایت محموله) ÷ بایت کل. نمودار میانگین درصد را نشان می‌دهد و داده سؤال تعداد مشاهده معتبر، میانه، کمینه و بیشینه را برای تشخیص پراکندگی دارد. فیلتر برنامه و سناریو مقایسه را محدود می‌کند. درصد بالاتر یعنی سهم بیشتر بایت‌های خارج از محموله طبق تعریف تحلیلگر، نه لزوماً اتلاف یا ناکارآمدی برنامه. سربار اندازه‌گیری‌شده می‌تواند از سربرگ‌ها، فعالیت پس‌زمینه و روش capture تأثیر بگیرد؛ سه تکرار هر سناریو محدودیت مهم است.",
   "display": "row",
   "visualization_settings": {
     "graph.dimensions": [
@@ -9,20 +12,45 @@
     ],
     "graph.metrics": [
       "mean_overhead_pct"
-    ]
+    ],
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"observations\"]": {
+        "column_title": "تعداد اجرای دارای مقدار"
+      },
+      "[\"name\",\"mean_overhead_pct\"]": {
+        "column_title": "میانگین سربار (درصد)"
+      },
+      "[\"name\",\"median_overhead_pct\"]": {
+        "column_title": "میانه سربار (درصد)"
+      },
+      "[\"name\",\"min_overhead_pct\"]": {
+        "column_title": "کمینه سربار (درصد)"
+      },
+      "[\"name\",\"max_overhead_pct\"]": {
+        "column_title": "بیشینه سربار (درصد)"
+      }
+    },
+    "graph.x_axis.title_text": "میانگین سربار (درصد)",
+    "graph.y_axis.title_text": "سناریو و برنامه"
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "9459f86e-980c-47d8-9834-935059974ef3",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "scenario",
       "id": "a60a276b-91e1-47eb-813d-340701dac5b9",
-      "type": "text",
-      "display-name": "Scenario"
+      "display-name": "سناریوی آزمایش"
     }
   ],
   "database_id": 2,
@@ -37,7 +65,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -51,7 +79,7 @@
           "scenario"
         ]
       ],
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "slug": "scenario",
       "isMultiSelect": false
     }

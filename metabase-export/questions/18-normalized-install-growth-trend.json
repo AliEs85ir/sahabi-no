@@ -1,17 +1,33 @@
 {
-  "name": "Normalized Install Growth Trend",
-  "description": null,
+  "name": "شاخص روند نصب با مبنای ۱۰۰ در نخستین مشاهده هر برنامه",
+  "source_id": 57,
+  "source_collection_id": 7,
+  "original_name": "Normalized Install Growth Trend",
+  "description": "برای مقایسه روند برنامه‌های با اندازه متفاوت، نخستین مقدار معتبر نصب هر برنامه در بازه برابر ۱۰۰ در نظر گرفته می‌شود. شاخص هر مشاهده = ۱۰۰ × نصب فعلی ÷ نصب آغازین؛ مقدار ۱۲۰ یعنی سطح نصب ۲۰ درصد بالاتر از مبنا است. محور افقی زمان خزش و محور عمودی شاخص بدون واحد است. فیلتر تاریخ نقطه مبنای هر برنامه را عوض می‌کند، پس مقایسه نمودارهای با بازه متفاوت باید با احتیاط باشد. برای برنامه با کمتر از دو مشاهده یا نصب آغازین صفر، شاخص تعریف نمی‌شود. این شاخص سطح تجمعی نصب را نشان می‌دهد، نه نرخ نصب در هر ساعت.",
   "display": "line",
   "visualization_settings": {
+    "graph.y_axis.title_text": "شاخص نصب با مبنای ۱۰۰",
     "table.pivot": false,
     "timeline.excluded_timeline_event_ids": [],
     "table.cell_column": "review_count",
     "graph.series_order_dimension": null,
+    "graph.x_axis.title_text": "زمان خزش (UTC)",
     "graph.metrics": [
       "normalized_index"
     ],
     "graph.series_order": null,
     "table.pivot_column": "category",
+    "column_settings": {
+      "[\"name\",\"observed_at\"]": {
+        "column_title": "زمان مشاهده (UTC)"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"normalized_index\"]": {
+        "column_title": "شاخص نصب با مبنای ۱۰۰"
+      }
+    },
     "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "timeseries",
     "graph.dimensions": [
@@ -21,28 +37,28 @@
   },
   "template_tags": [
     {
+      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
       "type": "date",
       "name": "start_date",
-      "id": "7cb9830a-efb0-4aa4-9728-d6b2db8b649e",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
       "type": "date",
       "name": "end_date",
-      "id": "6350d0cd-2af3-4fbd-bc41-9f1db017e7df",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
       "type": "text",
       "name": "category",
-      "id": "539931ce-fb5d-483b-a9f3-9112508f2fd7",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "id": "4248a489-1823-4bdd-a524-f01b60736260",
       "type": "text",
       "name": "application",
-      "id": "4248a489-1823-4bdd-a524-f01b60736260",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -57,7 +73,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -71,7 +87,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -85,7 +101,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -99,7 +115,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

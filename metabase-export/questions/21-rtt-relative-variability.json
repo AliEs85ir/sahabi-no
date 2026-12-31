@@ -1,39 +1,70 @@
 {
-  "name": "RTT Relative Variability",
-  "description": null,
+  "name": "مقایسه نوسان نسبی RTT دست‌دهی در سناریوهای شبکه",
+  "source_id": 60,
+  "source_collection_id": 7,
+  "original_name": "RTT Relative Variability",
+  "description": "برای هر ترکیب برنامه و سناریو، میانگین و انحراف معیار جامعه RTT دست‌دهی از اجراهای دارای مقدار محاسبه می‌شود. ضریب تغییرات RTT یا CV = ۱۰۰ × انحراف معیار ÷ میانگین؛ ستون نمودار این درصد را نشان می‌دهد. CV بزرگ‌تر یعنی زمان پاسخ مشاهده‌شده نسبت به میانگین خود ناپایدارتر بوده، حتی اگر میانگین دو سناریو متفاوت باشد. فیلتر برنامه، اندازه فایل و جهت انتقال دامنه مقایسه را محدود می‌کند. تعداد اندازه‌گیری معتبر در داده سؤال آمده و میانگین صفر CV ندارد. RTT در نقطه مشاهده PCAPdroid اندازه‌گیری شده و با تأخیر انتهابه‌انتهای کاربر برابر نیست.",
   "display": "row",
   "visualization_settings": {
+    "graph.y_axis.title_text": "برنامه و سناریو",
     "table.pivot": false,
-    "table.pivot_column": "observation_count",
     "table.cell_column": "mean",
-    "graph.dimensions": [
-      "application",
-      "scenario"
-    ],
+    "graph.series_order_dimension": null,
+    "graph.x_axis.title_text": "ضریب تغییرات RTT؛ CV (درصد)",
     "graph.metrics": [
       "rtt_cv_pct"
     ],
-    "graph.series_order_dimension": null,
-    "graph.series_order": null
+    "graph.series_order": null,
+    "table.pivot_column": "observation_count",
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"direction\"]": {
+        "column_title": "جهت انتقال"
+      },
+      "[\"name\",\"file_size\"]": {
+        "column_title": "اندازه فایل"
+      },
+      "[\"name\",\"rtt_observations\"]": {
+        "column_title": "تعداد RTT معتبر"
+      },
+      "[\"name\",\"mean_rtt_seconds\"]": {
+        "column_title": "میانگین RTT (ثانیه)"
+      },
+      "[\"name\",\"stddev_rtt_seconds\"]": {
+        "column_title": "انحراف معیار RTT (ثانیه)"
+      },
+      "[\"name\",\"rtt_cv_pct\"]": {
+        "column_title": "ضریب تغییرات RTT؛ CV (درصد)"
+      }
+    },
+    "graph.dimensions": [
+      "application",
+      "scenario"
+    ]
   },
   "template_tags": [
     {
+      "name": "application",
       "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
       "type": "text",
-      "name": "application",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "name": "file_size",
       "id": "177097a8-8364-42a3-acb8-22b944ca9501",
       "type": "text",
-      "name": "file_size",
-      "display-name": "File Size"
+      "display-name": "اندازه فایل آزمایش"
     },
     {
+      "name": "direction",
       "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
       "type": "text",
-      "name": "direction",
-      "display-name": "Direction"
+      "display-name": "جهت انتقال"
     }
   ],
   "database_id": 2,
@@ -48,7 +79,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -62,7 +93,7 @@
           "file_size"
         ]
       ],
-      "name": "File Size",
+      "name": "اندازه فایل آزمایش",
       "slug": "file_size",
       "isMultiSelect": false
     },
@@ -76,7 +107,7 @@
           "direction"
         ]
       ],
-      "name": "Direction",
+      "name": "جهت انتقال",
       "slug": "direction",
       "isMultiSelect": false
     }

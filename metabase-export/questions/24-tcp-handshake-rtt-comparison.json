@@ -1,6 +1,9 @@
 {
-  "name": "TCP Handshake RTT Comparison",
-  "description": null,
+  "name": "میانگین و دامنه RTT دست‌دهی TCP در برنامه‌ها و سناریوها",
+  "source_id": 63,
+  "source_collection_id": 9,
+  "original_name": "TCP Handshake RTT Comparison",
+  "description": "RTT دست‌دهی از هر اجرای دارای اندازه‌گیری، از ثانیه به میلی‌ثانیه تبدیل و برای هر برنامه و سناریو خلاصه می‌شود. نمودار میانگین را مقایسه می‌کند و داده سؤال علاوه بر آن میانه، کمینه، بیشینه و تعداد مشاهده معتبر را دارد. RTT کوتاه‌تر در این نقطه مشاهده لزوماً به معنی سرعت بیشتر کل انتقال فایل نیست؛ این شاخص تنها مرحله آغاز ارتباط را پوشش می‌دهد. فیلتر برنامه و سناریو قابل تغییر است. دست‌دهی مشاهده‌شده در PCAPdroid ممکن است مربوط به پای VPN/Proxy باشد و برای برخی اجراها RTT قابل اندازه‌گیری نباشد.",
   "display": "row",
   "visualization_settings": {
     "graph.dimensions": [
@@ -9,20 +12,45 @@
     ],
     "graph.metrics": [
       "mean_rtt_ms"
-    ]
+    ],
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"observations\"]": {
+        "column_title": "تعداد اجرای دارای مقدار"
+      },
+      "[\"name\",\"mean_rtt_ms\"]": {
+        "column_title": "میانگین RTT (میلی‌ثانیه)"
+      },
+      "[\"name\",\"median_rtt_ms\"]": {
+        "column_title": "میانه RTT (میلی‌ثانیه)"
+      },
+      "[\"name\",\"min_rtt_ms\"]": {
+        "column_title": "کمینه RTT (میلی‌ثانیه)"
+      },
+      "[\"name\",\"max_rtt_ms\"]": {
+        "column_title": "بیشینه RTT (میلی‌ثانیه)"
+      }
+    },
+    "graph.x_axis.title_text": "میانگین RTT (میلی‌ثانیه)",
+    "graph.y_axis.title_text": "سناریو و برنامه"
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "1ba43428-9747-4a05-a522-80918c7aa947",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "scenario",
       "id": "b9842541-8e3f-4af1-afc9-f99e4b424abb",
-      "type": "text",
-      "display-name": "Scenario"
+      "display-name": "سناریوی آزمایش"
     }
   ],
   "database_id": 2,
@@ -37,7 +65,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -51,7 +79,7 @@
           "scenario"
         ]
       ],
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "slug": "scenario",
       "isMultiSelect": false
     }

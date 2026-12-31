@@ -1,44 +1,67 @@
 {
-  "name": "App Version History",
-  "description": null,
+  "name": "تاریخچه تغییر نسخه برنامه‌ها بر اساس مشاهده‌های خزشگر",
+  "source_id": 54,
+  "source_collection_id": 8,
+  "original_name": "App Version History",
+  "description": "جدول فقط ردیف‌هایی را نشان می‌دهد که نسخه ثبت‌شده برنامه نسبت به مشاهده قبلی همان برنامه تغییر کرده است. نسخه پیشین و جدید، زمان مشاهده تغییر در خزشگر و تاریخ به‌روزرسانی اعلام‌شده در فروشگاه کنار هم قرار می‌گیرند. مبنای مقایسه، ترتیب زمان خزش و شناسه رکورد است؛ بنابراین زمان مشاهده تغییر، زمان دقیق انتشار نسخه نیست. فیلتر شروع روی خروجی تغییرها اعمال می‌شود، ولی مشاهده پیش از آن می‌تواند برای تعیین نسخه قبلی استفاده شود. نبود ردیف به معنی نبود تغییر مشاهده‌شده است، نه اثبات نبود انتشار در فروشگاه.",
   "display": "table",
   "visualization_settings": {
+    "table.pivot": false,
+    "timeline.excluded_timeline_event_ids": [],
+    "table.cell_column": "real_installs",
+    "graph.metrics": [],
+    "table.pivot_column": "category",
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"category\"]": {
+        "column_title": "دسته‌بندی"
+      },
+      "[\"name\",\"previous_version\"]": {
+        "column_title": "نسخه مشاهده‌شده قبلی"
+      },
+      "[\"name\",\"new_version\"]": {
+        "column_title": "نسخه مشاهده‌شده جدید"
+      },
+      "[\"name\",\"observed_at\"]": {
+        "column_title": "زمان مشاهده (UTC)"
+      },
+      "[\"name\",\"store_updated_at\"]": {
+        "column_title": "تاریخ به‌روزرسانی فروشگاه"
+      }
+    },
+    "timeline.selected_timeline_ids": [],
     "graph.x_axis.scale": "timeseries",
     "graph.dimensions": [
       "bin_at",
       "application"
-    ],
-    "graph.metrics": [],
-    "timeline.selected_timeline_ids": [],
-    "timeline.excluded_timeline_event_ids": [],
-    "table.pivot": false,
-    "table.pivot_column": "category",
-    "table.cell_column": "real_installs"
+    ]
   },
   "template_tags": [
     {
+      "type": "date",
       "name": "start_date",
       "id": "bac393c5-453b-443c-bb60-a80b51b36fee",
-      "type": "date",
-      "display-name": "Start Date"
+      "display-name": "تاریخ شروع بازه"
     },
     {
+      "type": "date",
       "name": "end_date",
       "id": "5df6d14c-c061-42b8-b16f-fee20ad9efdc",
-      "type": "date",
-      "display-name": "End Date"
+      "display-name": "تاریخ پایان بازه (غیرشامل)"
     },
     {
+      "type": "text",
       "name": "category",
       "id": "2f179720-b112-4cde-b131-259733b1a6e6",
-      "type": "text",
-      "display-name": "Category"
+      "display-name": "دسته‌بندی برنامه"
     },
     {
+      "type": "text",
       "name": "application",
       "id": "7c795ed8-9823-4e2c-b295-8820dc1d97c3",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     }
   ],
   "database_id": 2,
@@ -53,7 +76,7 @@
           "start_date"
         ]
       ],
-      "name": "Start Date",
+      "name": "تاریخ شروع بازه",
       "slug": "start_date",
       "isMultiSelect": false
     },
@@ -67,7 +90,7 @@
           "end_date"
         ]
       ],
-      "name": "End Date",
+      "name": "تاریخ پایان بازه (غیرشامل)",
       "slug": "end_date",
       "isMultiSelect": false
     },
@@ -81,7 +104,7 @@
           "category"
         ]
       ],
-      "name": "Category",
+      "name": "دسته‌بندی برنامه",
       "slug": "category",
       "isMultiSelect": false
     },
@@ -95,7 +118,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     }

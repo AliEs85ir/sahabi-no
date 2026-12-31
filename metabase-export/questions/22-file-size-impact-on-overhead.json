@@ -1,34 +1,65 @@
 {
-  "name": "File Size Impact on Overhead",
-  "description": null,
+  "name": "اثر اندازه فایل ۱ و ۱۰ مگابایتی بر سربار شبکه در هر جهت",
+  "source_id": 61,
+  "source_collection_id": 7,
+  "original_name": "File Size Impact on Overhead",
+  "description": "برای هر برنامه و جهت انتقال، میانگین درصد سربار اجراهای فایل ۱ MB و ۱۰ MB جداگانه محاسبه و کنار هم قرار می‌گیرد. سربار هر اجرا = ۱۰۰ × (بایت کل انتقال‌یافته − بایت محموله) ÷ بایت کل؛ اختلاف نمودار، سربار ۱۰ MB منهای سربار ۱ MB بر حسب «واحد درصد» است، نه درصد رشد. تعداد اجرای دارای سربار در هر اندازه نیز در داده سؤال موجود است. مقدار مثبت اختلاف، سربار بیشتر در فایل بزرگ‌تر را در این نمونه نشان می‌دهد. فیلتر برنامه و جهت انتقال قابل تغییر است. ترافیک جانبی برنامه و تعداد کم تکرارها می‌تواند بر اختلاف اثر بگذارد.",
   "display": "row",
   "visualization_settings": {
+    "graph.y_axis.title_text": "برنامه و جهت",
     "table.pivot": false,
-    "table.pivot_column": "observation_count",
     "table.cell_column": "mean",
-    "graph.dimensions": [
-      "app_direction"
-    ],
+    "graph.series_order_dimension": null,
+    "graph.x_axis.title_text": "سربار یا اختلاف سربار (درصد / واحد درصد)",
     "graph.metrics": [
       "overhead_1mb_pct",
       "overhead_10mb_pct",
       "delta_10mb_minus_1mb_pp"
     ],
-    "graph.series_order_dimension": null,
-    "graph.series_order": null
+    "graph.series_order": null,
+    "table.pivot_column": "observation_count",
+    "column_settings": {
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"direction\"]": {
+        "column_title": "جهت انتقال"
+      },
+      "[\"name\",\"app_direction\"]": {
+        "column_title": "برنامه / جهت انتقال"
+      },
+      "[\"name\",\"overhead_1mb_pct\"]": {
+        "column_title": "میانگین سربار فایل ۱ MB (درصد)"
+      },
+      "[\"name\",\"overhead_10mb_pct\"]": {
+        "column_title": "میانگین سربار فایل ۱۰ MB (درصد)"
+      },
+      "[\"name\",\"delta_10mb_minus_1mb_pp\"]": {
+        "column_title": "اختلاف سربار ۱۰ و ۱ MB (واحد درصد)"
+      },
+      "[\"name\",\"observations_1mb\"]": {
+        "column_title": "تعداد اجرای ۱ MB"
+      },
+      "[\"name\",\"observations_10mb\"]": {
+        "column_title": "تعداد اجرای ۱۰ MB"
+      }
+    },
+    "graph.dimensions": [
+      "app_direction"
+    ]
   },
   "template_tags": [
     {
+      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
       "type": "text",
       "name": "application",
-      "id": "9e42bcba-0c51-49e9-9296-3a88d6e1254a",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
       "type": "text",
       "name": "direction",
-      "id": "a6d6843b-5f4f-48ec-8c37-f8038c4c990c",
-      "display-name": "Direction"
+      "display-name": "جهت انتقال"
     }
   ],
   "database_id": 2,
@@ -43,7 +74,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -57,7 +88,7 @@
           "direction"
         ]
       ],
-      "name": "Direction",
+      "name": "جهت انتقال",
       "slug": "direction",
       "isMultiSelect": false
     }

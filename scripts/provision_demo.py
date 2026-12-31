@@ -57,6 +57,18 @@ def fixed_sql(sql, manifest):
     return sql
 
 
+def remap_source_ids(value, source_card_ids):
+    """Replace Metabase's embedded card:ID references in card overrides."""
+    if isinstance(value, dict):
+        return {key: remap_source_ids(item, source_card_ids) for key, item in value.items()}
+    if isinstance(value, list):
+        return [remap_source_ids(item, source_card_ids) for item in value]
+    if isinstance(value, str) and value.startswith("card:"):
+        source_id = int(value.split(":", 1)[1])
+        return f"card:{source_card_ids[source_id]}"
+    return value
+
+
 def main(env_path, login_path):
     env = read_env(env_path)
     login = login_path.read_text(encoding="utf-8-sig").splitlines()
@@ -77,16 +89,30 @@ def main(env_path, login_path):
         })
     db_id = database["id"]
 
+    collection_names = json.loads((EXPORT / "collections.json").read_text(encoding="utf-8"))
     collections = entries(api.call("GET", "/collection"))
-    collection = next((item for item in collections if item["name"] == "Sahabino Demo"), None)
-    if collection is None:
-        collection = api.call("POST", "/collection", {"name": "Sahabino Demo", "color": "#509EE2"})
-    collection_id = collection["id"]
+    parent = next((item for item in collections if item["name"] in
+                   ("Sahabino Demo", collection_names["5"])), None)
+    if parent is None:
+        parent = api.call("POST", "/collection", {"name": collection_names["5"], "color": "#509EE2"})
+    elif parent["name"] != collection_names["5"]:
+        parent = api.call("PUT", f"/collection/{parent['id']}", {"name": collection_names["5"]})
+    collection_ids = {5: parent["id"]}
+    collections = entries(api.call("GET", "/collection"))
+    for source_id in (6, 8, 9, 7):
+        name = collection_names[str(source_id)]
+        child = next((item for item in collections if item["name"] == name
+                      and item.get("location") == f"/{parent['id']}/"), None)
+        if child is None:
+            child = api.call("POST", "/collection", {"name": name, "parent_id": parent["id"]})
+        collection_ids[source_id] = child["id"]
 
+    relevant_ids = set(collection_ids.values())
     existing_cards = {item["name"]: item for item in entries(api.call("GET", "/card"))
-                      if item.get("collection_id") == collection_id}
+                      if item.get("collection_id") in relevant_ids}
     manifest = json.loads(DATA.read_text(encoding="utf-8"))
     card_ids = {}
+    source_card_ids = {}
     changed = 0
     for path in sorted((EXPORT / "questions").glob("*.json")):
         metadata = json.loads(path.read_text(encoding="utf-8"))
@@ -95,26 +121,29 @@ def main(env_path, login_path):
                  "stages": [{"native": sql, "lib/type": "mbql.stage/native",
                              "template-tags": metadata["template_tags"]}]}
         payload = {"name": metadata["name"], "description": metadata["description"],
-                   "collection_id": collection_id, "dataset_query": query,
+                   "collection_id": collection_ids[metadata["source_collection_id"]], "dataset_query": query,
                    "display": metadata["display"],
-                   "visualization_settings": metadata["visualization_settings"]}
-        current = existing_cards.get(metadata["name"])
+                   "visualization_settings": metadata["visualization_settings"],
+                   "parameters": metadata["parameters"]}
+        current = existing_cards.get(metadata["name"]) or existing_cards.get(metadata["original_name"])
         if current:
             card = api.call("PUT", f"/card/{current['id']}", payload)
         else:
             card = api.call("POST", "/card", payload)
         card_ids[path.stem] = card["id"]
+        source_card_ids[metadata["source_id"]] = card["id"]
         changed += 1
 
     existing_dashboards = {item["name"]: item for item in entries(api.call("GET", "/dashboard"))
-                           if item.get("collection_id") == collection_id}
+                           if item.get("collection_id") in relevant_ids}
     placements = 0
     for path in sorted((EXPORT / "dashboards").glob("*.json")):
         definition = json.loads(path.read_text(encoding="utf-8"))
-        current = existing_dashboards.get(definition["name"])
+        current = existing_dashboards.get(definition["name"]) or existing_dashboards.get(definition["original_name"])
         if current is None:
             current = api.call("POST", "/dashboard", {"name": definition["name"],
-                "description": definition["description"], "collection_id": collection_id})
+                "description": definition["description"],
+                "collection_id": collection_ids[definition["source_collection_id"]]})
         existing = api.call("GET", f"/dashboard/{current['id']}")
         old_cards = {}
         for old in existing.get("dashcards", []):
@@ -128,10 +157,11 @@ def main(env_path, login_path):
             dashcards.append({"id": previous.pop() if previous else -(len(dashcards) + 1),
                 "card_id": card_id, "row": item["row"], "col": item["col"],
                 "size_x": item["size_x"], "size_y": item["size_y"],
-                "visualization_settings": item["visualization_settings"],
+                "visualization_settings": remap_source_ids(item["visualization_settings"], source_card_ids),
                 "parameter_mappings": mappings})
         api.call("PUT", f"/dashboard/{current['id']}", {
             "name": definition["name"], "description": definition["description"],
+            "collection_id": collection_ids[definition["source_collection_id"]],
             "parameters": definition["parameters"], "dashcards": dashcards,
             "width": definition["width"],
             "auto_apply_filters": definition["auto_apply_filters"]})

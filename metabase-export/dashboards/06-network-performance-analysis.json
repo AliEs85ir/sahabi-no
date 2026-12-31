@@ -1,9 +1,12 @@
 {
-  "name": "Network Performance Analysis",
-  "description": null,
+  "name": "پایداری آزمایش‌های شبکه و تفاوت جهت و اندازه انتقال",
+  "source_id": 7,
+  "source_collection_id": 7,
+  "original_name": "Network Performance Analysis",
+  "description": "نتایج تکرارهای سناریوهای آپلود و دانلود را از دید پراکندگی RTT، سربار و رخدادهای TCP بررسی می‌کند. جدول شاخص‌های پایداری، میانگین، میانه، واریانس و ضریب تغییرات را می‌دهد؛ نمودار RTT نوسان نسبی را برجسته می‌کند؛ دو مقایسه دیگر اثر اندازه فایل و تفاوت جهت انتقال را نشان می‌دهند. هر سناریو سه اجرای ثبت‌شده دارد، پس اختلاف کوچک را با احتیاط تفسیر کنید. شاخص‌های PCAPdroid در نقطه مشاهده VPN/Proxy اندازه‌گیری شده‌اند و سنجه مستقیم کیفیت انتهابه‌انتهای سرور نیستند.",
   "parameters": [
     {
-      "name": "Application",
+      "name": "نام برنامه",
       "type": "string/=",
       "sectionId": "string",
       "slug": "application",
@@ -12,7 +15,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "File Size",
+      "name": "اندازه فایل آزمایش",
       "type": "string/=",
       "sectionId": "string",
       "slug": "file_size",
@@ -21,7 +24,7 @@
       "isMultiSelect": false
     },
     {
-      "name": "Direction",
+      "name": "جهت انتقال",
       "type": "string/=",
       "sectionId": "string",
       "slug": "direction",

@@ -1,24 +1,62 @@
 {
-  "name": "Network Experiment Details",
-  "description": null,
+  "name": "جزئیات هر ۲۴ آزمایش شبکه و شاخص‌های خام تحلیلگر",
+  "source_id": 67,
+  "source_collection_id": 9,
+  "original_name": "Network Experiment Details",
+  "description": "این جدول هر اجرای ذخیره‌شده در network_metrics را جدا نشان می‌دهد و پشتوانه نمودارهای تجمیعی است. برای هر برنامه و سناریو، زمان تحلیل، RTT دست‌دهی به میلی‌ثانیه، تعداد بازانتقال، پنجره صفر و TCP Reset، بایت کل، بایت محموله، درصد سربار و پورت غالب سرور آمده است. سربار = ۱۰۰ × (بایت کل − بایت محموله) ÷ بایت کل؛ RTT ناموجود یا پورت نامشخص می‌تواند خالی باشد. فیلتر برنامه و سناریو به بررسی موردی کمک می‌کند. ردیف‌ها نتایج مشاهده در PCAPdroid هستند و بدون فایل خام نمی‌توان علت دقیق رخدادها یا زمان واقعی انتقال فایل را از آن‌ها نتیجه گرفت.",
   "display": "table",
   "visualization_settings": {
     "table.pivot": false,
     "table.pivot_column": "zero_window_event_count",
-    "table.cell_column": "handshake_rtt_ms"
+    "table.cell_column": "handshake_rtt_ms",
+    "column_settings": {
+      "[\"name\",\"total_payload_bytes\"]": {
+        "column_title": "حجم محموله ثبت‌شده (بایت)"
+      },
+      "[\"name\",\"scenario\"]": {
+        "column_title": "سناریوی آزمایش"
+      },
+      "[\"name\",\"application\"]": {
+        "column_title": "برنامه"
+      },
+      "[\"name\",\"handshake_rtt_ms\"]": {
+        "column_title": "RTT دست‌دهی (میلی‌ثانیه)"
+      },
+      "[\"name\",\"overhead_pct\"]": {
+        "column_title": "سربار (درصد)"
+      },
+      "[\"name\",\"tcp_reset_drops\"]": {
+        "column_title": "تعداد بسته TCP Reset"
+      },
+      "[\"name\",\"retransmission_count\"]": {
+        "column_title": "تعداد بازانتقال تخمینی"
+      },
+      "[\"name\",\"total_transferred_bytes\"]": {
+        "column_title": "حجم کل ثبت‌شده (بایت)"
+      },
+      "[\"name\",\"zero_window_event_count\"]": {
+        "column_title": "تعداد رخداد پنجره صفر"
+      },
+      "[\"name\",\"dominant_server_port\"]": {
+        "column_title": "پورت غالب پاسخ‌دهنده"
+      },
+      "[\"name\",\"analyzed_at\"]": {
+        "column_title": "زمان تحلیل (UTC)"
+      }
+    }
   },
   "template_tags": [
     {
+      "type": "text",
       "name": "application",
       "id": "0ca7b816-3792-4322-b1e1-0080f6dae504",
-      "type": "text",
-      "display-name": "Application"
+      "display-name": "نام برنامه"
     },
     {
+      "type": "text",
       "name": "scenario",
       "id": "cf47db9f-bb6d-4fc9-8741-bc4a9c2c673a",
-      "type": "text",
-      "display-name": "Scenario"
+      "display-name": "سناریوی آزمایش"
     }
   ],
   "database_id": 2,
@@ -33,7 +71,7 @@
           "application"
         ]
       ],
-      "name": "Application",
+      "name": "نام برنامه",
       "slug": "application",
       "isMultiSelect": false
     },
@@ -47,7 +85,7 @@
           "scenario"
         ]
       ],
-      "name": "Scenario",
+      "name": "سناریوی آزمایش",
       "slug": "scenario",
       "isMultiSelect": false
     }
